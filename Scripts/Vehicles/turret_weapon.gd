@@ -18,7 +18,7 @@ signal recoil(dir: Vector3, force: float)
 var ignore = []
 
 
-enum Projectile_Type {HE, AP, MachineGun, Nuke, Flak, Incinerator, Slug, Laser, Railgun, Grenade}
+enum Projectile_Type {HE, AP, MachineGun, Nuke, Flak, Incinerator, Slug, Laser, Railgun, Grenade, Flamethrower}
 enum Fire_Mode {Semi, Auto, Burst}
 
 
@@ -154,6 +154,9 @@ func _ready() -> void:
 			case_prefab = null
 		Projectile_Type.Grenade:
 			projectile_prefab = load("res://Prefabs/Test/grenade.tscn")
+		Projectile_Type.Flamethrower:
+			projectile_prefab = load("res://Prefabs/Test/flamethrower.tscn")
+			case_prefab = null
 		_:
 			projectile_prefab = load("res://Prefabs/Test/projectile.tscn")
 		
