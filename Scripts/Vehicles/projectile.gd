@@ -75,6 +75,10 @@ var tick: float = 0.01
 
 var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 
+var infantry: Infantry_AI = null
+signal hit_check(damage: int, point: Vector3, radius: float)
+var proj_radius: float = 1.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -177,6 +181,13 @@ func set_shape_cast() -> void:
 	query.shape = shape
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
+	
+	
+	proj_radius = shape.radius
+	
+	infantry = Infantry_AI.INSTANCE
+	if infantry:
+		hit_check.connect(check_infantry)
 	
 	col.queue_free()
 
@@ -339,6 +350,9 @@ func move(delta: float) -> void:
 	
 	query.transform = global_transform * shape_transform
 	query.transform.origin = next_pos
+	
+	hit_check.emit(damage, next_pos, proj_radius)
+	
 	var space_state = get_world_3d().direct_space_state
 	var hits = space_state.intersect_shape(query,1)
 	
@@ -425,6 +439,8 @@ func detonate() -> void:
 	
 	if effects_manager:
 		effects_manager.explosion_3d_from_pool(global_position,blast_rad)
+	
+	hit_check.emit(damage, query.transform.origin, blast_rad)
 	
 	explodes.emit(global_position,blast_rad,blast_damage * power_multiplier)
 	
@@ -542,3 +558,6 @@ func change_material_color(color: Color = original_color) -> void:
 		return
 	
 	fake_light.set_instance_shader_parameter("light_color",color)
+
+func check_infantry(damage: int, point: Vector3, radius: float = blast_rad) -> void:
+	infantry.take_damage(damage, point, radius)

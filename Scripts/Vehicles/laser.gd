@@ -185,6 +185,8 @@ func stretch() -> void:
 	#collision.shape.size.z = dist
 	proy.scale.z = original_proy_size * dist
 	fake_light.mesh.size.y = original_fake_light_size * dist
+	
+	hit_check.emit(1,end_point,blast_rad)
 
 func _on_body_entered(body):
 	#print(body.collider.get_parent.name)
