@@ -440,7 +440,7 @@ func detonate() -> void:
 	if effects_manager:
 		effects_manager.explosion_3d_from_pool(global_position,blast_rad)
 	
-	hit_check.emit(damage, query.transform.origin, blast_rad)
+	hit_check.emit(damage, query.transform.origin, blast_rad * blast_rad)
 	
 	explodes.emit(global_position,blast_rad,blast_damage * power_multiplier)
 	
@@ -560,4 +560,5 @@ func change_material_color(color: Color = original_color) -> void:
 	fake_light.set_instance_shader_parameter("light_color",color)
 
 func check_infantry(damage: int, point: Vector3, radius: float = blast_rad) -> void:
-	infantry.take_damage(damage, point, radius)
+	if is_instance_valid(infantry):
+		infantry.take_damage(damage, point, radius)
