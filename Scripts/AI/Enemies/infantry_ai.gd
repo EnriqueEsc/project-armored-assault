@@ -27,6 +27,16 @@ var max_aproximation_dist_squared: float = 1.0
 var navmap: RID = RID()
 var path_update_timer: float = 0.0
 var path_update_tick: float = 0.25
+
+var effects_manager: Effects_Manager = null
+
+var cam: Tank_camera = null
+
+var attack_range: float = 25.0
+
+var attack_tick: float = 0.05
+var attack_timer: float = 0.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -38,21 +48,25 @@ func _ready() -> void:
 		await get_tree().process_frame
 	navmap = get_world_3d().get_navigation_map()
 	
+	cam = Tank_camera.INSTANCE
 	
 	unit_radius_squared = unit_radius * unit_radius
 	max_aproximation_dist_squared = unit_radius_squared * 2.0
 	unit_spacing_squared = unit_spacing * unit_spacing
 	
 	_set_raycast()
-	_init_debug()
+	#_init_debug()
 	
 	multimesh_instance = MultiMeshInstance3D.new()
 	var mm: MultiMesh = MultiMesh.new()
-	var mesh: CapsuleMesh = CapsuleMesh.new()
+	#var mesh: CapsuleMesh = CapsuleMesh.new()
+	var mesh = load("res://Meshes/Infantry.tres")
+	mesh = mesh as Mesh
 	mm.mesh = mesh
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh_instance.multimesh = mm
 	
+	effects_manager = Effects_Manager.INSTANCE
 	
 	get_tree().current_scene.call_deferred("add_child",multimesh_instance)
 	
@@ -60,8 +74,8 @@ func _ready() -> void:
 	for i in units:
 		add_infantry(i)
 	
-	for d in infantry_dictionary:
-		print("INFANTRY ",d," ",infantry_dictionary[d])
+	#for d in infantry_dictionary:
+	#	print("INFANTRY ",d," ",infantry_dictionary[d])
 
 func add_infantry(id: int) -> void:
 	var transform: Transform3D = Transform3D.IDENTITY
@@ -122,7 +136,7 @@ func move_unit(id: int, delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not navmap.is_valid() or infantry_dictionary.is_empty():
 		return
-	var target: Vector3 = Tank_camera.INSTANCE.player.global_position
+	var target: Vector3 = cam.player.global_position
 	path_update_timer += delta
 	if path_update_timer > path_update_tick:
 		path_update_timer = 0.0
@@ -130,9 +144,13 @@ func _physics_process(delta: float) -> void:
 			var unit: Dictionary = infantry_dictionary[id]
 			unit["path"] = NavigationServer3D.map_get_path(navmap, unit["position"],target,true)
 			unit["path_index"] = 1 if unit["path"].size() > 1 else 0
-			
+		
+	attack_timer += delta
 	for id in infantry_dictionary:
 		move_unit(id,delta)
+		_shoot(id,target)
+	if attack_timer > attack_tick:
+		attack_timer = 0.0
 
 '''
 func move(id: int, delta: float) -> void:
@@ -212,6 +230,10 @@ func apply_damage(id: int) -> void:
 	transform.basis = Basis.from_scale(Vector3.ZERO)
 	multimesh_instance.multimesh.set_instance_transform(id, transform)
 	
+	if effects_manager:
+		effects_manager.splat_from_pool(transform.origin,Color.RED,0.5)
+		effects_manager.spill_from_pool(transform.origin, Color.RED)
+	
 	infantry_dictionary.erase(id)
 	
 	if infantry_dictionary.is_empty():
@@ -241,7 +263,7 @@ func _check_raycast(from: Vector3, to: Vector3) -> void:
 		var pos: Vector3 = hits.position
 		if from.distance_squared_to(pos) < max_aproximation_dist_squared:
 			end = pos
-			print("SEGSS ",hits)
+			#print("SEGSS ",hits)
 	
 	
 	if debug_line and cam:
@@ -260,7 +282,6 @@ func _check_raycast_move(id:int, transform: Transform3D, from: Vector3, to: Vect
 	caster.from = from
 	caster.to = end
 	
-	var cam: Tank_camera = Tank_camera.INSTANCE
 	
 	var hits = space_state.intersect_ray(caster)
 	
@@ -270,8 +291,9 @@ func _check_raycast_move(id:int, transform: Transform3D, from: Vector3, to: Vect
 			end = pos
 			#transform.origin = end
 			transform.origin = from
-			debug_line.modulate = Color.RED
-			print("SEGSS ",hits)
+			if debug_line:
+				debug_line.modulate = Color.RED
+			#print("SEGSS ",hits)
 		else:
 			if debug_line:
 				debug_line.modulate = Color.GREEN
@@ -298,9 +320,9 @@ func _check_raycast_move(id:int, transform: Transform3D, from: Vector3, to: Vect
 			transform.origin.y = from.y
 		#transform.origin.y = hits.position.y + aux
 	
-	#if debug_line and cam:
-	#	debug_line.set_point_position(0,cam.unproject_position(from))
-	#	debug_line.set_point_position(1,cam.unproject_position(end))
+	if debug_line and cam:
+		debug_line.set_point_position(0,cam.unproject_position(from))
+		debug_line.set_point_position(1,cam.unproject_position(end))
 	
 	if not infantry_dictionary.has(id) or infantry_dictionary.is_empty():
 		return
@@ -328,3 +350,44 @@ func _init_debug() -> void:
 	debug_line.add_point(Vector2.ZERO)
 	debug_line.width = 2.0
 	get_tree().current_scene.call_deferred("add_child",debug_line)
+
+
+func _shoot(id: int, target: Vector3 = Vector3.ZERO) -> bool:
+	if attack_timer < attack_tick:
+		return false
+	if randi_range(0,100) > 20:
+		return false
+	if not infantry_dictionary.has(id):
+		return false
+	var pos: Vector3 = infantry_dictionary[id]["position"]
+	var factor: float = randf_range(0.7,1.3)
+	if pos.distance_squared_to(target) > attack_range * factor:
+		return false
+	var transform: Transform3D = infantry_dictionary[id]["transform"]
+	var space_state = get_world_3d().direct_space_state
+	
+	
+	caster.from = pos
+	caster.to = target
+	
+	
+	
+	var hits = space_state.intersect_ray(caster)
+	if hits.is_empty():
+		return false
+	
+	var rotation: Vector3 = transform.basis.orthonormalized().rotated(Vector3.UP, PI).get_euler()
+	
+	rotation *= factor
+
+	var col = hits.collider
+	if effects_manager:
+		effects_manager.shoot_3d_from_pool(pos,rotation,0.2)
+		
+	if col.has_method("take_damage"):
+		if randi_range(0,100) > 90:
+			col.take_damage(1, null, pos)
+		if effects_manager:
+			effects_manager.failed_sparks_from_pool(hits.position)
+	
+	return false

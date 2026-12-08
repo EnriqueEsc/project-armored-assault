@@ -43,6 +43,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	
+	if infantry and velocity.length_squared() > 2.0:
+		hit_check.emit(1,global_position)
+	
 	
 	for i in get_slide_collision_count():
 		

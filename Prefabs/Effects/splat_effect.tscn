@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://damkygs1xmleq"]
+
+[ext_resource type="Script" uid="uid://co8vqc2thgrq1" path="res://Scripts/Game/Effects/decal_as_effect.gd" id="1_igg77"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ybapr"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bhunq"]
+noise = SubResource("FastNoiseLite_ybapr")
+seamless = true
+seamless_blend_skirt = 0.091
+
+[node name="splat_effect" type="Decal" unique_id=1032408994]
+texture_albedo = SubResource("NoiseTexture2D_bhunq")
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 25.0
+cull_mask = 524288
+script = ExtResource("1_igg77")
+metadata/_custom_type_script = "uid://co8vqc2thgrq1"

@@ -455,7 +455,11 @@ func generate_visual_chunks(chunk_data: Dictionary, material: Material) -> void:
 		chunk.mesh = new_mesh
 		chunk.material_override = material.duplicate()
 		
+		chunk.layers = (1 << 0) | (1 << 19)
+		
 		visual_chunks.append(chunk)
+		
+		
 		#call_deferred("add_child",chunk)
 		#var occluder: TerrainChunkOccluder = TerrainChunkOccluder.new(chunk)
 		#call_deferred("add_child",occluder)

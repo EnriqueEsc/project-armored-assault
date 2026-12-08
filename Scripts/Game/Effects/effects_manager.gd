@@ -74,19 +74,37 @@ var fake_light_prefab = load("res://Prefabs/Effects/fake_light.tscn")
 var fake_light_pool: Array[MeshInstance3D] = []
 var fake_light_active: Array[MeshInstance3D] = []
 
+var splat_prefab = load("res://Prefabs/Effects/splat_effect.tscn")
+var splat_pool: Array[Decal_Effect] = []
+var splat_active: Array[Decal_Effect] = []
+
+
+var spill_prefab = load("res://Prefabs/Effects/spill.tscn")
+var spill_pool: Array[GPUParticles3D] = []
+var spill_active: Array[GPUParticles3D] = []
+
 @export var tick: float = 0.2
 var time_since_last_tick: float = 1.0
+
+var decal_tick: float = 120.0
+var time_since_last_decal: float = 0.0
 
 var sprites_auto_clear: Array[Sprite_Effect] = []
 
 var meshes_auto_clear: Array[MeshInstance3D] = []
 
+var Decal_Effect_auto_clear: Array[Decal_Effect] = []
+
 var enable_emission: bool = true
+
+var cam: Tank_camera = null
 
 func _ready() -> void:
 	singleton()
 	
 	create_effects()
+	
+	cam = Tank_camera.INSTANCE
 	
 func singleton() -> void:
 	if(Effects_Manager.INSTANCE != null):
@@ -233,11 +251,29 @@ func create_effects() -> void:
 		deactivate_effect(explosion_3d)
 		explosion_3d_pool.append(explosion_3d)
 		set_emission_in_gpu_particles(explosion_3d)
+		
+		var splat = splat_prefab.instantiate() as Decal_Effect
+		get_tree().current_scene.call_deferred("add_child",splat)
+		splat.finished.connect(splat_to_pool.bind(splat))
+		#splat.finished.connect(remove_from_global_active.bind(splat))
+		deactivate_decal_effect(splat)
+		splat_pool.append(splat)
+		#set_emission_in_gpu_particles(splat)
+		
+		
+		
+		
+		var spill = spill_prefab.instantiate() as GPUParticles3D
+		get_tree().current_scene.call_deferred("add_child",spill)
+		spill.finished.connect(spill_to_pool.bind(spill))
+		spill.finished.connect(remove_from_global_active.bind(spill))
+		deactivate_effect(spill)
+		spill_pool.append(spill)
 
 
 
 func explosion_from_pool(position: Vector3, radius: float, wave_scale: int = -1) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -268,7 +304,7 @@ func explosion_to_pool(explosion: GPUParticles3D) -> void:
 
 
 func explo_wave_from_pool(position: Vector3, radius: float, wave_scale: int = -1, color: Color = Color.YELLOW) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -315,7 +351,7 @@ func explo_wave_to_pool(explo_wave: GPUParticles3D) -> void:
 
 
 func explosion_3d_from_pool(position: Vector3, scale: float = -1, color: Color = Color.BLACK) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -364,7 +400,7 @@ func explosion_3d_to_pool(explosion_3d: GPUParticles3D) -> void:
 	deactivate_effect(explosion_3d)
 
 func shoot_3d_from_pool(position: Vector3, rotation: Vector3 = Vector3.ZERO, scale: float = -1, color: Color = Color.BLACK) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -422,7 +458,7 @@ func shoot_3d_to_pool(shoot_3d: GPUParticles3D) -> void:
 
 
 func sparks_from_pool(position: Vector3) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -455,7 +491,7 @@ func sparks_to_pool(sparks: GPUParticles3D) -> void:
 
 
 func failed_sparks_from_pool(position: Vector3) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -491,7 +527,7 @@ func failed_sparks_to_pool(failed_sparks: GPUParticles3D) -> void:
 
 
 func debris_from_pool(position: Vector3) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -518,7 +554,7 @@ func debris_to_pool(debris: GPUParticles3D) -> void:
 
 
 func collapse_from_pool(position: Vector3) -> void:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -547,7 +583,7 @@ func collapse_to_pool(collapse: GPUParticles3D) -> void:
 
 
 func fire_from_pool(position: Vector3, size: Vector3 = Vector3.ONE) -> Fire_Effect:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	#print("SCAASASFASF ",size)
@@ -631,7 +667,7 @@ func marker_to_pool(marker: Sprite_Effect) -> void:
 
 
 func fake_light_from_pool(position: Vector3, scale: Vector2 = Vector2.ONE, color: Color = Color.YELLOW, autoclear: bool = true) -> Mesh_Instance_3D_Effect:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -668,7 +704,7 @@ func fake_light_to_pool(fake_light: Mesh_Instance_3D_Effect) -> void:
 
 
 func shoot_from_pool(position: Vector3, rotation: Vector3 = Vector3.ZERO, scale: float = 1.0, alligment:float = 90.0) -> Sprite_Effect:
-	var cam = Tank_camera.INSTANCE
+	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
 	
@@ -701,6 +737,82 @@ func shoot_to_pool(shoot: Sprite_Effect) -> void:
 	shoot_active.erase(shoot)
 	shoot_pool.push_back(shoot)
 	deactivate_sprite(shoot)
+
+
+func splat_from_pool(position: Vector3, color: Color,  scale: float = 1.0, alligment:float = 90.0) -> Decal_Effect:
+	#var cam = Tank_camera.INSTANCE
+	if cam and cam.is_outside_camera_range(position):
+		return
+	
+	#print("EXP ",position)
+	#print("Efectos activos: ",splat_active.size())
+	var splat: Decal_Effect
+	if splat_pool.size() <= 0:
+		splat = splat_active.pop_front()
+	else:
+		splat = splat_pool.pop_front()
+	if splat:
+		splat_active.push_back(splat)
+		splat.process_mode = Node.PROCESS_MODE_INHERIT
+		splat.visible = true
+		splat.finished.emit()
+		splat.global_position = position
+		#splat.rotation_degrees.x += 90
+		#splat.rotation.y = deg_to_rad(randi_range(0,180))
+		#print(splat.rotation)
+		splat.scale = Vector3.ONE * scale * randf_range(0.7,1.3)
+		splat.scale.y = 1.0
+		splat.global_position.y = splat.global_position.y - (splat.scale.y * 0.9)
+		splat.modulate = color
+		Decal_Effect_auto_clear.append(splat)
+	
+	#print("splat")
+	return splat
+
+func splat_to_pool(splat: Decal_Effect) -> void:
+	splat_active.erase(splat)
+	splat_pool.push_back(splat)
+	#deactivate_decal_effect(splat)
+
+
+
+
+
+func spill_from_pool(position: Vector3, color: Color = Color.WHITE) -> void:
+	#var cam = Tank_camera.INSTANCE
+	if cam and cam.is_outside_camera_range(position):
+		return
+	
+	#print("AAAAAAAAAAAAAAAAAAAHHHH")
+	
+	var spill: GPUParticles3D = null
+	if spill_pool.size() <= 0:
+		spill = spill_active.pop_front()
+	else:
+		spill = spill_pool.pop_front()
+	if spill:
+		spill_active.push_back(spill)
+		
+		to_global_active(spill)
+		
+		
+		var mat = spill.draw_pass_1.surface_get_material(0) as StandardMaterial3D
+		if mat and mat.albedo_color != color:
+			mat.albedo_color = color
+			#mat.albedo_color.a = 0.06
+		spill.process_mode = Node.PROCESS_MODE_PAUSABLE
+		spill.global_position = position
+		spill.show()
+		spill.restart()
+		
+
+func spill_to_pool(spill: GPUParticles3D) -> void:
+	spill_active.erase(spill)
+	spill_pool.push_back(spill)
+	deactivate_effect(spill)
+
+
+
 
 
 func get_emission_in_gpu_particles(ef: GPUParticles3D) -> Color:
@@ -736,6 +848,9 @@ func deactivate_sprite(ef: Sprite_Effect) -> void:
 	
 func deactivate_mesh_instance_3d(ef: Mesh_Instance_3D_Effect) -> void:
 	ef.deactivate()
+	
+func deactivate_decal_effect(ef: Decal_Effect) -> void:
+	ef.deactivate()
 
 func to_global_active(ef: GPUParticles3D) -> void:
 	var discard: GPUParticles3D = null
@@ -753,6 +868,13 @@ func remove_from_global_active(ef: GPUParticles3D) -> void:
 	global_active.erase(ef)
 
 func _process(delta: float) -> void:
+	
+	time_since_last_decal += delta
+	if time_since_last_decal > decal_tick:
+		time_since_last_decal = 0.0
+		while not Decal_Effect_auto_clear.is_empty():
+			deactivate_decal_effect(Decal_Effect_auto_clear.pop_front())
+	
 	time_since_last_tick += delta
 	if time_since_last_tick > tick:
 		time_since_last_tick = 0
@@ -762,3 +884,7 @@ func _process(delta: float) -> void:
 			
 		while not meshes_auto_clear.is_empty():
 			deactivate_mesh_instance_3d(meshes_auto_clear.pop_front())
+			
+		#while not Decal_Effect_auto_clear.is_empty():
+		#	deactivate_decal_effect(Decal_Effect_auto_clear.pop_front())
+	

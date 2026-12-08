@@ -81,7 +81,13 @@ var building_base: Building_Base = null
 
 
 var building_radius: float = 0.0
-	
+var building_radius_squared: float = 0.0
+
+
+
+var infantry: Infantry_AI = null
+signal hit_check(damage: int, point: Vector3, radius: float)
+
 func _ready() -> void:
 	
 	#if occlusion_node:
@@ -234,6 +240,10 @@ func _ready() -> void:
 		grid_map.position -= Vector3(0.5,1.75,0.5)
 	
 	
+	infantry = Infantry_AI.INSTANCE
+	if infantry:
+		hit_check.connect(check_infantry)
+	
 	material = Settings_Manager.INSTANCE.Building_Shader_Material
 	
 	init_grid()
@@ -309,6 +319,7 @@ func init_grid() -> void:
 		c.building_half_extents = damage_zone.shape.size / 2.0
 		c.building_max_radius = c.building_half_extents.length()
 		building_radius = c.building_max_radius
+		building_radius_squared = building_radius * building_radius * 1.2
 		for b in c.blocks:
 			var pos = Vector3(b.position.x,b.global_position.y - global_position.y,b.position.z)
 
@@ -490,6 +501,10 @@ func crush_below() -> void:
 	ignore_player_shake = false
 	damage_zone.force_shapecast_update()
 	
+	
+	if infantry:
+		hit_check.emit(1,global_position)
+	
 	for i in damage_zone.get_collision_count():
 		#print(i)
 		var collider = damage_zone.get_collider(i)
@@ -635,3 +650,10 @@ func destroy_b(bld:Building_Block_V2, b: CSGBox3D) -> void:
 
 func get_score(score: int) -> void:
 	self.score += score
+
+
+
+func check_infantry(damage: int, point: Vector3, radius: float = building_radius_squared) -> void:
+	if is_instance_valid(infantry):
+		#print("PENE ",radius," ",building_radius," ",building_radius_squared)
+		infantry.take_damage(damage, point, radius)

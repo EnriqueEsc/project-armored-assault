@@ -93,6 +93,7 @@ var status_effect_max_tick: int = 5
 @export var status_effect_recovery: float = 5.0
 
 var collision_lenght: float = 0.0
+var collision_radius_squared: float = 0.0
 
 var consumable: Consumable = null
 
@@ -100,6 +101,9 @@ var allign_tick: float = 0.01
 var allign_counter: float = 0.0
 
 var effects_manager: Effects_Manager = null
+
+var infantry: Infantry_AI = null
+signal hit_check(damage: int, point: Vector3, radius: float)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -148,6 +152,12 @@ func _ready() -> void:
 		attachment.shakes.connect(shakes.emit)
 	
 	effects_manager = Effects_Manager.INSTANCE
+	
+	
+	infantry = Infantry_AI.INSTANCE
+	if infantry:
+		hit_check.connect(check_infantry)
+	
 	
 	initialize_effects()
 	
@@ -393,6 +403,8 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	if infantry:
+		hit_check.emit(1,global_position)
 	
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
@@ -432,6 +444,7 @@ func _physics_process(delta: float) -> void:
 		#print(last_building_impact)
 		if last_building_impact < 1:
 			return
+		
 		
 		#Para seguir desgastando las estructuras si se sigue avanzando
 		if collider is Building:
@@ -632,6 +645,7 @@ func calculate_collision_lenght() -> void:
 			collision_lenght += c.shape.size.length()
 			if ingame_data and ingame_data.collision_lenght != collision_lenght:
 				ingame_data.collision_lenght = collision_lenght
+	collision_radius_squared = (collision_lenght * collision_lenght) / 2.0
 	
 
 func use_attachment(objective: Vector3 = get_aim_point_3d(0,100), node: Node3D = null) -> void:
@@ -755,3 +769,9 @@ func use_consumable() -> void:
 	if not consumable:
 		return
 	consumable.use_consumable()
+
+
+func check_infantry(damage: int, point: Vector3, radius: float = collision_radius_squared) -> void:
+	if is_instance_valid(infantry):
+		#print("PENE ",radius," ",collision_lenght)
+		infantry.take_damage(damage, point, radius)
