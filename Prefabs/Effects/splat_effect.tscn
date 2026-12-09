@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://damkygs1xmleq"]
 
+[ext_resource type="Texture2D" uid="uid://dhm34t8pu1lck" path="res://Sprites/Effects/splat.png" id="1_a564j"]
 [ext_resource type="Script" uid="uid://co8vqc2thgrq1" path="res://Scripts/Game/Effects/decal_as_effect.gd" id="1_igg77"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ybapr"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bhunq"]
-noise = SubResource("FastNoiseLite_ybapr")
-seamless = true
-seamless_blend_skirt = 0.091
+[ext_resource type="Texture2D" uid="uid://id1if0tggv2h" path="res://Sprites/Effects/SplatNormal.png" id="2_j1yew"]
 
 [node name="splat_effect" type="Decal" unique_id=1032408994]
-texture_albedo = SubResource("NoiseTexture2D_bhunq")
+texture_albedo = ExtResource("1_a564j")
+texture_normal = ExtResource("2_j1yew")
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 25.0

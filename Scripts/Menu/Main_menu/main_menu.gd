@@ -58,6 +58,8 @@ extends Menu
 
 @onready var enable_vsync_button: CheckButton = $Settings_Menu/Video/Cont/Cont/EnableVsync/EnableVsyncButton
 
+@onready var use_decals_button: CheckButton = $Settings_Menu/Video/Cont/Cont/UseDecals/UseDecalsButton
+
 @onready var flamable_mode_selection: OptionButton = $Settings_Menu/Gameplay/Cont/Cont/FlamableMode/FlamableModeSelection
 @onready var max_active_fire_text: RichTextLabel = $Settings_Menu/Gameplay/Cont/Cont/MaxActiveFire/MaxActiveFireText
 @onready var max_active_fire_bar: HScrollBar = $Settings_Menu/Gameplay/Cont/Cont/MaxActiveFire/MaxActiveFireSlider
@@ -87,7 +89,15 @@ var attachments: Array[Attachment] = []
 @onready var video_settings_button: Button = $Settings_Menu/Buttons/Video
 @onready var gameplay_settings_button: Button = $Settings_Menu/Buttons/Gameplay
 
+var settings_manager: SettingsManager = null
+
 func _set_buttons() -> void:
+	
+	settings_manager = Settings_Manager.INSTANCE
+	
+	if not settings_manager:
+		print("AAAAAAAAAAAAAAAH")
+	
 	#mission_list_button.button_down.connect(show_briefing)
 	mission_list_button.button_down.connect(switch_active.bind(mission_list_window))
 	settings_button.button_down.connect(switch_active.bind(settings_window))
@@ -163,7 +173,7 @@ func activate_settings_panel(i: int) -> void:
 
 func load_scene() -> void:
 	if selected_mission != null:
-		Settings_Manager.INSTANCE.current_tank_used_in_game = selected_tank
+		settings_manager.current_tank_used_in_game = selected_tank
 		Save_File_Manager.INSTANCE.current_mission = selected_mission
 		Save_File_Manager.INSTANCE.current_attachment = selected_attachment
 		get_tree().change_scene_to_file("res://Scenes/Missions/"+selected_mission.mission_file_path_name+".tscn")
@@ -183,52 +193,54 @@ func create_move_options() -> void:
 		move_type_option.add_item(m)
 		
 func create_destruction_effects_options() -> void:
-	for m in Settings_Manager.INSTANCE.Destruction_Effects_Mode:
+	for m in settings_manager.Destruction_Effects_Mode:
 		destruction_effects_option.add_item(m)
 
 func create_aim_assist_options() -> void:
-	for a in Settings_Manager.INSTANCE.Aim_Assist_Type:
+	for a in settings_manager.Aim_Assist_Type:
 		aim_assist_option.add_item(a)
 
 
 func update_settings_window() -> void:
-	fullscreen_button.button_pressed = Settings_Manager.INSTANCE.fullscreen
-	aim_3d_button.button_pressed = Settings_Manager.INSTANCE.aim_3d
-	aim_guideline_button.button_pressed = Settings_Manager.INSTANCE.aim_guideline
-	aim_limited_button.button_pressed = Settings_Manager.INSTANCE.aim_limited
-	third_person_button.button_pressed = Settings_Manager.INSTANCE.third_person
-	use_csg_button.button_pressed = Settings_Manager.INSTANCE.use_csg
-	see_trough.button_pressed = Settings_Manager.INSTANCE.see_trough_buildings
-	max_effects_bar.value = Settings_Manager.INSTANCE.max_effects
+	fullscreen_button.button_pressed = settings_manager.fullscreen
+	aim_3d_button.button_pressed = settings_manager.aim_3d
+	aim_guideline_button.button_pressed = settings_manager.aim_guideline
+	aim_limited_button.button_pressed = settings_manager.aim_limited
+	third_person_button.button_pressed = settings_manager.third_person
+	use_csg_button.button_pressed = settings_manager.use_csg
+	see_trough.button_pressed = settings_manager.see_trough_buildings
+	max_effects_bar.value = settings_manager.max_effects
 	update_max_effects_text(max_effects_bar.value)
 	
-	#enable_mouse_assist_button.button_pressed = Settings_Manager.INSTANCE.enable_mouse_assist
-	aim_assist_option.selected = Settings_Manager.INSTANCE.aim_assist_type
+	#enable_mouse_assist_button.button_pressed = settings_manager.enable_mouse_assist
+	aim_assist_option.selected = settings_manager.aim_assist_type
 	
-	enable_emmisions_button.button_pressed = Settings_Manager.INSTANCE.enable_emmisions
+	enable_emmisions_button.button_pressed = settings_manager.enable_emmisions
 	
-	destruction_effects_option.selected = Settings_Manager.INSTANCE.destruction_effects_mode
+	destruction_effects_option.selected = settings_manager.destruction_effects_mode
 	
-	mouse_visible_button.button_pressed = Settings_Manager.INSTANCE.mouse_visible
+	mouse_visible_button.button_pressed = settings_manager.mouse_visible
 	
-	use_controller.button_pressed = Settings_Manager.INSTANCE.controller_aim
-	move_type_option.selected = Settings_Manager.INSTANCE.move_type
-	use_controller_vibration.button_pressed = Settings_Manager.INSTANCE.use_vibration 
+	use_controller.button_pressed = settings_manager.controller_aim
+	move_type_option.selected = settings_manager.move_type
+	use_controller_vibration.button_pressed = settings_manager.use_vibration 
 	
-	enable_vsync_button.button_pressed = Settings_Manager.INSTANCE.vsync_enabled
+	enable_vsync_button.button_pressed = settings_manager.vsync_enabled
 	
-	flamable_mode_selection.selected = Settings_Manager.INSTANCE.flamable_mode
+	use_decals_button.button_pressed = settings_manager.use_decals
 	
-	max_active_fire_bar.value = Settings_Manager.INSTANCE.max_active_fire
+	flamable_mode_selection.selected = settings_manager.flamable_mode
+	
+	max_active_fire_bar.value = settings_manager.max_active_fire
 	update_max_active_fire_text(max_active_fire_bar.value)
 	
-	odds_fire_exp_bar.value = Settings_Manager.INSTANCE.odds_start_fire_on_explosion
+	odds_fire_exp_bar.value = settings_manager.odds_start_fire_on_explosion
 	update_odds_fire_exp_text(odds_fire_exp_bar.value)
 	
-	folliage_density_bar.value = Settings_Manager.INSTANCE.folliage_density
+	folliage_density_bar.value = settings_manager.folliage_density
 	update_folliage_density_text(folliage_density_bar.value)
 	
-	animated_shaders_button.button_pressed = Settings_Manager.INSTANCE.use_animated_shaders
+	animated_shaders_button.button_pressed = settings_manager.use_animated_shaders
 
 func check_mission_can_start() -> void:
 	start_mission_button.visible = selected_mission != null and selected_tank
@@ -405,42 +417,43 @@ func update_folliage_density_text(i: int) -> void:
 	folliage_density_text.text = "Folliage density ("+str(i)+")%"
 
 func create_flamable_modes_options() -> void:
-	for a in Settings_Manager.INSTANCE.FlamableModes:
+	for a in settings_manager.FlamableModes:
 		flamable_mode_selection.add_item(a)
 
 
 func save_settings() -> void:
-	Settings_Manager.INSTANCE.fullscreen = fullscreen_button.button_pressed
-	Settings_Manager.INSTANCE.aim_3d = aim_3d_button.button_pressed
-	Settings_Manager.INSTANCE.aim_guideline = aim_guideline_button.button_pressed
-	Settings_Manager.INSTANCE.aim_limited = aim_limited_button.button_pressed
-	Settings_Manager.INSTANCE.third_person = third_person_button.button_pressed
-	Settings_Manager.INSTANCE.use_csg = use_csg_button.button_pressed
-	Settings_Manager.INSTANCE.see_trough_buildings = see_trough.button_pressed
-	Settings_Manager.INSTANCE.max_effects = max_effects_bar.value
+	settings_manager.fullscreen = fullscreen_button.button_pressed
+	settings_manager.aim_3d = aim_3d_button.button_pressed
+	settings_manager.aim_guideline = aim_guideline_button.button_pressed
+	settings_manager.aim_limited = aim_limited_button.button_pressed
+	settings_manager.third_person = third_person_button.button_pressed
+	settings_manager.use_csg = use_csg_button.button_pressed
+	settings_manager.see_trough_buildings = see_trough.button_pressed
+	settings_manager.max_effects = max_effects_bar.value
 	
-	Settings_Manager.INSTANCE.destruction_effects_mode = destruction_effects_option.selected
+	settings_manager.destruction_effects_mode = destruction_effects_option.selected
 	
-	#Settings_Manager.INSTANCE.enable_mouse_assist = enable_mouse_assist_button.button_pressed
+	#settings_manager.enable_mouse_assist = enable_mouse_assist_button.button_pressed
 	
-	Settings_Manager.INSTANCE.aim_assist_type = aim_assist_option.selected
+	settings_manager.aim_assist_type = aim_assist_option.selected
 	
-	Settings_Manager.INSTANCE.enable_emmisions = enable_emmisions_button.button_pressed
+	settings_manager.enable_emmisions = enable_emmisions_button.button_pressed
 	
-	Settings_Manager.INSTANCE.mouse_visible = mouse_visible_button.button_pressed
+	settings_manager.mouse_visible = mouse_visible_button.button_pressed
 	
-	Settings_Manager.INSTANCE.controller_aim = use_controller.button_pressed
-	Settings_Manager.INSTANCE.move_type = move_type_option.selected
-	Settings_Manager.INSTANCE.use_vibration = use_controller_vibration.button_pressed
+	settings_manager.controller_aim = use_controller.button_pressed
+	settings_manager.move_type = move_type_option.selected
+	settings_manager.use_vibration = use_controller_vibration.button_pressed
 	
-	Settings_Manager.INSTANCE.vsync_enabled = enable_vsync_button.button_pressed
+	settings_manager.vsync_enabled = enable_vsync_button.button_pressed
+	settings_manager.use_decals = use_decals_button.button_pressed
 	
-	Settings_Manager.INSTANCE.flamable_mode = flamable_mode_selection.selected
+	settings_manager.flamable_mode = flamable_mode_selection.selected
 	
-	Settings_Manager.INSTANCE.max_active_fire = max_active_fire_bar.value
-	Settings_Manager.INSTANCE.odds_start_fire_on_explosion = odds_fire_exp_bar.value
-	Settings_Manager.INSTANCE.folliage_density = folliage_density_bar.value
+	settings_manager.max_active_fire = max_active_fire_bar.value
+	settings_manager.odds_start_fire_on_explosion = odds_fire_exp_bar.value
+	settings_manager.folliage_density = folliage_density_bar.value
 	
-	Settings_Manager.INSTANCE.use_animated_shaders = animated_shaders_button.button_pressed
+	settings_manager.use_animated_shaders = animated_shaders_button.button_pressed
 	
-	Settings_Manager.INSTANCE.save_settings()
+	settings_manager.save_settings()

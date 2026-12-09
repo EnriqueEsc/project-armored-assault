@@ -55,6 +55,8 @@ var max_active_fire: int = 1
 
 var odds_start_fire_on_explosion: int = 100
 
+var use_decals: bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	singleton()
@@ -150,6 +152,7 @@ func save_settings() -> void:
 	settings_file.set_value("Game","flamable_mode",flamable_mode)
 	settings_file.set_value("Video","folliage_density",folliage_density)
 	settings_file.set_value("Video","use_animated_shaders",use_animated_shaders)
+	settings_file.set_value("Video","use_decals",use_decals)
 	settings_file.set_value("Game","max_active_fire",max_active_fire)
 	settings_file.set_value("Game","odds_start_fire_on_explosion",odds_start_fire_on_explosion)
 	
@@ -192,6 +195,7 @@ func load_settings() -> void:
 		flamable_mode = settings_file.get_value("Game","flamable_mode",flamable_mode)
 		folliage_density = settings_file.get_value("Video","folliage_density",folliage_density)
 		use_animated_shaders = settings_file.get_value("Video","use_animated_shaders",use_animated_shaders)
+		use_decals = settings_file.get_value("Video","use_decals",use_decals)
 		max_active_fire = settings_file.get_value("Game","max_active_fire",max_active_fire)
 		
 		odds_start_fire_on_explosion = settings_file.get_value("Game","odds_start_fire_on_explosion",odds_start_fire_on_explosion)

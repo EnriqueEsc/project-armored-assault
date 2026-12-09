@@ -99,6 +99,8 @@ var enable_emission: bool = true
 
 var cam: Tank_camera = null
 
+var use_decals: bool = false
+
 func _ready() -> void:
 	singleton()
 	
@@ -117,6 +119,7 @@ func singleton() -> void:
 func create_effects() -> void:
 	max_particle_emmiters = Settings_Manager.INSTANCE.max_effects
 	enable_emission = Settings_Manager.INSTANCE.enable_emmisions
+	use_decals = Settings_Manager.INSTANCE.use_decals
 	
 	for i in max_particle_emmiters:
 		
@@ -252,14 +255,6 @@ func create_effects() -> void:
 		explosion_3d_pool.append(explosion_3d)
 		set_emission_in_gpu_particles(explosion_3d)
 		
-		var splat = splat_prefab.instantiate() as Decal_Effect
-		get_tree().current_scene.call_deferred("add_child",splat)
-		splat.finished.connect(splat_to_pool.bind(splat))
-		#splat.finished.connect(remove_from_global_active.bind(splat))
-		deactivate_decal_effect(splat)
-		splat_pool.append(splat)
-		#set_emission_in_gpu_particles(splat)
-		
 		
 		
 		
@@ -269,6 +264,16 @@ func create_effects() -> void:
 		spill.finished.connect(remove_from_global_active.bind(spill))
 		deactivate_effect(spill)
 		spill_pool.append(spill)
+		
+		
+		if use_decals:
+			var splat = splat_prefab.instantiate() as Decal_Effect
+			get_tree().current_scene.call_deferred("add_child",splat)
+			splat.finished.connect(splat_to_pool.bind(splat))
+			#splat.finished.connect(remove_from_global_active.bind(splat))
+			deactivate_decal_effect(splat)
+			splat_pool.append(splat)
+			#set_emission_in_gpu_particles(splat)
 
 
 
@@ -758,7 +763,8 @@ func splat_from_pool(position: Vector3, color: Color,  scale: float = 1.0, allig
 		splat.finished.emit()
 		splat.global_position = position
 		#splat.rotation_degrees.x += 90
-		#splat.rotation.y = deg_to_rad(randi_range(0,180))
+		splat.rotation.y = deg_to_rad(randi_range(0,360))
+		#print("SEXO ",splat.rotation," ",splat.rotation_degrees)
 		#print(splat.rotation)
 		splat.scale = Vector3.ONE * scale * randf_range(0.7,1.3)
 		splat.scale.y = 1.0

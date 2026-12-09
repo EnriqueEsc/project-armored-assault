@@ -1,0 +1,42 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://bcjej1lxb2i63"]
+
+[ext_resource type="Texture2D" uid="uid://cceqdf88ttjd4" path="res://Models/Test/Folliage/Folliage_Palm.png" id="1_t086d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tx7it"]
+resource_name = "Palm"
+cull_mode = 2
+albedo_texture = ExtResource("1_t086d")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ksox2"]
+_surfaces = [{
+"aabb": AABB(-1.8728603, -0.92645144, -2.0098586, 3.8367994, 3.3942873, 3.9807096),
+"format": 34896613377,
+"index_count": 162,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAAACAAQAAwAEAAIABQAEAAYABwAFAAYACAAHAAYACAAGAAQACQAEAAoACwAJAAoADAALAAoADAAKAAQADQAEAA4ADwANAA4AEAAPAA4AEAAOAAQAEQAEABIAEwARABIAFAATABIAFAASAAQAFQAEABYAFwAVABYAGAAXABYAGAAWAAQAGQAEABoAGwAZABoAHAAbABoAHAAaAAQAHQAEAB4AHwAeAAQAIAAdAB4AHwAgAB4AIQAiACMAIwAiACQAJQAiACEAJAAiACUAIwAmACEAIwAkACYAJwAhACYAJQAhACcAKAAkACUAKAAlACcAKQAmACQAKQAkACgAKgAmACkAKgAnACYAKwApACgAKwAqACkALAAoACcALAAnACoAKwAoAC0ALAAtACgAKwAtACoALQAsACoA"),
+"name": "Palm",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 46,
+"vertex_data": PackedByteArray("xE6v7wKYAAAAAFW1e4UAAMRGDPQIeQAAs08y5m1wAACmff33pH8AAMazIurLcgAA15/5/JhhAABj1JLGoScAAMKOd/g4SQAAg2pj6v9SAACKX0b/I10AAFMm57/jJAAAmkks9tNxAADzk5bs6b8AAAei//8ZogAApNPY0NDcAABbssr3OI8AACVBZ+F2iwAAhVpM7JylAABmIAzE+NcAAKtfy+RPrgAA2GIv1O60AABmd235Ja8AALSB7Ln//wAAfJhG5YmzAAClrY/ia5kAAIes1vXQfQAA///NwTV/AADHr5zsEnEAAJSSKtvjTwAA6H2w+mpRAACaW3v2mFQAANR7OMIAAAAA7obN6UCBAAD1fDD7QIEAAPV8zemkdwAA/HLN6UCBAAD1fM3p3YoAAPV8fmR8ewAA8YJ+ZECBAAD1fH5kBIcAAPl2fmRAgQAA9XwAAKR3AAD8cgAAQIEAAO6GAABAgQAA9XwAAN2KAAA=")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "Folliage_Cube_056"
+_surfaces = [{
+"aabb": AABB(-1.8728603, -0.92645144, -2.0098586, 3.8367994, 3.3942873, 3.9807096),
+"attribute_data": PackedByteArray("is/BqIrP/3812g+givY7hor2HrAt7kuulY6CoP9/wKP/f1yMivYesNbznsAt7kuutK5ZwrSuB5YAukq5wovAo7CP7sf/f+7HsdZ0vljI+Lex1sGoU8CurLHWwahYyPi3sI/ux4OTuKNUle7H0NBLwGfgVefQ0LTrALqHqx6+4rAAulnCZ+BV53LW///Q0LTrU8BL5dDQdL7Q0ALtNJczogmnd8Q0l6HLU8BL5dDQAu3Gx///HaKPhh2iM6I0l3CVtK6p5DG6WcLGs7jnMbpZwlPAOOvGs7jntK6p5MazuOe0rv//U8A467Su///Gs7jn/3938v9/7seKi1Lv/3/uxzSX5eGKi1Lv/3938oqLUu/5k///NJfl4fmT//+Ki1LvU8DBqFPAl4mKz86nLvmewDj32ukt7gLtE74HlrSuB5ZcsmqCOPfa6S75//8t7gLtNJcU8jSXocv+oeftNJehy7SuuuX+oeftNJcU8v6h5+0drv//tK665R2u///+oeftSueo+Nnj//9n4Kj4q+iwwi3uqPhK56j4zeywwpPd9reT3XS+sdb2t7HWdL5K58+Z6uWwwmfgz5nI4bDCLe6o+Lzq//9K56j4Lvlnm///Npu9+qbD1P6Iw///TfgU/f//Lvl++AmnwJO1rHuppqgbqs2ttpLNra7EEauhywmnuMUt7s+Zq+iwwkrnz5nN7LDCvfqmw9T+iMMu+X74//9N+OrlsMJK56j4yOGwwmfgqPjNra7ECae4xaaoG6q1rHup"),
+"format": 34896613399,
+"index_count": 162,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6ADsAPAA9AD4APwBAAEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAFwAXQBeAF8AYABhAGIAYwBkAGUAZgBkAGMAZwBoAGkAaABqAGkAawBsAG0AbQBsAG4AbwBwAHEAcgBzAHQAcwB1AHQAdgB3AHgAeQB6AHsAeQB8AHoAfQB+AH8AgACBAIIAgACDAIEAhACFAIYAhwCGAIUAiACJAIoAiwCKAIkAjACNAI4AjwCMAI4A"),
+"material": SubResource("StandardMaterial3D_tx7it"),
+"name": "Palm",
+"primitive": 3,
+"uv_scale": Vector4(1.8854605, 2, 0, 0),
+"vertex_count": 144,
+"vertex_data": PackedByteArray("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")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ksox2")

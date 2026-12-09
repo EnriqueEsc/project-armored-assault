@@ -1,5 +1,13 @@
 [gd_scene format=4 uid="uid://jvq4ijhpvlar"]
 
+[sub_resource type="Curve" id="Curve_4arxq"]
+_limits = [0.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 200), 0.0, 0.0, 0, 0, Vector2(0.4748603, 200), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bbfob"]
+curve = SubResource("Curve_4arxq")
+
 [sub_resource type="Gradient" id="Gradient_kuf18"]
 colors = PackedColorArray(1, 1, 0, 1, 0.15487584, 0.15487605, 0.15487596, 0.31764707)
 
@@ -24,6 +32,9 @@ scale_min = 0.0
 scale_max = 1.5
 scale_curve = SubResource("CurveTexture_l6h6x")
 color_ramp = SubResource("GradientTexture1D_q8sys")
+anim_speed_min = 1.0
+anim_speed_max = 2.0
+anim_speed_curve = SubResource("CurveTexture_bbfob")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8v607"]
 albedo_color = Color(0.7834323, 3.706068e-06, 6.738305e-07, 1)

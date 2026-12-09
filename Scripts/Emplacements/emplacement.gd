@@ -43,7 +43,20 @@ var last_tick: float = 0.0
 
 var collision_size: Vector3 = Vector3.ZERO
 
+var effects_manager: Effects_Manager = null
+var infantry: Infantry_AI = null
+
+@export var is_explosive: bool = false
+var detonated: bool = false
+@export var blast_rad: float = 1.0
+@export var blast_damage: int = 1
+
+signal hit_check(damage: int, point: Vector3, radius: float)
+
 func _ready() -> void:
+	
+	
+	
 	if is_enemy:
 		message_color = Color.RED
 		current_team = Basic_AI.Team.ENEMY
@@ -61,7 +74,19 @@ func _ready() -> void:
 	initialize_stencil()
 	#update_stencil(BaseMaterial3D.STENCIL_MODE_XRAY)
 	
+	#blast_rad *= blast_rad
+	
+	
 	call_deferred("get_functioning_children")
+	
+	for i in 15:
+		await get_tree().process_frame
+	
+	effects_manager = Effects_Manager.INSTANCE
+	
+	infantry = Infantry_AI.INSTANCE
+	if infantry:
+		hit_check.connect(check_infantry)
 
 func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None) -> void:
 	
@@ -130,6 +155,10 @@ func activate() -> void:
 	
 
 func deactivate() -> void:
+	
+	if is_explosive:
+		detonate()
+	
 	gets_disabled.emit()
 	
 	visible = false
@@ -137,10 +166,11 @@ func deactivate() -> void:
 	if collision_lenght <= 0.0:
 		calculate_collision_lenght()
 	
-	var scale: float = collision_lenght * 5
+	var scale: float = collision_lenght * 2.0
 	var wave_scale: float = collision_lenght
 	
-	Effects_Manager.INSTANCE.explosion_from_pool(global_position, scale, wave_scale)
+	if effects_manager:
+		effects_manager.explosion_from_pool(global_position, scale, wave_scale)
 	process_mode = Node.PROCESS_MODE_DISABLED
 	var collision = $CollisionShape3D
 	collision.set_deferred("disabled",true)
@@ -182,17 +212,17 @@ func exec_status_effect() -> void:
 	match current_status_effect:
 		Vehicle_Rigid.StatusEffects.Burning:
 			take_damage(max_armor_points * 0.10,null,global_position)
-			if Effects_Manager.INSTANCE:
-				Effects_Manager.INSTANCE.fire_from_pool(global_position,collision_size)
+			if effects_manager:
+				effects_manager.fire_from_pool(global_position,collision_size)
 			
 			#print("ME QUEMO")
 		Vehicle_Rigid.StatusEffects.PEM:
 			if functioning_children.is_empty():
 				return
-			if Effects_Manager.INSTANCE:
+			if effects_manager:
 				if collision_lenght <= 0.0:
 					calculate_collision_lenght()
-				Effects_Manager.INSTANCE.explo_wave_from_pool(global_position,collision_lenght * 1.2,collision_lenght * 1.2,Color.SKY_BLUE)
+				effects_manager.explo_wave_from_pool(global_position,collision_lenght * 1.2,collision_lenght * 1.2,Color.SKY_BLUE)
 			#print("AY ME PARO")
 			if not staggered:
 				stagger()
@@ -353,3 +383,117 @@ func update_visual_damage_overlay() -> void:
 				if is_equal_approx(percent, m.material_overlay.albedo_color.a):
 					continue
 				m.material_overlay.albedo_color.a = percent
+
+
+
+
+func detonate() -> void:
+	if detonated:
+		return
+	
+	detonated = true
+	
+	if not is_explosive:
+		return
+	
+	
+	if effects_manager:
+		effects_manager.explosion_3d_from_pool(global_position,blast_rad)
+	
+	
+	
+	var explosion = SphereShape3D.new()
+	explosion.radius = blast_rad
+	
+	var query = PhysicsShapeQueryParameters3D.new()
+	query.collision_mask = 1
+	query.shape = explosion
+	query.transform = Transform3D(Basis(), global_position)
+	query.collision_mask = 1
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	
+	query.exclude = [self.get_rid()] 
+	
+	hit_check.emit(blast_damage, query.transform.origin, blast_rad * blast_rad)
+	
+	
+	#query.exclude = [self.get_rid()] 
+	
+	var space = get_world_3d().direct_space_state
+	
+	var targets = space.intersect_shape(query)
+	
+	var hitted_enemies = []
+	
+	var ray_origin = global_position + Vector3(0.0, 0.5, 0.0)
+	
+	for t in targets:
+		var current_collider = t.collider
+		
+		if current_collider and not hitted_enemies.has(current_collider):
+			
+			#print("boom ",current_collider)
+			
+			if current_collider.has_method("take_explosion") or current_collider.has_method("detonate"):
+				#current_collider.take_explosion(blast_blast_damage, origin, global_position, blast_rad)
+				hitted_enemies.append(current_collider)
+				continue
+			
+			if current_collider.has_method("take_damage"):
+				
+				var target_center = current_collider.global_position + Vector3(0.0, 0.5, 0.0)
+				var raycast = PhysicsRayQueryParameters3D.create(ray_origin, target_center)
+				
+				#raycast.exclude = [self.get_rid()]
+				
+				for h in hitted_enemies:
+					raycast.exclude.append(h)
+				
+				#raycast.collide_with_areas = true
+				raycast.collide_with_areas = false
+				raycast.collide_with_bodies = true
+				
+				raycast.hit_from_inside = false 
+				
+				var res = space.intersect_ray(raycast)
+				
+				
+				if res and res.collider == current_collider:
+					Effects_Manager.INSTANCE.sparks_from_pool(res.position)
+					hitted_enemies.append(current_collider)
+					#print(current_collider)
+					if current_collider.has_method("take_damage"):
+						pass
+						#current_collider.take_damage(blast_blast_damage, origin, global_position)
+				
+	for t in hitted_enemies:
+		#Effects_Manager.INSTANCE.sparks_from_pool(t.global_position)
+		
+			
+		#print("SEXOOO ",t)
+		#print("olaaaa ",t," | ",hits_enemy.is_connected(origin.send_hit_signal))
+		if t.has_method("take_explosion"):
+			t.call_deferred("take_explosion", blast_damage, null, global_position, blast_rad)
+			
+			#print(t)
+			#continue
+	
+		if t.has_method("take_damage"):
+			t.call_deferred("take_damage", blast_damage, null, global_position)
+			
+		if t.has_method("recoil"):
+			#print(t)
+			t.shakes.emit(0.4,0.6)
+			t.call_deferred("recoil",global_position.direction_to(t.global_position),blast_rad * blast_damage)
+		
+			
+		if t.has_method("detonate"):
+			t.call_deferred("detonate")
+			continue
+	deactivate()
+
+
+func check_infantry(damage: int, point: Vector3, radius: float = blast_rad) -> void:
+	if is_instance_valid(infantry):
+		infantry.take_damage(blast_damage, point, radius)

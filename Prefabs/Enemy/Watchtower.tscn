@@ -141,6 +141,9 @@ size = Vector3(1.3, 1.8, 1.3)
 
 [node name="Tower" type="StaticBody3D" unique_id=365864115]
 script = ExtResource("1_d0txw")
+is_explosive = true
+blast_rad = 5.0
+blast_damage = 100
 
 [node name="Tower_Turret" type="StaticBody3D" parent="." unique_id=331138457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1627129, 0)

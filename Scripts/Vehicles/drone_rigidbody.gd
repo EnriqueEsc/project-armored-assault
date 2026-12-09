@@ -14,6 +14,7 @@ signal explodes(pos: Vector3, blast_rad: float, blast_damage: float)
 
 var objective: Vector3 = Vector3.ZERO
 
+
 func _physics_process(delta: float) -> void:
 	
 	#print(check_distance_from_ground())
@@ -168,7 +169,121 @@ func check_distance_from_ground() -> float:
 	return correction
 
 
+func detonate() -> void:
+	if not is_kamikaze:
+		return
+		
+	if detonated:
+		return
+	
+	
+	
+	take_damage(999,self,global_position)
+	
+	detonated = true
+	
+	
+	explodes.emit(global_position,blast_rad,blast_damage)
+	
+	
+	if effects_manager:
+		effects_manager.explosion_3d_from_pool(global_position,blast_rad)
+	
+	
+	
+	var explosion = SphereShape3D.new()
+	explosion.radius = blast_rad
+	
+	var query = PhysicsShapeQueryParameters3D.new()
+	query.collision_mask = 1
+	query.shape = explosion
+	query.transform = Transform3D(Basis(), global_position)
+	query.collision_mask = 1
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	
+	query.exclude = [self.get_rid()] 
+	
+	hit_check.emit(blast_damage, query.transform.origin, blast_rad * blast_rad)
+	
+	
+	#query.exclude = [self.get_rid()] 
+	
+	var space = get_world_3d().direct_space_state
+	
+	var targets = space.intersect_shape(query)
+	
+	var hitted_enemies = []
+	
+	var ray_origin = global_position + Vector3(0.0, 0.5, 0.0)
+	
+	for t in targets:
+		var current_collider = t.collider
+		
+		if current_collider and not hitted_enemies.has(current_collider):
+			
+			#print("boom ",current_collider)
+			
+			if current_collider.has_method("take_explosion") or current_collider.has_method("detonate"):
+				#current_collider.take_explosion(blast_blast_damage, origin, global_position, blast_rad)
+				hitted_enemies.append(current_collider)
+				continue
+			
+			if current_collider.has_method("take_damage"):
+				
+				var target_center = current_collider.global_position + Vector3(0.0, 0.5, 0.0)
+				var raycast = PhysicsRayQueryParameters3D.create(ray_origin, target_center)
+				
+				#raycast.exclude = [self.get_rid()]
+				
+				for h in hitted_enemies:
+					raycast.exclude.append(h)
+				
+				#raycast.collide_with_areas = true
+				raycast.collide_with_areas = false
+				raycast.collide_with_bodies = true
+				
+				raycast.hit_from_inside = true
+				
+				var res = space.intersect_ray(raycast)
+				
+				
+				if res and res.collider == current_collider:
+					Effects_Manager.INSTANCE.sparks_from_pool(res.position)
+					hitted_enemies.append(current_collider)
+					#print(current_collider)
+					if current_collider.has_method("take_damage"):
+						pass
+						#current_collider.take_damage(blast_blast_damage, origin, global_position)
+				
+	for t in hitted_enemies:
+		#Effects_Manager.INSTANCE.sparks_from_pool(t.global_position)
+		
+			
+		#print("SEXOOO ",t)
+		#print("olaaaa ",t," | ",hits_enemy.is_connected(origin.send_hit_signal))
+		if t.has_method("take_explosion"):
+			t.call_deferred("take_explosion", blast_damage, null, global_position, blast_rad)
+			
+			#print(t)
+			#continue
+	
+		if t.has_method("take_damage"):
+			t.call_deferred("take_damage", blast_damage, null, global_position)
+			
+		if t.has_method("recoil"):
+			#print(t)
+			t.shakes.emit(0.4,0.6)
+			t.call_deferred("recoil",global_position.direction_to(t.global_position),blast_rad * blast_damage)
+		
+			
+		if t.has_method("detonate"):
+			t.call_deferred("detonate")
+			continue
+	deactivate()
 
+
+'''
 func detonate() -> void:
 	if not is_kamikaze:
 		return
@@ -179,7 +294,6 @@ func detonate() -> void:
 	take_damage(999,self,global_position)
 	
 	detonated = true
-	var effects_manager = Effects_Manager.INSTANCE
 	
 	
 	explodes.emit(global_position,blast_rad,blast_damage)
@@ -196,6 +310,10 @@ func detonate() -> void:
 	query.collision_mask = 1
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
+	
+	
+	hit_check.emit(blast_damage, query.transform.origin, blast_rad)
+	
 	
 	query.exclude = [self.get_rid()] 
 	
@@ -261,7 +379,7 @@ func detonate() -> void:
 			t.shakes.emit(0.5,0.8)
 			t.call_deferred("recoil",global_position.direction_to(t.global_position),blast_rad)
 	deactivate()
-
+'''
 
 func kamikaze_move(delta: float) -> void:
 	var target_direction = global_position.direction_to(objective)

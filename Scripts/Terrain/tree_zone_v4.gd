@@ -427,21 +427,21 @@ func create_multimesh_instance(type: int) -> void:
 	
 	if type == 0:
 		
-		model = load("res://Meshes/Grass.tres")
+		model = load("res://Meshes/Bush.tres")
 		model = model as ArrayMesh
 		#model = QuadMesh.new()
 		tree_mesh = model
 		
-		texture = load("res://Models/Test/Grass_Grass.png")
+		texture = load("res://Models/Test/Folliage/Folliage_Bush.png")
 		texture = texture as Texture2D
 	else:
 		
-		model = load("res://Meshes/Tree.tres")
+		model = load("res://Meshes/Palm.tres")
 		model = model as ArrayMesh
 		
 		tree_mesh = model
 		
-		texture = load("res://Models/Test/Tree_Tree.png")
+		texture = load("res://Models/Test/Folliage_Palm.png")
 		texture = texture as Texture2D
 	
 	mm.transform_format = MultiMesh.TRANSFORM_3D
