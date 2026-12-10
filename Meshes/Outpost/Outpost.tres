@@ -1,42 +1,44 @@
-[gd_resource type="ArrayMesh" format=4 uid="uid://s74q5hnjt4q4"]
+[gd_resource type="ArrayMesh" format=4 uid="uid://b3vgxx6o2qe62"]
 
 [ext_resource type="Texture2D" uid="uid://bu2ytgs07l1vd" path="res://Models/Test/Outpost/Outpost_Outpost.png" id="1_17rgk"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4h0t6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17rgk"]
 resource_name = "Outpost"
 cull_mode = 2
 albedo_texture = ExtResource("1_17rgk")
 roughness = 0.5
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_s5ytn"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_4h0t6"]
 _surfaces = [{
-"aabb": AABB(-0.6, -0.3, -0.6, 1.2, 0.6, 1.2),
+"aabb": AABB(-0.6, -0.023882061, -0.6, 1.2, 0.32388207, 1.2),
 "format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"index_count": 60,
+"index_data": PackedByteArray("CAACAAAAAwAAAAIAAwAHAAAACQADAAIACAAJAAIACgAHAAMACQAKAAMACwAAAAcACwAIAAAACgALAAcABAAJAAgABQALAAoAAQAKAAkAAQAFAAoABAABAAkABQAGAAsABgAIAAsAAQAGAAUABgAEAAgAAQAEAAYA"),
+"lods": [0.00055954483, PackedByteArray("AAABAAIAAQADAAIAAwAAAAIABAABAAAAAQAFAAMAAQAEAAYAAQAGAAUABgAEAAAABQAHAAMABQAGAAcAAwAHAAAABgAAAAcA")],
 "name": "Outpost",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD/////AAAAAAAAAAAAAAAA//8AAAAA/////wAAAAAAAAAA//8AAP//AAAAAAAA//8AAP//AAD///////8AAAAA4BL//wAAAADgEgAAAAD//+ASAAAAAP//4BL//wAA")
 }]
 blend_shape_mode = 0
 
 [resource]
 resource_name = "Outpost_Cube_059"
 _surfaces = [{
-"aabb": AABB(-0.6, -0.3, -0.6, 1.2, 0.6, 1.2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"aabb": AABB(-0.6, -0.023882061, -0.6, 1.2, 0.32388207, 1.2),
+"attribute_data": PackedByteArray("/5////9f/7//n/+//1////9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//x//f/9f/z//X/9//x//P/+f/3//3/8//9//f/+f/z//X/8//58AAP+f/z//XwAA/3////9//7//f/+//3//f/9//3//f/8//3//P/9/AAA="),
 "format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_4h0t6"),
+"index_count": 60,
+"index_data": PackedByteArray("GAACAAAAGAAZAAIAAwAZABgAAwABABkAGgAFAAYAGgAbAAUABAAbABoABAAHABsAHAAJAAoAHAAdAAkACAAdABwACAALAB0AHgAVABYAHgAfABUAFAAfAB4AFAAXAB8ADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"lods": [0.00055954483, PackedByteArray("AAABAAIAAwABAAAABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_17rgk"),
 "name": "Outpost",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+"vertex_count": 32,
+"vertex_data": PackedByteArray("AAD/////VNUAAAAAAABU1QAA//8AAFTVAAAAAP//VNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7//////AAD//wAA////////AAD//wAA////////////////AAD///+/AAD//////7//////////vwAAAAD///+/AADgEv//VNUAAOASAABU1QAA4BIAAP/////gEgAA/////+ASAABU1f//4BL//1TV///gEv///78AAOAS////v1TVVNVU1VTVVNVU1VTVVNX/v/+//7//v/+//7//v/+/qiqqKqoqqiqqKqoqqiqqKgAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+//////////////////////1TVVNVU1VTV/7//v/+//7+qKqoqqiqqKv//////////")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_s5ytn")
+shadow_mesh = SubResource("ArrayMesh_4h0t6")

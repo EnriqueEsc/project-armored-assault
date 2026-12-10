@@ -1,17 +1,25 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://bo11t74evor2b"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atn8o"]
+[ext_resource type="Texture2D" uid="uid://ctvv0h0ayks1w" path="res://Models/Test/Effects/Effects_Spark.png" id="1_bsl8d"]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_bsl8d"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2aact"]
+resource_name = "Spark"
+cull_mode = 2
+albedo_texture = ExtResource("1_bsl8d")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l5fus"]
 _surfaces = [{
 "aabb": AABB(-0.07499999, -0.375, -0.07499999, 0.14999998, 0.75, 0.14999998),
-"format": 34359742465,
+"format": 34896613377,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAgABAAMAAQAAAAQABAADAAEAAAACAAUAAAAFAAQAAgADAAUABQADAAQA"),
+"name": "Spark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AAAAAAAAwL4AAACAAAAAAAAAAACYmZk9mJmZPQAAAAAAAACAAAAAAAAAwD4AAACAmJmZvQAAAAAAAACAAAAAAAAAAACYmZm9")
+"vertex_data": PackedByteArray("/38AAP9/AAD/f/9///8AAP///3//fwAA/3////9/AAAAAP9//38AAP9//38AAAAA")
 }]
 blend_shape_mode = 0
 
@@ -19,15 +27,16 @@ blend_shape_mode = 0
 resource_name = "Effects_Cube_007"
 _surfaces = [{
 "aabb": AABB(-0.07499999, -0.375, -0.07499999, 0.14999998, 0.75, 0.14999998),
-"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/"),
-"format": 34359742487,
+"attribute_data": PackedByteArray("/3//f/+ft77/f0bB/5//f/+/t77/n0bB/7+3vv+/////n0bB/39Gwf+ft77/n////9+3vv/f////v0bB/7//f//ft77/v0bB/99Gwf/f/3///7e+//+3vv//////30bB"),
+"format": 34896613399,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcA"),
-"material": SubResource("StandardMaterial3D_atn8o"),
+"material": SubResource("StandardMaterial3D_2aact"),
+"name": "Spark",
 "primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
+"uv_scale": Vector4(1.1313708, 2, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAAAAwL4AAACAAAAAAAAAAACYmZk9mJmZPQAAAAAAAACAAAAAAAAAwL4AAACAAAAAAAAAAACYmZm9mJmZvQAAAAAAAACAAAAAAAAAAACYmZm9AAAAAAAAwD4AAACAmJmZvQAAAAAAAACAmJmZPQAAAAAAAACAAAAAAAAAAACYmZk9AAAAAAAAwD4AAACAmJmZPQAAAAAAAACAAAAAAAAAwD4AAACAAAAAAAAAAACYmZm9AAAAAAAAwL4AAACAmJmZPQAAAAAAAACAAAAAAAAAAACYmZm9AAAAAAAAAACYmZk9AAAAAAAAwL4AAACAmJmZvQAAAAAAAACAmJmZvQAAAAAAAACAAAAAAAAAwD4AAACAAAAAAAAAAACYmZk9LrpddP///z8uul10////Py66XXT///8/ogsuOv///7+iCy46////v6ILLjr///+/ogvQxf///7+iC9DF////v6IL0MX///+/Lrqhi////z8uuqGL////Py66oYv///8/XPTQxf///79c9NDF////v1z00MX///+/XPQuOv///79c9C46////v1z0Ljr///+/0EVddP///z/QRV10////P9BFXXT///8/0EWhi////z/QRaGL////P9BFoYv///8/")
+"vertex_data": PackedByteArray("/38AAP9/evj/f/9///96+P///3//f3r4/38AAP9/7vz/f/9/AADu/AAA/3//f+78/3//fwAAgvj/f////3+C+AAA/3//f4L4////f/9/2/z/f/9////b/P9/////f9v8////f/9/7vz/f////3/u/P9//38AAO78/38AAP9/gvj///9//3+C+P9//38AAIL4/3//f///2/z/fwAA/3/b/AAA/3//f9v8AAD/f/9/evj/f////396+P9//3///3r4lwMx25cDMduXAzHb0CuLd9Ari3fQK4t3Tfy7p038u6dN/LuncwipInMIqSJzCKkiLtRziC7Uc4gu1HOIsQNDWLEDQ1ixA0NYi/dV3Yv3Vd2L91XdZ/zNJGf8zSRn/M0k")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_bsl8d")
+shadow_mesh = SubResource("ArrayMesh_l5fus")

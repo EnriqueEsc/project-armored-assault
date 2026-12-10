@@ -31,9 +31,9 @@ func set_shape_cast() -> void:
 	
 	if fake_light:
 		fake_light.mesh = fake_light.mesh.duplicate()
+		fake_light.call_deferred("reparent",rigid)
 	
 	proy.call_deferred("reparent",rigid)
-	fake_light.call_deferred("reparent",rigid)
 	#rigid.call_deferred("reparent",get_tree().current_scene)
 	rigid.reparent(get_tree().current_scene, true)
 	deactivate()

@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://0t86skhhygvu" path="res://Models/Test/TurretPost/TurretPost_Shack.png" id="1_a4ks3"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4ks3"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opx2x"]
 resource_name = "Shack"
 cull_mode = 2
 albedo_texture = ExtResource("1_a4ks3")
 roughness = 0.5
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_opx2x"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_d2l6b"]
 _surfaces = [{
 "aabb": AABB(-0.049000002, -0.012000003, -0.0264, 0.098, 0.024000006, 0.052800003),
 "format": 34896613377,
@@ -33,7 +33,7 @@ _surfaces = [{
 "index_count": 84,
 "index_data": PackedByteArray("AAABAAIAAAADAAEAJAAoACkABAAFAAYABAAHAAUAIAAqACsACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAAsAC0AEAATACwAFAAVABYAFAAXABUAGAAuAC8AGAAbAC4AHAAdAB4AHAAfAB0AMAAjADEAMgARADMANAAhACIANAA1ACEANgASADcAOAAnADkAOgAZADsAPAAlACYAPAA9ACUAPgAaAD8A"),
 "lods": [0.0060900734, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA")],
-"material": SubResource("StandardMaterial3D_a4ks3"),
+"material": SubResource("StandardMaterial3D_opx2x"),
 "name": "Shack",
 "primitive": 3,
 "uv_scale": Vector4(2.0000002, 2, 0, 0),
@@ -41,4 +41,4 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAD/f1z0jeeSJP//oguN55Ik//9c9I3nAAD/f6ILjef///9/ogslx2zb//9c9CXHbNv//6ILJcf///9/XPQlx5IkAACiC1TVbNsAAFz0VNVs2wAAogtU1ZIkAABc9FTVbNv//6ILVNWSJP//XPRU1ZIk//+iC1TVbNv//1z0VNVs2wAAXPRkwAAA/39c9EXB////f1z0AcCSJAAAXPRkwGzbAACiCyXH////f1z0Jcf///9/ogslx2zbAABc9CXHkiQAAKILUPr///9/ogsh/wAA/3+iC8j1bNsAAKILUPqSJAAAXPSN5wAA/3+iC43nAAD/f1z0jeeSJAAAoguN5////39c9EXBkiT//1z0ZMBs2///XPRkwAAA/39c9AHAAAD/f6ILIf9s2///ogtQ+pIk//+iC1D6////f6ILyPV8Jf9/AAAh/5Ik//+iCyH/gtr/f///RcFs2///XPRFwXwl/3///2TAgtr/f///ZMCC2v9/AABQ+nwl/38AAFD6fCX/f///AcCSJP//XPQBwJIkAABc9EXBfCX/f///RcGC2v9///9kwHwl/3///2TAgtr/f///AcBs2wAAXPQBwILa/38AAMj1bNv//6ILyPVs2wAAogsh/4La/38AACH/fCX/fwAAUPqC2v9/AABQ+nwl/38AAMj1kiQAAKILyPUQ6Ag0EOgINBDoCDQQ6Ag0U72qHlO9qh5TvaoeU72qHlRVVFVUVVRVVFVUVVRVVFVU1aoqVNWqKlTVqipU1aoqa3VrdQJtY35dfsFsa3VrdVVhVD1VYVQ9VWFUPVVhVD36PATDTDrFxARA+sD6PATD90sQaPdLEGj3SxBo90sQaPySm4GTipOKk4qTiqGBPZOyxTk7BMP6PATD+jz6vwQ/ssU5O7LFOTv8kpuB/JKbgWt1a3VrdWt1+jwEw/o8BMOhgT2ToYE9kwJtY34CbWN+k4qTipOKk4pdfsFsXX7BbPq/BD/6vwQ/TDrFxEw6xcQEw/o8BMP6PARA+sAEQPrA")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_opx2x")
+shadow_mesh = SubResource("ArrayMesh_d2l6b")
