@@ -237,6 +237,10 @@ func create_effects() -> void:
 		get_tree().current_scene.call_deferred("add_child",shoot_3d)
 		shoot_3d.finished.connect(shoot_3d_to_pool.bind(shoot_3d))
 		shoot_3d.finished.connect(remove_from_global_active.bind(shoot_3d))
+		var proc_mat: ParticleProcessMaterial = shoot_3d.process_material
+		if proc_mat:
+			proc_mat = proc_mat.duplicate()
+			shoot_3d.process_material = proc_mat
 		var mat = shoot_3d.draw_pass_1.surface_get_material(0) as StandardMaterial3D
 		if mat:
 			mat.stencil_color = Color.YELLOW
@@ -251,6 +255,10 @@ func create_effects() -> void:
 		get_tree().current_scene.call_deferred("add_child",explosion_3d)
 		explosion_3d.finished.connect(explosion_3d_to_pool.bind(explosion_3d))
 		explosion_3d.finished.connect(remove_from_global_active.bind(explosion_3d))
+		proc_mat = explosion_3d.process_material
+		if proc_mat:
+			proc_mat = proc_mat.duplicate()
+			explosion_3d.process_material = proc_mat
 		deactivate_effect(explosion_3d)
 		explosion_3d_pool.append(explosion_3d)
 		set_emission_in_gpu_particles(explosion_3d)
@@ -312,7 +320,6 @@ func explo_wave_from_pool(position: Vector3, radius: float, wave_scale: int = -1
 	#var cam = Tank_camera.INSTANCE
 	if cam and cam.is_outside_camera_range(position):
 		return
-	
 	var explo_wave: GPUParticles3D = null
 	if explo_wave_pool.size() <= 0:
 		explo_wave = explo_wave_active.pop_front()
@@ -323,13 +330,14 @@ func explo_wave_from_pool(position: Vector3, radius: float, wave_scale: int = -1
 		
 		to_global_active(explo_wave)
 		
-		if wave_scale < 0:
+		if wave_scale <= 0:
 			wave_scale = radius
 		
 		#print("WAVE SCALE ",wave_scale)
 		
 		var p = explo_wave.draw_pass_1
 		if p:
+			#print("COSO COSO ",wave_scale)
 			p.radius = wave_scale
 			p.height = wave_scale * 2
 			

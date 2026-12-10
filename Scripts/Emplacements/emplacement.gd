@@ -93,6 +93,7 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 	if armor_points < 1:
 		return
 	
+	
 	armor_points -= damage
 	armor_points = clamp(armor_points,0,max_armor_points)
 	
@@ -154,9 +155,20 @@ func activate() -> void:
 	#set_deferred("monitorable", true)
 	
 
+func take_fatal_damage() -> void:
+	take_damage(max_armor_points,null,global_position)
+
 func deactivate() -> void:
-	
 	if is_explosive:
+		if ingame_data:
+			ingame_data.deactivate()
+			ingame_data.queue_free()
+		var time: float = 1.0
+		var factor: float = randf_range(1.0,1.5)
+		if effects_manager:
+			time = effects_manager.fire_from_pool(global_position,collision_size).lifetime
+		
+		await get_tree().create_timer(time + factor).timeout
 		detonate()
 	
 	gets_disabled.emit()
@@ -487,11 +499,13 @@ func detonate() -> void:
 			t.shakes.emit(0.4,0.6)
 			t.call_deferred("recoil",global_position.direction_to(t.global_position),blast_rad * blast_damage)
 		
-			
+		if t is Emplacement:
+			t.call_deferred("take_fatal_damage")
+			continue
 		if t.has_method("detonate"):
 			t.call_deferred("detonate")
 			continue
-	deactivate()
+	#deactivate()
 
 
 func check_infantry(damage: int, point: Vector3, radius: float = blast_rad) -> void:

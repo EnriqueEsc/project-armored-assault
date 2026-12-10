@@ -197,17 +197,7 @@ func _ready() -> void:
 	tank_rigid.gets_disabled.connect(destroyed_dialog)
 	
 	
-	var occlusion_manager: OcclusionManager = OcclusionManager.INSTANCE
-	if occlusion_manager:
-		var dict: Dictionary = {
-			"parent_node": tank_rigid,
-			"ai_parent": self,
-			"max_render_distance": 500.0,
-			"max_process_distance": 1000.0,
-			"node_type": occlusion_manager.NodeTypes.AI
-		}
-		
-		occlusion_manager.add_to_occlusion(dict)
+	add_occlusion()
 	
 	
 	if current_team == Team.ALLY:
@@ -233,6 +223,20 @@ func _ready() -> void:
 	map_icon = tank_rigid.create_map_icon()
 	map_icon.modulate = message_color
 
+
+func add_occlusion() -> void:
+	var occlusion_manager: OcclusionManager = OcclusionManager.INSTANCE
+	if not occlusion_manager:
+		return
+	var dict: Dictionary = {
+		"parent_node": tank_rigid,
+		"ai_parent": self,
+		"max_render_distance": 500.0,
+		"max_process_distance": 1000.0,
+		"node_type": occlusion_manager.NodeTypes.AI
+	}
+		
+	occlusion_manager.add_to_occlusion(dict)
 
 func init_whiskers() -> void:
 	thinking_tick *= randf_range(0.8,1.2)

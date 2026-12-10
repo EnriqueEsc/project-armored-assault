@@ -88,6 +88,9 @@ var building_radius_squared: float = 0.0
 var infantry: Infantry_AI = null
 signal hit_check(damage: int, point: Vector3, radius: float)
 
+var use_stencil: bool = true
+var stencil_material: StandardMaterial3D = null
+
 func _ready() -> void:
 	
 	#if occlusion_node:
@@ -151,6 +154,25 @@ func _ready() -> void:
 		roof_side_pref_mesh = roof_side_pref_mesh_instance.mesh.duplicate()
 	else:
 		roof_side_pref_mesh = pref_mesh
+	
+	
+	if use_stencil:
+		stencil_material = StandardMaterial3D.new()
+		stencil_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		stencil_material.albedo_color = Color(1,1,1,0)
+		stencil_material.stencil_mode = BaseMaterial3D.STENCIL_MODE_OUTLINE
+		stencil_material.stencil_color = Color.BLACK
+		stencil_material.stencil_outline_thickness = 0.02
+		#stencil_material.stencil_reference = 2
+		
+		if inner_pref_mesh_instance:
+			pref_mesh = prepare_mesh_stencil(inner_pref_mesh_instance,null)
+		side_pref_mesh = prepare_mesh_stencil(side_pref_mesh_instance,pref_mesh)
+		corner_pref_mesh = prepare_mesh_stencil(corner_pref_mesh_instance,pref_mesh)
+		street_pref_mesh = prepare_mesh_stencil(street_pref_mesh_instance,pref_mesh)
+		roof_pref_mesh = prepare_mesh_stencil(roof_pref_mesh_instance,pref_mesh)
+		roof_corner_pref_mesh = prepare_mesh_stencil(roof_corner_pref_mesh_instance,pref_mesh)
+		roof_side_pref_mesh = prepare_mesh_stencil(roof_side_pref_mesh_instance,pref_mesh)
 	
 	var item_id = Building_Block_V2.Block_Types.INNER
 	var item_name = "Inner"
@@ -249,6 +271,21 @@ func _ready() -> void:
 	init_grid()
 	create_building_base()
 
+
+func prepare_mesh_stencil(mesh_instance: MeshInstance3D, fallback: Mesh) -> Mesh:
+	if not stencil_material:
+		return fallback
+	if not mesh_instance:
+		return fallback
+	
+	var new_mesh: Mesh = mesh_instance.mesh.duplicate()
+	var active_material = mesh_instance.get_active_material(0)
+	
+	if active_material:
+		var aux = active_material.duplicate()
+		aux.next_pass = stencil_material
+		new_mesh.surface_set_material(0,aux)
+	return new_mesh
 
 func init_grid() -> void:
 	if levels.is_empty():
@@ -435,6 +472,10 @@ func apply_shader_to_prefab(target_mesh: Mesh) -> void:
 	var new_material = material.duplicate() as ShaderMaterial
 	new_material.set_shader_parameter("texture_albedo", texture)
 	new_material.set_shader_parameter("albedo", color)
+	
+	if use_stencil and stencil_material:
+		new_material.next_pass = original_material.next_pass
+	
 	target_mesh.surface_set_material(0, new_material)
 
 func set_ghost_colission() -> void:

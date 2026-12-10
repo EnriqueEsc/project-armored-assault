@@ -142,6 +142,8 @@ func init_grid() -> void:
 		transform = transform.rotated(Vector3.UP,randf_range(0.0, TAU))
 
 		transform.origin = pos
+		var factor: float = randf_range(0.7,1.3)
+		transform.basis *= factor
 			
 		#var tree_global_position = to_global(pos)
 		multimesh.set_instance_transform(i, transform)

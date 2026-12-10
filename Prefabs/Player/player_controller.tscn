@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dgldqtulm4ymj" path="res://Scripts/Player/Tank_camera.gd" id="2_emxqw"]
 [ext_resource type="Script" uid="uid://c1amjgu5fo0td" path="res://Scripts/Player/HUD_boss_info.gd" id="3_7k3ju"]
 [ext_resource type="Script" uid="uid://dku4ev0ttriae" path="res://Scripts/Player/HUD_Minimap.gd" id="3_bnpm6"]
+[ext_resource type="Shader" uid="uid://dks6khx2giuyd" path="res://Shaders/vignette.gdshader" id="3_l8o8i"]
 [ext_resource type="Texture2D" uid="uid://b86g6wukndswo" path="res://Sprites/Test/lock_on.png" id="6_dem1y"]
 [ext_resource type="Texture2D" uid="uid://dnmrnp8u32y7x" path="res://icon.svg" id="7_x6g45"]
 [ext_resource type="Script" uid="uid://btlgcwps55nxo" path="res://Scripts/Game/Text/HUD_Dialog.gd" id="7_y13j2"]
@@ -13,6 +14,18 @@
 [ext_resource type="Texture2D" uid="uid://hv6ow2efb3rm" path="res://Sprites/Test/1771646306126.png" id="13_yfrtn"]
 [ext_resource type="Script" uid="uid://hg6l1epqoto0" path="res://Scripts/Player/HUD_Map.gd" id="15_6grxy"]
 [ext_resource type="Script" uid="uid://b4qtvehq7gqo6" path="res://Scripts/Menu/Utilities_menus/pause_menu.gd" id="16_u0f3t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bhunq"]
+shader = ExtResource("3_l8o8i")
+shader_parameter/color = Color(0, 0, 0, 0.5019608)
+shader_parameter/shape = 0
+shader_parameter/blend_mode = 0
+shader_parameter/intensity = 0.0
+shader_parameter/softness = 8.0
+shader_parameter/shape_scale = Vector2(1.2, 1.2)
+shader_parameter/edge_width = 0.30000001425
+shader_parameter/inverted = true
+shader_parameter/alpha_multiplier = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sn0t7"]
 shader = ExtResource("11_bnpm6")
@@ -46,6 +59,19 @@ offset_right = 576.0
 offset_bottom = 324.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Vignette" type="Control" parent="HUD/HUD_Player" unique_id=1554775099]
+anchors_preset = 0
+offset_right = 1150.0
+offset_bottom = 650.0
+
+[node name="HUD_Vignette" type="ColorRect" parent="HUD/HUD_Player/Vignette" unique_id=2095776153]
+material = SubResource("ShaderMaterial_bhunq")
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
 
 [node name="HUD_Minimap" type="Panel" parent="HUD/HUD_Player" unique_id=215204647]
 clip_contents = true

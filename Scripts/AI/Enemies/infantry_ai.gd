@@ -112,6 +112,8 @@ func move_unit(id: int, delta: float) -> void:
 	var flat_current: Vector3 = Vector3(current_pos.x,0.0,current_pos.z)
 	var flat_target: Vector3 = Vector3(target_pos.x,0.0,target_pos.z)
 	
+	if flat_current.distance_squared_to(flat_target) > 250.0:
+		return
 	if flat_current.distance_squared_to(flat_target) < 0.05:
 		unit["path_index"] += 1
 		if unit["path_index"] >= path.size():

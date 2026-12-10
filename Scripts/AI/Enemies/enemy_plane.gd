@@ -11,6 +11,22 @@ var counter: int = 0
 
 var active: bool = false
 
+func add_occlusion() -> void:
+	var occlusion_manager: OcclusionManager = OcclusionManager.INSTANCE
+	if not occlusion_manager:
+		return
+	var dict: Dictionary = {
+		"parent_node": tank_rigid,
+		"ai_parent": self,
+		"max_render_distance": 5000.0,
+		"max_process_distance": 10000.0,
+		"node_type": occlusion_manager.NodeTypes.AI
+	}
+		
+	occlusion_manager.add_to_occlusion(dict)
+	
+	tank_rigid.global_position = Vector3(5000,5000,5000)
+
 func _init_rigid() -> void:
 	#if is_instance_valid(occlusion_node):
 		#occlusion_node.queue_free()
@@ -225,7 +241,9 @@ func _physics_process(delta: float) -> void:
 	
 	#aim_to.emit(next_path + Vector3(randf_range(-50.0,50.0),0.0,randf_range(-50.0,50.0)))
 	aim_to.emit(next_path)
-	if tank_rigid.global_position.distance_squared_to(next_path) > 100.0 and counter == middle_point:
+	var dist: float = tank_rigid.global_position.distance_squared_to(next_path)
+	if dist > 100.0 and dist < 500.0 and counter == middle_point:
+		print("SEXOOOOOOOO")
 		tank_rigid.use_attachment(next_path)
 		tank_rigid.shoot()
 	

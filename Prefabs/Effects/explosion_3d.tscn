@@ -50,6 +50,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_wvylw"]
+resource_local_to_scene = true
 resource_name = "Effects_Icosphere"
 _surfaces = [{
 "aabb": AABB(-1.003235, -1.0949345, -1.0802313, 2.0869746, 2.086883, 2.1431282),

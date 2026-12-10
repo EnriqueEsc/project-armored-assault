@@ -139,7 +139,6 @@ size = Vector3(12, 2, 6)
 
 [node name="Enemy_drone6" type="CharacterBody3D" unique_id=391940438 node_paths=PackedStringArray("vehicle_turrets", "attachment", "model")]
 transform = Transform3D(3.059797e-07, 0, 1, 0, 1, 0, -1, 0, 3.059797e-07, 0, 0, 0)
-collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_lr34c")
 is_invulnerable = true

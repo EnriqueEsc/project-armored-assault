@@ -185,6 +185,8 @@ func init_grid() -> void:
 		var transform: Transform3D = Transform3D.IDENTITY
 		transform = transform.rotated(Vector3.UP, randf_range(0.0, TAU))
 		transform.origin = tree_points[i]
+		var factor: float = randf_range(0.3,1.0)
+		transform.basis *= factor
 		
 		mm.set_instance_transform(local_index,transform)
 		var tree: Dictionary = {
