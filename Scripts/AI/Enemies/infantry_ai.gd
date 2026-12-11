@@ -37,6 +37,8 @@ var attack_range: float = 25.0
 var attack_tick: float = 0.05
 var attack_timer: float = 0.0
 
+var ray_result: PhysicsIntersectRayResult3D = PhysicsIntersectRayResult3D.new()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -258,7 +260,7 @@ func _check_raycast(from: Vector3, to: Vector3) -> void:
 	caster.to = end
 	
 	var cam: Tank_camera = Tank_camera.INSTANCE
-	
+	'''
 	var hits = space_state.intersect_ray(caster)
 	
 	if not hits.is_empty():
@@ -266,7 +268,17 @@ func _check_raycast(from: Vector3, to: Vector3) -> void:
 		if from.distance_squared_to(pos) < max_aproximation_dist_squared:
 			end = pos
 			#print("SEGSS ",hits)
+	'''
 	
+	
+	
+	
+	
+	if space_state.intersect_ray_into(caster,ray_result):
+		var pos: Vector3 = ray_result.position
+		if from.distance_squared_to(pos) < max_aproximation_dist_squared:
+			end = pos
+			#print("SEGSS ",hits)
 	
 	if debug_line and cam:
 		debug_line.set_point_position(0,cam.unproject_position(from))
@@ -285,10 +297,10 @@ func _check_raycast_move(id:int, transform: Transform3D, from: Vector3, to: Vect
 	caster.to = end
 	
 	
-	var hits = space_state.intersect_ray(caster)
 	
-	if not hits.is_empty():
-		var pos: Vector3 = hits.position
+	
+	if space_state.intersect_ray_into(caster,ray_result):
+		var pos: Vector3 = ray_result.position
 		if from.distance_squared_to(pos) < max_aproximation_dist_squared:
 			end = pos
 			#transform.origin = end
@@ -311,10 +323,10 @@ func _check_raycast_move(id:int, transform: Transform3D, from: Vector3, to: Vect
 	caster.from = ground_start
 	caster.to = ground_end
 	
-	hits = space_state.intersect_ray(caster)
-	if not hits.is_empty():
+	
+	if space_state.intersect_ray_into(caster,ray_result):
 		var aux: float = 1.0 / 3.0
-		var target_y: float = hits.position.y + aux
+		var target_y: float = ray_result.position.y + aux
 		
 		if (target_y - from.y) < max_vertical_move:
 			transform.origin.y = target_y

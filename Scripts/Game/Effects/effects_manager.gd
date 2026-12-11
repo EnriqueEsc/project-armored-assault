@@ -847,6 +847,8 @@ func set_emission_in_gpu_particles(ef: GPUParticles3D) -> void:
 			var mat = mesh.surface_get_material(0) as StandardMaterial3D
 			if mat:
 				mat.emission_enabled = enable_emission
+				if not enable_emission:
+					mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 
 

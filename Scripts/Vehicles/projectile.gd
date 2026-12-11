@@ -538,6 +538,8 @@ func detonate() -> void:
 func set_emission_in_material(mesh: MeshInstance3D, enable_emission: bool = Settings_Manager.INSTANCE.enable_emmisions) -> void:
 		if mesh.material_override and mesh.material_override is StandardMaterial3D:
 			mesh.material_override.emission_enabled = enable_emission
+			if not enable_emission:
+				mesh.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		if mesh.mesh is QuadMesh:
 			if not enable_emission:
 				mesh.queue_free()

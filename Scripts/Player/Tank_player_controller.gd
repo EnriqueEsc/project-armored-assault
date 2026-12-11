@@ -426,7 +426,7 @@ func _physics_process(delta: float) -> void:
 		var stick_input = Input.get_vector("Aim_Left", "Aim_Right", "Aim_Up", "Aim_Down")
 		if stick_input.length_squared() > 0.04:
 			stick_input = stick_input.normalized() * 5.0
-		Input.warp_mouse(get_viewport().get_mouse_position() + stick_input)
+		#Input.warp_mouse(get_viewport().get_mouse_position() + stick_input)
 		
 	#tank_rigid.allign_with_floor(delta)
 	

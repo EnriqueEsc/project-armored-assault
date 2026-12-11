@@ -281,6 +281,9 @@ func prepare_mesh_stencil(mesh_instance: MeshInstance3D, fallback: Mesh) -> Mesh
 	var new_mesh: Mesh = mesh_instance.mesh.duplicate()
 	var active_material = mesh_instance.get_active_material(0)
 	
+	if not active_material:
+		active_material = StandardMaterial3D.new()
+	
 	if active_material:
 		var aux = active_material.duplicate()
 		aux.next_pass = stencil_material
@@ -437,7 +440,7 @@ func create_building_base() -> void:
 	#collider.blocks.clear()
 	col.shape = shape
 	call_deferred("add_child",collider)
-	collider.call_deferred("set_global_position",Vector3(global_position.x,-2.5,global_position.z))
+	collider.call_deferred("set_global_position",Vector3(global_position.x,-2.75,global_position.z))
 	collider.call_deferred("add_child",col)
 	collider.collision = col
 	
@@ -445,6 +448,7 @@ func create_building_base() -> void:
 	shape.size = size
 	var mesh = MeshInstance3D.new()
 	mesh.mesh = shape
+	mesh.mesh = prepare_mesh_stencil(mesh,null)
 	collider.mesh = mesh
 	
 	collider.call_deferred("add_child",mesh)

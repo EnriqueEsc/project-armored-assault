@@ -1,16 +1,18 @@
 [gd_scene format=4 uid="uid://pg5f3rmaed7x"]
 
+[ext_resource type="Texture2D" uid="uid://ctvv0h0ayks1w" path="res://Models/Test/Effects/Effects_Spark.png" id="1_ort77"]
+
 [sub_resource type="Gradient" id="Gradient_kuf18"]
 colors = PackedColorArray(1, 1, 0, 1, 0.15487584, 0.15487605, 0.15487596, 0.31764707)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_q8sys"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ttg22"]
 gradient = SubResource("Gradient_kuf18")
 
 [sub_resource type="Curve" id="Curve_8v607"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3253012, 0.47321433), 0.0, 0.0, 0, 0, Vector2(0.68674695, 0.58928573), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.4631411, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="CurveTexture" id="CurveTexture_l6h6x"]
+[sub_resource type="CurveTexture" id="CurveTexture_v7gu7"]
 curve = SubResource("Curve_8v607")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8v607"]
@@ -22,44 +24,53 @@ initial_velocity_max = 8.0
 gravity = Vector3(0, -12, 0)
 scale_min = 0.0
 scale_max = 1.5
-scale_curve = SubResource("CurveTexture_l6h6x")
-color_ramp = SubResource("GradientTexture1D_q8sys")
+scale_curve = SubResource("CurveTexture_v7gu7")
+color_ramp = SubResource("GradientTexture1D_ttg22")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8v607"]
-albedo_color = Color(1, 1, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_embo1"]
+resource_name = "Spark"
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("1_ort77")
+roughness = 0.5
 emission_enabled = true
 emission = Color(1, 0.8117647, 0, 1)
 emission_energy_multiplier = 16.0
+disable_receive_shadows = true
+metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ort77"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_03j0j"]
 _surfaces = [{
 "aabb": AABB(-0.07499999, -0.375, -0.07499999, 0.14999998, 0.75, 0.14999998),
-"format": 34359742465,
+"format": 34896613377,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAgABAAMAAQAAAAQABAADAAEAAAACAAUAAAAFAAQAAgADAAUABQADAAQA"),
+"name": "Spark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AAAAAAAAwL4AAACAAAAAAAAAAACYmZk9mJmZPQAAAAAAAACAAAAAAAAAwD4AAACAmJmZvQAAAAAAAACAAAAAAAAAAACYmZm9")
+"vertex_data": PackedByteArray("/38AAP9/AAD/f/9///8AAP///3//fwAA/3////9/AAAAAP9//38AAP9//38AAAAA")
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ttg22"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_mblea"]
 resource_name = "Effects_Cube_007"
 _surfaces = [{
 "aabb": AABB(-0.07499999, -0.375, -0.07499999, 0.14999998, 0.75, 0.14999998),
-"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/"),
-"format": 34359742487,
+"attribute_data": PackedByteArray("/3//f/+ft77/f0bB/5//f/+/t77/n0bB/7+3vv+/////n0bB/39Gwf+ft77/n////9+3vv/f////v0bB/7//f//ft77/v0bB/99Gwf/f/3///7e+//+3vv//////30bB"),
+"format": 34896613399,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcA"),
-"material": SubResource("StandardMaterial3D_8v607"),
+"material": SubResource("StandardMaterial3D_embo1"),
+"name": "Spark",
 "primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
+"uv_scale": Vector4(1.1313708, 2, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAAAAwL4AAACAAAAAAAAAAACYmZk9mJmZPQAAAAAAAACAAAAAAAAAwL4AAACAAAAAAAAAAACYmZm9mJmZvQAAAAAAAACAAAAAAAAAAACYmZm9AAAAAAAAwD4AAACAmJmZvQAAAAAAAACAmJmZPQAAAAAAAACAAAAAAAAAAACYmZk9AAAAAAAAwD4AAACAmJmZPQAAAAAAAACAAAAAAAAAwD4AAACAAAAAAAAAAACYmZm9AAAAAAAAwL4AAACAmJmZPQAAAAAAAACAAAAAAAAAAACYmZm9AAAAAAAAAACYmZk9AAAAAAAAwL4AAACAmJmZvQAAAAAAAACAmJmZvQAAAAAAAACAAAAAAAAAwD4AAACAAAAAAAAAAACYmZk9LrpddP///z8uul10////Py66XXT///8/ogsuOv///7+iCy46////v6ILLjr///+/ogvQxf///7+iC9DF////v6IL0MX///+/Lrqhi////z8uuqGL////Py66oYv///8/XPTQxf///79c9NDF////v1z00MX///+/XPQuOv///79c9C46////v1z0Ljr///+/0EVddP///z/QRV10////P9BFXXT///8/0EWhi////z/QRaGL////P9BFoYv///8/")
+"vertex_data": PackedByteArray("/38AAP9/evj/f/9///96+P///3//f3r4/38AAP9/7vz/f/9/AADu/AAA/3//f+78/3//fwAAgvj/f////3+C+AAA/3//f4L4////f/9/2/z/f/9////b/P9/////f9v8////f/9/7vz/f////3/u/P9//38AAO78/38AAP9/gvj///9//3+C+P9//38AAIL4/3//f///2/z/fwAA/3/b/AAA/3//f9v8AAD/f/9/evj/f////396+P9//3///3r4lwMx25cDMduXAzHb0CuLd9Ari3fQK4t3Tfy7p038u6dN/LuncwipInMIqSJzCKkiLtRziC7Uc4gu1HOIsQNDWLEDQ1ixA0NYi/dV3Yv3Vd2L91XdZ/zNJGf8zSRn/M0k")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ort77")
+shadow_mesh = SubResource("ArrayMesh_03j0j")
 
 [node name="Spark" type="GPUParticles3D" unique_id=130900469]
 emitting = false
@@ -70,4 +81,4 @@ explosiveness = 1.0
 randomness = 0.7
 collision_base_size = 1.0
 process_material = SubResource("ParticleProcessMaterial_8v607")
-draw_pass_1 = SubResource("ArrayMesh_ttg22")
+draw_pass_1 = SubResource("ArrayMesh_mblea")

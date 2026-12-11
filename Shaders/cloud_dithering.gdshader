@@ -9,7 +9,7 @@ uniform float shadow_opacity = 0.8;
 uniform vec2 cloud_speed = vec2(0.02, 0.01);
 
 float rand(vec2 co){
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
 }
 
 void fragment() {

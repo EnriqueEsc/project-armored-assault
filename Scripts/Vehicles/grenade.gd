@@ -146,9 +146,11 @@ func activate() -> void:
 		return
 	
 	if grenade_Type != GrenadeType.Impact:
-		fake_light.mesh.size = Vector2.ZERO
+		if fake_light:
+			fake_light.mesh.size = Vector2.ZERO
 	else:
-		fake_light.mesh.size = fake_light_original_size
+		if fake_light:
+			fake_light.mesh.size = fake_light_original_size
 	armed = false
 	rigid.visible = true
 	rigid.process_mode = Node.PROCESS_MODE_INHERIT

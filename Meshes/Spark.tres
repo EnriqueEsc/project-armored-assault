@@ -9,7 +9,7 @@ albedo_texture = ExtResource("1_bsl8d")
 roughness = 0.5
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_l5fus"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_4nhsl"]
 _surfaces = [{
 "aabb": AABB(-0.07499999, -0.375, -0.07499999, 0.14999998, 0.75, 0.14999998),
 "format": 34896613377,
@@ -39,4 +39,4 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/38AAP9/evj/f/9///96+P///3//f3r4/38AAP9/7vz/f/9/AADu/AAA/3//f+78/3//fwAAgvj/f////3+C+AAA/3//f4L4////f/9/2/z/f/9////b/P9/////f9v8////f/9/7vz/f////3/u/P9//38AAO78/38AAP9/gvj///9//3+C+P9//38AAIL4/3//f///2/z/fwAA/3/b/AAA/3//f9v8AAD/f/9/evj/f////396+P9//3///3r4lwMx25cDMduXAzHb0CuLd9Ari3fQK4t3Tfy7p038u6dN/LuncwipInMIqSJzCKkiLtRziC7Uc4gu1HOIsQNDWLEDQ1ixA0NYi/dV3Yv3Vd2L91XdZ/zNJGf8zSRn/M0k")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_l5fus")
+shadow_mesh = SubResource("ArrayMesh_4nhsl")

@@ -26,7 +26,7 @@ void vertex() {
 		if (attachment_type == 0) {
 			mask = smoothstep(0.0, 0.2, UV.x);
 			wave_axis = VERTEX.x;
-	    } else {
+		} else {
 			mask = smoothstep(0.0, 0.2, UV.y);
 			wave_axis = VERTEX.y;
 		}
