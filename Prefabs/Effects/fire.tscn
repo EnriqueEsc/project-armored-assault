@@ -41,9 +41,6 @@ color_ramp = SubResource("GradientTexture1D_f4l6q")
 transparency = 1
 vertex_color_use_as_albedo = true
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_kuf18"]
 material = SubResource("StandardMaterial3D_kuf18")
@@ -137,7 +134,7 @@ draw_pass_1 = SubResource("QuadMesh_kuf18")
 script = ExtResource("1_22e2w")
 
 [node name="Fake_Light" type="MeshInstance3D" parent="." unique_id=1690803610]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.7597447, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.39090627, 0)
 material_override = SubResource("ShaderMaterial_riqys")
 mesh = SubResource("QuadMesh_bhunq")
 script = ExtResource("3_82ur6")

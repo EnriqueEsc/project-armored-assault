@@ -64,6 +64,12 @@ func _ready() -> void:
 	#var mesh: CapsuleMesh = CapsuleMesh.new()
 	var mesh = load("res://Meshes/Infantry.tres")
 	mesh = mesh as Mesh
+	
+	var mat: StandardMaterial3D = mesh.surface_get_material(0)
+	mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_OUTLINE
+	mat.stencil_outline_thickness = 0.1
+	mesh.surface_set_material(0,mat)
+	
 	mm.mesh = mesh
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh_instance.multimesh = mm

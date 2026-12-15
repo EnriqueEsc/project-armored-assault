@@ -7,6 +7,7 @@ var running_time: float = 0
 static var Vehicle_Material_Override: StandardMaterial3D = null
 static var Vehicle_Material_Overlay: StandardMaterial3D = null
 static var Building_Shader_Material = preload("res://Shaders/see_tank.gdshader")
+#static var Building_Shader_Material = preload("res://Shaders/see_tank_exp.gdshader")
 static var Folliage_Shader_Material = preload("res://Shaders/tree_wind.gdshader")
 
 const SETTINGS_PATH = "user://settings.cfg"
@@ -104,11 +105,13 @@ func initialize_materials() -> void:
 	Vehicle_Material_Override.render_priority = 0
 	Vehicle_Material_Override.stencil_mode = BaseMaterial3D.STENCIL_MODE_OUTLINE
 	Vehicle_Material_Override.stencil_color = Color.BLACK
+	#Vehicle_Material_Override.stencil_reference = 2
 	
 	Vehicle_Material_Overlay.transparency =BaseMaterial3D.TRANSPARENCY_ALPHA
 	Vehicle_Material_Overlay.render_priority = 1
 	#Vehicle_Material_Overlay.stencil_outline_thickness = 0.3
 	Vehicle_Material_Overlay.albedo_color.a = 0.0
+	#Vehicle_Material_Overlay.stencil_reference = 2
 	if Settings_Manager.INSTANCE.enable_emmisions:
 		#Vehicle_Material_Overlay.emission_enabled = true
 		Vehicle_Material_Overlay.emission = Color.ORANGE

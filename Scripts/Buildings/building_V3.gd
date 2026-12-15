@@ -88,8 +88,9 @@ var building_radius_squared: float = 0.0
 var infantry: Infantry_AI = null
 signal hit_check(damage: int, point: Vector3, radius: float)
 
-var use_stencil: bool = true
+var use_stencil: bool = false
 var stencil_material: StandardMaterial3D = null
+#var stencil_material: ShaderMaterial = null
 
 func _ready() -> void:
 	
@@ -163,8 +164,16 @@ func _ready() -> void:
 		stencil_material.stencil_mode = BaseMaterial3D.STENCIL_MODE_OUTLINE
 		stencil_material.stencil_color = Color.BLACK
 		stencil_material.stencil_outline_thickness = 0.02
+		#stencil_material.render_priority = 0
 		#stencil_material.stencil_reference = 2
 		
+		'''
+		stencil_material = ShaderMaterial.new()
+		stencil_material.shader = load("res://Shaders/building_stencil.gdshader")
+		stencil_material.set_shader_parameter("outline_color",Color.BLACK)
+		stencil_material.set_shader_parameter("outline_thickness",0.02)
+		stencil_material.render_priority = 0
+		'''
 		if inner_pref_mesh_instance:
 			pref_mesh = prepare_mesh_stencil(inner_pref_mesh_instance,null)
 		side_pref_mesh = prepare_mesh_stencil(side_pref_mesh_instance,pref_mesh)
@@ -273,10 +282,11 @@ func _ready() -> void:
 
 
 func prepare_mesh_stencil(mesh_instance: MeshInstance3D, fallback: Mesh) -> Mesh:
-	if not stencil_material:
-		return fallback
 	if not mesh_instance:
 		return fallback
+		
+	if not stencil_material:
+		return mesh_instance.mesh
 	
 	var new_mesh: Mesh = mesh_instance.mesh.duplicate()
 	var active_material = mesh_instance.get_active_material(0)
@@ -286,6 +296,11 @@ func prepare_mesh_stencil(mesh_instance: MeshInstance3D, fallback: Mesh) -> Mesh
 	
 	if active_material:
 		var aux = active_material.duplicate()
+		if aux is BaseMaterial3D:
+			aux.stencil_mode = BaseMaterial3D.STENCIL_MODE_CUSTOM
+			aux.stencil_flags = BaseMaterial3D.STENCIL_FLAG_WRITE
+			aux.stencil_compare = BaseMaterial3D.STENCIL_COMPARE_ALWAYS
+			aux.stencil_reference = 2
 		aux.next_pass = stencil_material
 		new_mesh.surface_set_material(0,aux)
 	return new_mesh

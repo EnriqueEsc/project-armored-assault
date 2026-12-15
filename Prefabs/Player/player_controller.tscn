@@ -422,7 +422,7 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[color=red][font_size=38]DEAD[/font_size]
 
-Press Spacebar
+Press [LeftClick]
 to respawn[/color]"
 horizontal_alignment = 1
 
@@ -450,7 +450,7 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[color=green][font_size=38]VICTORY[/font_size]
 
-Press Spacebar
+Press [LeftClick]
 to go back to main menu[/color]"
 horizontal_alignment = 1
 

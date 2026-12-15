@@ -449,6 +449,8 @@ Use_Consumable={
 rendering_device/vulkan/max_descriptors_per_pool=128
 textures/streaming/enabled=true
 occlusion_culling/use_occlusion_culling=true
+anti_aliasing/default_filters/anisotropic_filtering_level=3
+anti_aliasing/canvas_textures/default_texture_filter=1
 
 [shader_globals]
 

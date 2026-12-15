@@ -198,14 +198,17 @@ func initialize_stencil() -> void:
 		for m in model:
 			if is_instance_valid(m):
 				var albedo_texture = null
+				var albedo_color: Color = Color.WHITE
 				var aux = m.get_active_material(0).duplicate()
 				if aux is StandardMaterial3D:
 					albedo_texture = aux.albedo_texture
+					albedo_color = aux.albedo_color
 				var override = Settings_Manager.INSTANCE.Vehicle_Material_Override.duplicate() if Settings_Manager.INSTANCE else null
 				var overlay = Settings_Manager.INSTANCE.Vehicle_Material_Overlay.duplicate() if Settings_Manager.INSTANCE else null
 				if override:
 					if albedo_texture:
 						override.albedo_texture = albedo_texture
+						override.albedo_color = albedo_color
 					m.material_override = override
 				if overlay:
 					material = overlay.duplicate()
