@@ -23,11 +23,23 @@ var last_time_hit_shown: float = 0
 
 var cursor: Sprite2D = null
 
-var aim_assist_type: Settings_Manager.Aim_Assist_Type = Settings_Manager.Aim_Assist_Type.None
+var aim_assist_type: Settings_Manager.Aim_Assist_Type = Settings_Manager.Aim_Assist_Type.NONE
 
 var tank_mode_label: RichTextLabel = null
 
+static var OVERHEAT: String = "OH"
+static var RELOADING: String = "Rld"
+static var HIT: String = "TTT"
+static var SKATING: String = "Skt"
+static var DEPLOYED: String = "Dpd"
+
 func _ready() -> void:
+	
+	OVERHEAT = LocalizationManager.get_text("COMMON_TERMS.OVERHEAT").to_upper()
+	RELOADING = LocalizationManager.get_text("COMMON_TERMS.RELOADING").to_upper()
+	HIT = LocalizationManager.get_text("COMMON_TERMS.HIT").to_upper()
+	SKATING = LocalizationManager.get_text("VEHICLE_MODES.SKATING")
+	DEPLOYED = LocalizationManager.get_text("VEHICLE_MODES.DEPLOYED")
 	
 	call_deferred("set_position",Vector2(1000,1000))
 	
@@ -56,7 +68,7 @@ func _ready() -> void:
 	hitmarker.size = hitmarker.custom_minimum_size
 	hitmarker.pivot_offset = hitmarker.size / 2.0
 	hitmarker.fit_content = true
-	hitmarker.text = "HIT"
+	hitmarker.text = HIT
 	hitmarker.add_theme_font_size_override("normal_font_size", 20)
 	hitmarker.add_theme_constant_override("outline_size", 5)
 	hitmarker.add_theme_color_override("outline_color", Color.BLACK)
@@ -74,7 +86,7 @@ func _ready() -> void:
 	cursor.visible = true
 	call_deferred("add_child",cursor)
 	
-	if aim_assist_type != Settings_Manager.Aim_Assist_Type.Box:
+	if aim_assist_type != Settings_Manager.Aim_Assist_Type.BOX:
 		var aux = lower_container.size.x / 2.0
 		var centered_hitmarker_pos = lower_container.pivot_offset - Vector2(aux,-15.0)
 		lower_container.call_deferred("set_position",centered_hitmarker_pos)
@@ -155,7 +167,7 @@ func draw_line_to_points(array: Array[NodeInGameData]) -> void:
 
 func draw_aim_box_basic(aim_assist_type: Settings_Manager.Aim_Assist_Type, size: float, original_color: Color = self.original_color,width: float = 2.0) -> void:
 	self.aim_assist_type = aim_assist_type
-	if self.aim_assist_type != Settings_Manager.Aim_Assist_Type.Box:
+	if self.aim_assist_type != Settings_Manager.Aim_Assist_Type.BOX:
 		return
 	
 	var box_corners: Array[Vector2] = [Vector2(-size,size),Vector2(size,size),Vector2(size,-size),Vector2(-size,-size),Vector2(-size,size)]
@@ -227,7 +239,7 @@ func show_marker(node: NodeInGameData, color: Color = original_color) -> void:
 
 func show_visible(b: bool) -> void:
 	visible = b
-	if aim_assist_type != Settings_Manager.Aim_Assist_Type.Box:
+	if aim_assist_type != Settings_Manager.Aim_Assist_Type.BOX:
 		return
 	if marker.visible != b:
 		if not b:
@@ -298,7 +310,7 @@ func set_indicator_fill(value: float, is_reloading: bool, priority: Vehicle_turr
 
 
 func create_indicator(priority: Vehicle_turret.Turret_Priority, fire_type: Turret_Weapon.Fire_Mode) -> int:
-	if aim_assist_type != Settings_Manager.Aim_Assist_Type.Box:
+	if aim_assist_type != Settings_Manager.Aim_Assist_Type.BOX:
 		return 0
 	var container: HBoxContainer = null
 	var indicators: Array[ProgressBar] = []
@@ -341,10 +353,10 @@ func create_indicator(priority: Vehicle_turret.Turret_Priority, fire_type: Turre
 	var label_text: String = ""
 	
 	match fire_type:
-		Turret_Weapon.Fire_Mode.Auto:
-			label_text = "OVERHEAT"
+		Turret_Weapon.Fire_Mode.AUTO:
+			label_text = OVERHEAT
 		_:
-			label_text = "RELOADING"
+			label_text = RELOADING
 	
 	var label = RichTextLabel.new()
 	label.scroll_active = false
@@ -393,15 +405,15 @@ func _process(delta: float) -> void:
 			hitmarker.visible = false
 
 func update_tank_mode(mode: Tank_Rigid.TankModes) -> void:
-	if aim_assist_type != Settings_Manager.Aim_Assist_Type.Box:
+	if aim_assist_type != Settings_Manager.Aim_Assist_Type.BOX:
 		return
 	if not tank_mode_label:
 		return
 	var text: String = ""
 	match mode:
 		Tank_Rigid.TankModes.MechBooster:
-			text = "Skating"
+			text = SKATING
 		Tank_Rigid.TankModes.SiegeDeployed:
-			text = "Deployed"
+			text = DEPLOYED
 	if tank_mode_label.text != text:
 		tank_mode_label.text = text

@@ -5,9 +5,9 @@ static var INSTANCE: Save_File_Manager = null
 
 var CURRENT_PATH: String = "user://test.json"
 const DEFAULT_SAVE_DATA: Dictionary = {
-	"tank_kills_record": 0,
-	"total_score" : 0,
-	"tanks_unlocked" : ["tank"]
+	"TANK_KILLS_RECORD": 0,
+	"TOTAL_SCORE" : 0,
+	"TANKS_UNLOCKED" : ["tank"]
 }
 
 var current_save_data: Dictionary = DEFAULT_SAVE_DATA.duplicate(true)
@@ -57,11 +57,11 @@ func load_game() -> bool:
 			var loaded_data = json.get_data()
 			current_save_data = DEFAULT_SAVE_DATA.duplicate(true)
 			current_save_data.merge(loaded_data,true)
-			print("EXISTE SAVE FILE --- TANK KILLS: ",current_save_data["tank_kills_record"]," --- SCORE: ",current_save_data["total_score"])
+			print("EXISTE SAVE FILE --- TANK KILLS: ",current_save_data["TANK_KILLS_RECORD"]," --- SCORE: ",current_save_data["TOTAL_SCORE"])
 			
 			load_tanks_data()
 			load_missions_data()
-			print("ola, ",current_save_data["tanks_unlocked"])
+			print("ola, ",current_save_data["TANKS_UNLOCKED"])
 			print(tanks_unlocked)
 			return true
 		else:
@@ -78,15 +78,15 @@ func load_game() -> bool:
 	return false
 
 func tank_kills_record() -> void:
-	current_save_data["tank_kills_record"] += 1
+	current_save_data["TANK_KILLS_RECORD"] += 1
 	save_game()
 
 func score_record(score: int) -> void:
-	current_save_data["total_score"] += score
+	current_save_data["TOTAL_SCORE"] += score
 	save_game()
 
 func check_has_tank(tank: Tank_Data) -> bool:
-	return current_save_data["tanks_unlocked"].has(tank.filename)
+	return current_save_data["TANKS_UNLOCKED"].has(tank.filename)
 
 func get_random_tank_reward() -> Tank_Data:
 	var res: Tank_Data
@@ -99,15 +99,15 @@ func get_random_tank_reward() -> Tank_Data:
 	return res
 
 func unlock_tank(tank: Tank_Data) -> void:
-	if current_save_data["tanks_unlocked"].has(tank.filename):
+	if current_save_data["TANKS_UNLOCKED"].has(tank.filename):
 		print("+1000 lince")
 		score_record(1000)
 		return
 	
-	print(current_save_data["tanks_unlocked"])
-	current_save_data["tanks_unlocked"].append(tank.filename)
+	print(current_save_data["TANKS_UNLOCKED"])
+	current_save_data["TANKS_UNLOCKED"].append(tank.filename)
 	print("FFFF ",tank.filename)
-	print(current_save_data["tanks_unlocked"])
+	print(current_save_data["TANKS_UNLOCKED"])
 	save_game()
 	load_tanks_data()
 
@@ -196,35 +196,35 @@ func load_missions_data() -> void:
 
 func load_unlocked_tanks() -> void:
 	tanks_unlocked.clear()
-	var names: Array = current_save_data["tanks_unlocked"]
+	var names: Array = current_save_data["TANKS_UNLOCKED"]
 	var changed: bool = false
 	var aux: Array[String] = []
 	
 	for t in all_tanks:
 		aux.append(t.filename)
-		for n in current_save_data["tanks_unlocked"]:
+		for n in current_save_data["TANKS_UNLOCKED"]:
 			if n == (t.tank_Name):
-				current_save_data["tanks_unlocked"][current_save_data["tanks_unlocked"].find(n)] = t.filename
+				current_save_data["TANKS_UNLOCKED"][current_save_data["TANKS_UNLOCKED"].find(n)] = t.filename
 				changed = true
 	
 	for i in 5:
-		for n in current_save_data["tanks_unlocked"]:
+		for n in current_save_data["TANKS_UNLOCKED"]:
 			#print("REVISANDO ",n)
 			if not aux.has(n):
 				#print("BORRANDO ",n)
-				current_save_data["tanks_unlocked"].erase(n)
+				current_save_data["TANKS_UNLOCKED"].erase(n)
 				changed = true
 	
-	#for n in current_save_data["tanks_unlocked"]:
+	#for n in current_save_data["TANKS_UNLOCKED"]:
 	#	print(n)
 	
-	if current_save_data["tanks_unlocked"].is_empty():
-		current_save_data["tanks_unlocked"].append("tank")
+	if current_save_data["TANKS_UNLOCKED"].is_empty():
+		current_save_data["TANKS_UNLOCKED"].append("tank")
 		changed = true
 	
 	if changed:
 		save_game()
-		names = current_save_data["tanks_unlocked"]
+		names = current_save_data["TANKS_UNLOCKED"]
 	
 	#for n in names:
 	#	print("PRESENTANDO ",n)

@@ -6,8 +6,8 @@ var rigid_mesh: MeshInstance3D = null
 var counter: float = 0.0
 @export var detonation_time: float = 2.0
 
-enum GrenadeType {Time, Impact, TimeAndImpact}
-@export var grenade_Type: GrenadeType = GrenadeType.Time
+enum GrenadeType {TIME, IMPACT, TIME_AND_IMPACT}
+@export var grenade_Type: GrenadeType = GrenadeType.TIME
 var armed: bool = false
 
 func set_shape_cast() -> void:
@@ -24,7 +24,7 @@ func set_shape_cast() -> void:
 		if c is MeshInstance3D:
 			rigid_mesh = c
 	
-	if grenade_Type != GrenadeType.Time:
+	if grenade_Type != GrenadeType.TIME:
 		rigid.contact_monitor = true
 		rigid.max_contacts_reported = 1
 		rigid.body_entered.connect(_on_body_entered)
@@ -44,15 +44,15 @@ func set_shape_cast() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	rotate_fake_light()
-	if grenade_Type == GrenadeType.Impact:
+	if grenade_Type == GrenadeType.IMPACT:
 		return
 	counter += delta
-	if grenade_Type == GrenadeType.Time:
+	if grenade_Type == GrenadeType.TIME:
 		update_fake_light()
-	if grenade_Type == GrenadeType.TimeAndImpact and armed:
+	if grenade_Type == GrenadeType.TIME_AND_IMPACT and armed:
 		update_fake_light()
 	if counter > detonation_time:
-		if grenade_Type == GrenadeType.TimeAndImpact:
+		if grenade_Type == GrenadeType.TIME_AND_IMPACT:
 			armed = true
 			return
 		if detonated:
@@ -69,8 +69,8 @@ func rotate_fake_light() -> void:
 func update_fake_light() -> void:
 	if not fake_light:
 		return
-	var start_value = 0.75 if grenade_Type == GrenadeType.TimeAndImpact else 0.2
-	var factor = 1 if grenade_Type == GrenadeType.TimeAndImpact else 5
+	var start_value = 0.75 if grenade_Type == GrenadeType.TIME_AND_IMPACT else 0.2
+	var factor = 1 if grenade_Type == GrenadeType.TIME_AND_IMPACT else 5
 	var light = start_value + abs(sin(counter * factor))
 	#print("LIGHT ",light)
 	light = clampf(light,start_value,1.5)
@@ -145,7 +145,7 @@ func activate() -> void:
 	if not rigid:
 		return
 	
-	if grenade_Type != GrenadeType.Impact:
+	if grenade_Type != GrenadeType.IMPACT:
 		if fake_light:
 			fake_light.mesh.size = Vector2.ZERO
 	else:
@@ -213,7 +213,7 @@ func _on_body_entered(body):
 
 
 func detonate() -> void:
-	if grenade_Type == GrenadeType.TimeAndImpact and not armed:
+	if grenade_Type == GrenadeType.TIME_AND_IMPACT and not armed:
 		return
 	
 	if detonated:
@@ -234,17 +234,17 @@ func detonate() -> void:
 	var explosion = SphereShape3D.new()
 	explosion.radius = blast_rad
 	
-	var query = PhysicsShapeQueryParameters3D.new()
-	query.shape = explosion
-	query.transform = Transform3D(Basis(), rigid.global_position)
-	query.collision_mask = 1
-	query.collide_with_areas = false
-	query.collide_with_bodies = true
+	var grenade_query = PhysicsShapeQueryParameters3D.new()
+	grenade_query.shape = explosion
+	grenade_query.transform = Transform3D(Basis(), rigid.global_position)
+	grenade_query.collision_mask = 1
+	grenade_query.collide_with_areas = false
+	grenade_query.collide_with_bodies = true
 	
-	query.exclude = [rigid.get_rid()] 
+	grenade_query.exclude = [rigid.get_rid()] 
 	
 	var space = rigid.get_world_3d().direct_space_state
-	var targets = space.intersect_shape(query,blast_det_max_entities)
+	var targets = space.intersect_shape(grenade_query,blast_det_max_entities)
 	
 	var hitted_enemies = []
 	

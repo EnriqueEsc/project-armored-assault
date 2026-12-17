@@ -31,7 +31,7 @@ var origin: Vehicle_Rigid
 
 signal shoot_recharge(charge: float, is_reloading: bool)
 
-@export var fire_mode: Turret_Weapon.Fire_Mode = Turret_Weapon.Fire_Mode.Semi
+@export var fire_mode: Turret_Weapon.Fire_Mode = Turret_Weapon.Fire_Mode.SEMI
 @export var bullets_per_burst: int = 1
 @export var time_between_burst: float = 4.0
 var original_time_between_burst: float = 4.0
@@ -160,7 +160,7 @@ func calculate_travel_time_to_point(point: Vector3) -> float:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	set_process(fire_mode == Turret_Weapon.Fire_Mode.Burst)
+	set_process(fire_mode == Turret_Weapon.Fire_Mode.BURST)
 	
 	if static_model:
 		return
@@ -230,7 +230,7 @@ func create_projectiles(team: Basic_AI.Team) -> void:
 				
 			if not w.shoot_recharge.is_connected(shoot_recharge.emit):
 				set_process(false)
-				if fire_mode == Turret_Weapon.Fire_Mode.Burst:
+				if fire_mode == Turret_Weapon.Fire_Mode.BURST:
 					set_process(true)
 					w.shoot_recharge.connect(calculate_burst_charge)
 				else:
@@ -363,7 +363,7 @@ func calculate_mean_rotation() -> Vector3:
 
 
 func shoot() -> void:
-	if fire_mode == Turret_Weapon.Fire_Mode.Burst:
+	if fire_mode == Turret_Weapon.Fire_Mode.BURST:
 		if remaining_burst_bullets >= 0:
 			return
 			
@@ -478,7 +478,7 @@ func set_fire_mode(mode: Turret_Weapon.Fire_Mode) -> void:
 	if turret_barrel.is_empty():
 		return
 	fire_mode = mode
-	set_process(mode == Turret_Weapon.Fire_Mode.Burst)
+	set_process(mode == Turret_Weapon.Fire_Mode.BURST)
 	for w in turret_barrel:
 		if not is_instance_valid(w):
 			continue
@@ -487,7 +487,7 @@ func set_fire_mode(mode: Turret_Weapon.Fire_Mode) -> void:
 			fire_mode = w.fire_mode
 		'''
 		w.fire_mode = mode
-		if w.projectile_type == w.Projectile_Type.Incinerator:
+		if w.projectile_type == w.Projectile_Type.INCINERATOR:
 			projectile_type = w.projectile_type
 	
 	return

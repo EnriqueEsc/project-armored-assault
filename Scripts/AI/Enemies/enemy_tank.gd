@@ -12,9 +12,9 @@ func _init_rigid() -> void:
 
 
 func destroyed_dialog() -> void:
-	var dialog: Array[String] = ["AAAAAAHHHH!","SOMEBODY SAVE MEEEE","x_X",":'v"]
-	var sel: String = dialog[randi_range(0,dialog.size()-1)]
-	Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,sel,message_color))
+	#var dialog: Array[String] = ["AAAAAAHHHH!","SOMEBODY SAVE MEEEE","x_X",":'v"]
+	#var sel: String = dialog[randi_range(0,dialog.size()-1)]
+	Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.DEATH"),message_color))
 
 
 func update_state_machine(delta: float, can_see_player: bool) -> void:
@@ -30,7 +30,7 @@ func update_state_machine(delta: float, can_see_player: bool) -> void:
 				if not alerted:
 					alert_closest_ally()
 				if is_boss:
-					Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,"I see you, sucker.",Color.RED))
+					Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.ATTENTION_CAUGHT"),message_color))
 					
 					HUD_boss_info.update_boss_active(true)
 				
@@ -62,7 +62,7 @@ func update_state_machine(delta: float, can_see_player: bool) -> void:
 				if current_aggro_time <= 0:
 					update_current_state(AI_State.IDLE)
 					if is_boss:
-						Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Nah, nevermind.",Color.RED))
+						Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.LOSE_INTEREST"),message_color))
 					
 						HUD_boss_info.update_boss_active(false)
 
@@ -170,23 +170,9 @@ func handle_turret_and_shooting(aim_pos: Vector3, can_shoot: bool, can_see_playe
 				if t.projectile_type == 4:
 					break
 				var rng = randi_range(1,20)
-				var rng2 = randi_range(1,4)
+				#var rng2 = randi_range(1,4)
 				if rng == 2:
-					
-					match rng2:
-						1:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Die, die, die.",message_color))
-					
-						2:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"I hate this job.",message_color))
-					
-						3:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Openning fire.",message_color))
-					
-	
-						4:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"LA CEBOLLA.",message_color))
-					
+					Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.SHOOTING"),message_color))
 	
 
 func is_on_sight_range() -> bool:

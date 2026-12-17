@@ -32,15 +32,15 @@ var enable_emmisions: bool = true
 
 #var enable_mouse_assist: bool = true
 
-enum Destruction_Effects_Mode {Disabled, On_Block_Only, On_Building_Only, Always}
-var destruction_effects_mode: Destruction_Effects_Mode = Destruction_Effects_Mode.Always
+enum Destruction_Effects_Mode {DISABLED, ON_BLOCK_ONLY, ON_BUILDING_ONLY, ALWAYS}
+var destruction_effects_mode: Destruction_Effects_Mode = Destruction_Effects_Mode.ALWAYS
 
-var move_type: Tank_player_controller.Move_Types = Tank_player_controller.Move_Types.Axial
+var move_type: Tank_player_controller.Move_Types = Tank_player_controller.Move_Types.AXIAL
 var controller_aim: bool = false
 var use_vibration: bool = false
 
-enum Aim_Assist_Type {None, ToCenter, Box}
-var aim_assist_type: Aim_Assist_Type = Aim_Assist_Type.None
+enum Aim_Assist_Type {NONE, TO_CENTER, BOX}
+var aim_assist_type: Aim_Assist_Type = Aim_Assist_Type.NONE
 
 var vsync_enabled: bool = true
 
@@ -48,8 +48,8 @@ var use_animated_shaders: bool = true
 
 var current_save: String = "user://test.json"
 
-enum FlamableModes {Disabled, Invisible, OnDirectFire, All}
-var flamable_mode: FlamableModes = FlamableModes.All
+enum FlamableModes {DISABLED, INVISIBLE, ON_DIRECT_FIRE, ALL}
+var flamable_mode: FlamableModes = FlamableModes.ALL
 
 var folliage_density: int = 100
 var max_active_fire: int = 1
@@ -58,7 +58,67 @@ var odds_start_fire_on_explosion: int = 100
 
 var use_decals: bool = true
 
-# Called when the node enters the scene tree for the first time.
+enum ShadowQuality{
+	HARD = RenderingServer.SHADOW_QUALITY_HARD,
+	VERY_LOW = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW,
+	LOW = RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+	MEDIUM = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
+	HIGH = RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
+	ULTRA = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+}
+
+enum EnvQuality{
+	VERY_LOW = RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
+	LOW = RenderingServer.ENV_SSAO_QUALITY_LOW,
+	MEDIUM = RenderingServer.ENV_SSAO_QUALITY_MEDIUM,
+	HIGH = RenderingServer.ENV_SSAO_QUALITY_HIGH,
+	ULTRA = RenderingServer.ENV_SSAO_QUALITY_ULTRA
+}
+
+enum SSRQuality{
+	DISABLED = 0,
+	LOW = 1,
+	MEDIUM = 2,
+	HIGH = 3
+}
+
+enum TextureFilterMode{
+	NEAREST = RenderingServer.DECAL_FILTER_NEAREST,
+	LINEAR = RenderingServer.DECAL_FILTER_LINEAR,
+	NEAREST_MIPMAPS = RenderingServer.DECAL_FILTER_NEAREST_MIPMAPS,
+	LINEAR_MIPMAPS = RenderingServer.DECAL_FILTER_LINEAR_MIPMAPS,
+	NEAREST_ANISOTROPIC = RenderingServer.DECAL_FILTER_NEAREST_MIPMAPS_ANISOTROPIC,
+	LINEAR_ANISOTROPIC = RenderingServer.DECAL_FILTER_LINEAR_MIPMAPS_ANISOTROPIC
+}
+
+enum MSAAMode{
+	DISABLED = Viewport.MSAA_DISABLED,
+	MSAA_2X = Viewport.MSAA_2X,
+	MSAA_4X = Viewport.MSAA_4X,
+	MSAA_8X = Viewport.MSAA_8X
+}
+
+enum ScreenSpaceAAMode{
+	DISABLED = Viewport.SCREEN_SPACE_AA_DISABLED,
+	FXAA = Viewport.SCREEN_SPACE_AA_FXAA
+}
+
+var fps_limit: int = Engine.max_fps
+var directional_shadow_quality: ShadowQuality = 2
+var positional_shadow_quality: ShadowQuality = 2
+var shadow_atlas_size: int = 2048
+var SSAO_quality: EnvQuality = 2
+var SSIL_quality: EnvQuality = 2
+var SSR_quality: SSRQuality = 1
+var glow_upscale: bool = true
+var decals_filter: TextureFilterMode = 3
+var light_projectors_filter: TextureFilterMode = 3
+var MSAA_3D: MSAAMode = 0
+var MSAA_2D: MSAAMode = 0
+var Screen_Space_AA: ScreenSpaceAAMode = 0
+
+
+# CALLed when the node enters the scene tree for the first time.
 func _ready() -> void:
 	singleton()
 	vsync_enabled = DisplayServer.window_get_vsync_mode(0) == DisplayServer.VSYNC_ENABLED
@@ -220,3 +280,42 @@ func apply_settings() -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	
 	RenderingServer.global_shader_parameter_set("animated_shaders", use_animated_shaders)
+	Engine.max_fps = fps_limit
+	
+	RenderingServer.directional_soft_shadow_filter_set_quality(int(directional_shadow_quality))
+	RenderingServer.positional_soft_shadow_filter_set_quality(int(positional_shadow_quality))
+	RenderingServer.directional_shadow_atlas_set_size(shadow_atlas_size, true)
+	RenderingServer.environment_set_ssao_quality(int(SSAO_quality), true, 0.5, 2, 50.0, 300.0)
+	RenderingServer.environment_set_ssil_quality(int(SSIL_quality), true, 0.5, 4, 50.0, 300.0)
+	RenderingServer.environment_glow_set_use_bicubic_upscale(glow_upscale)
+	RenderingServer.decals_set_filter(int(decals_filter))
+	RenderingServer.light_projectors_set_filter(int(light_projectors_filter))
+	
+	apply_SSR()
+	
+	var vp: Viewport = get_viewport()
+	if not vp:
+		return
+	vp.msaa_3d = int(MSAA_3D)
+	vp.msaa_2d = int(MSAA_2D)
+	vp.screen_space_aa = int(Screen_Space_AA)
+
+
+func apply_SSR() -> void:
+	RenderingServer.environment_set_ssr_half_size(SSR_quality == SSRQuality.LOW or SSR_quality == SSRQuality.MEDIUM)
+	
+	var world_env: WorldEnvironment = get_tree().get_first_node_in_group("world_env")
+	if world_env and world_env.environment:
+		var env: Environment = world_env.environment
+		match SSR_quality:
+			SSRQuality.DISABLED:
+				env.ssr_enabled = false
+			SSRQuality.LOW:
+				env.ssr_enabled= true
+				env.ssr_max_steps = 16
+			SSRQuality.MEDIUM:
+				env.ssr_enabled= true
+				env.ssr_max_steps = 32
+			SSRQuality.LOW:
+				env.ssr_enabled= true
+				env.ssr_max_steps = 65

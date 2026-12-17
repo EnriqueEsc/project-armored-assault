@@ -15,10 +15,10 @@ var damage_effect: GPUParticles3D = null
 
 var ingame_data: NodeInGameData = null
 var current_team: Basic_AI.Team = Basic_AI.Team.ALLY
-@export var emplacement_name: String = "Emplacement"
+@export var emplacement_name: String = "EMPLACEMENTS.EMPLACEMENT"
 
 
-var current_status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None
+var current_status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE
 var status_effect_buildup: float = 0.0
 var status_effect_res: float = 100.0
 var status_effect_ticks: float = 0.0
@@ -76,6 +76,7 @@ func _ready() -> void:
 	
 	#blast_rad *= blast_rad
 	
+	emplacement_name = LocalizationManager.get_text(emplacement_name)
 	
 	call_deferred("get_functioning_children")
 	
@@ -88,7 +89,7 @@ func _ready() -> void:
 	if infantry:
 		hit_check.connect(check_infantry)
 
-func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None) -> void:
+func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE) -> void:
 	
 	if armor_points < 1:
 		return
@@ -99,7 +100,7 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 	
 	ap_percent.emit(float(armor_points)/float(max_armor_points) * 100.0)
 	
-	if status_effect != Vehicle_Rigid.StatusEffects.None:
+	if status_effect != Vehicle_Rigid.StatusEffects.NONE:
 		status_buildup(damage * 10,status_effect)
 	
 	if armor_points <= 0:
@@ -218,11 +219,11 @@ func status_buildup(value: float, status: Vehicle_Rigid.StatusEffects) -> void:
 		exec_status_effect()
 
 func exec_status_effect() -> void:
-	if current_status_effect == Vehicle_Rigid.StatusEffects.None:
+	if current_status_effect == Vehicle_Rigid.StatusEffects.NONE:
 		return
 	
 	match current_status_effect:
-		Vehicle_Rigid.StatusEffects.Burning:
+		Vehicle_Rigid.StatusEffects.BURNING:
 			take_damage(max_armor_points * 0.10,null,global_position)
 			if effects_manager:
 				effects_manager.fire_from_pool(global_position,collision_size)
@@ -257,11 +258,11 @@ func _process(delta: float) -> void:
 			status_effect_buildup = 0.0
 		#print("BUILDUP ",status_effect_buildup)
 	
-	if current_status_effect != Vehicle_Rigid.StatusEffects.None and status_effect_ticks < 1:
+	if current_status_effect != Vehicle_Rigid.StatusEffects.NONE and status_effect_ticks < 1:
 		status_effect_ticks += delta
 		
 		if status_effect_max_tick < 1:
-			current_status_effect = Vehicle_Rigid.StatusEffects.None
+			current_status_effect = Vehicle_Rigid.StatusEffects.NONE
 		
 		if status_effect_ticks > 1:
 			status_effect_ticks = 0.0

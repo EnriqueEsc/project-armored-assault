@@ -34,7 +34,7 @@ var max_render_distance: float = 2000.0
 var max_process_distance: float = 1000.0
 
 
-var flamable_mode: SettingsManager.FlamableModes = SettingsManager.FlamableModes.OnDirectFire
+var flamable_mode: SettingsManager.FlamableModes = SettingsManager.FlamableModes.ON_DIRECT_FIRE
 
 #var occlusion_node: TerrainChunkOccluder = TerrainChunkOccluder.new(self)
 
@@ -76,7 +76,7 @@ func _ready() -> void:
 	var aux = float(Settings_Manager.INSTANCE.folliage_density)
 	density = aux/100.0
 	
-	show_visual_fire = flamable_mode != Settings_Manager.FlamableModes.Invisible
+	show_visual_fire = flamable_mode != Settings_Manager.FlamableModes.INVISIBLE
 	
 	max_active_fire = Settings_Manager.INSTANCE.max_active_fire
 	#if occlusion_node:
@@ -247,7 +247,7 @@ func take_explosion(pos: Vector3, blast_rad: float, blast_damage: float) -> void
 		if closest_tree.is_destroyed:
 			return
 		blast_damage = 10
-		var fire: bool = flamable_mode == Settings_Manager.FlamableModes.All
+		var fire: bool = flamable_mode == Settings_Manager.FlamableModes.ALL
 		#closest_tree.take_damage(int(blast_damage),fire)
 
 func destroy_tree(id: int, free_empty_zone: bool = true) -> void:
@@ -282,7 +282,7 @@ func destroy_tree(id: int, free_empty_zone: bool = true) -> void:
 
 func burn_tree(damage: int, id: int) -> void:
 	#return
-	if flamable_mode == Settings_Manager.FlamableModes.Disabled:
+	if flamable_mode == Settings_Manager.FlamableModes.DISABLED:
 		return
 	if damage <= 0 or not tree_list.has(id):
 		return

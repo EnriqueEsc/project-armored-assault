@@ -424,6 +424,8 @@ text = "[color=red][font_size=38]DEAD[/font_size]
 
 Press [LeftClick]
 to respawn[/color]"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="Victory" type="Control" parent="HUD" unique_id=1011252196]
@@ -452,6 +454,8 @@ text = "[color=green][font_size=38]VICTORY[/font_size]
 
 Press [LeftClick]
 to go back to main menu[/color]"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="Pause_menu" type="Control" parent="." unique_id=243743113]

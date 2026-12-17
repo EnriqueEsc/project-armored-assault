@@ -176,6 +176,7 @@ shadow_mesh = SubResource("ArrayMesh_kv7ca")
 [node name="Enemy_tank" type="CharacterBody3D" unique_id=450725569 node_paths=PackedStringArray("vehicle_turrets", "model")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0)
 script = ExtResource("1_lfxob")
+vehicle_pilot_name = "VEHICLES.WALKER"
 vehicle_turrets = [NodePath("Turret")]
 model = [NodePath("Minor/Body"), NodePath("Minor/Leg"), NodePath("Turret/Turret"), NodePath("Turret/Gun/Barrel")]
 

@@ -1,0 +1,621 @@
+{
+	
+	"LOCALIZATION_INFO": {
+		"NAME": "English",
+		"DATE": "15/12/2026",
+		"DESCRIPTION": "First version",
+		"AUTHOR": "Spart117MX"
+	},
+	"MENU": {
+		"MAIN_TITLE": "Project_armored_assault",
+		"MISSION_LIST": "Mission_list",
+		"SETTINGS": "Settings",
+		"CREDITS": "Credits",
+		"QUIT_GAME": "Quit game",
+		"SELECT_TANK": "Select a tank",
+		"SELECT_ATCH": "Select attachment",
+		"BACK": "Back",
+		"NEXT": "Next",
+		"START_MISSION": "Start mission",
+		"RESTART_MISSION": "Restart mission",
+		"RESUME": "Resume",
+		"BACK_MAIN": "Back to main menu"
+	},
+	"REGULAR_EXPRESIONS":{
+		"PLURAL_NORMAL": "{value}s"
+	}
+	,
+	"SETTINGS": {
+		"VIDEO": {
+			"TITLE": "Video",
+			"FULLSCREEN": "Fullscreen",
+			"USE_CSG": "Use CSG for building visuals",
+			"MAX_PARTICLES": "Max particle effects ({value})",
+			"USE_EMISSIONS": "Enable emission in particles",
+			"DESTRUCTION_FX": "Destruction effects",
+			"ENABLE_VSYNC": "Enable VSync",
+			"MOUSE_VISIBLE": "Mouse visible in game",
+			"FOLLIAGE_DEN": "Folliage density ({value}%)",
+			"ANIMATED_SHADERS": "Animated shaders",
+			"USE_DECALS": "Use decals"
+			},
+		"VIDEO_ADVANCED": {
+			"TITLE": "Video advanced",
+			"FPS_LIMIT": "FPS Limit",
+			"DIR_SHDW_QUAL": "Directional shadow quality",
+			"POS_SHDW_QUAL": "Posicional shadow quality",
+			"SHDW_ATLAS_SIZE": "Shadow atlas size",
+			"SSAO_QUAL": "SSAO quality",
+			"SSIL_QUAL": "SSIL quality",
+			"SSR_QUAL": "SSR quality",
+			"GLOW_UPSCALE": "Glow upscale",
+			"DECALS_FILTER": "Decals filter",
+			"LIGHT_PROJ_FILTER": "Light projection filter",
+			"MSAA_3D": "MSAA 3D",
+			"MSAA_2D": "MSAA 2D",
+			"SS_AA": "Screen space AA"
+			},
+		"GAMEPLAY": {
+			"TITLE": "Gameplay",
+			"AIM_3D": "3D Aim",
+			"AIM_GUIDELINE": "Aim guideline",
+			"AIM_LIMITED": "Aim limited to distance to mouse pointer",
+			"THIRD_PERSON": "Third person",
+			"SEE_TROUGH": "See trough buildings",
+			"USE_CONTROLLER": "Use controller",
+			"ENABLE_VIBRATION": "Use controller vibration",
+			"MOVEMENT_TYPE": "Movement type",
+			"AIM_ASSIST_TYPE": "Aim assist type",
+			"FLAMABLE_MODE": "Flamable mode",
+			"MAX_CON_FIRE": "Max concurrent fire ({value})",
+			"ODDS_START_FIRE": "Odds of start fire on explosion ({value}%)"
+			},
+		"SAVE_CHANGES": "Save changes",
+		"CREDITS": "Credits",
+		"QUIT_GAME": "Quit game"
+	},
+	"COMMON_TERMS": {
+		"BRIEFING": "Briefing",
+		"DEBRIEFING": "Debriefing",
+		"CREDITS": "Credits",
+		"REPAIR_KITS": "Repair kits",
+		"SCORE": "Score",
+		"AP": "AP",
+		"CONTROLS": "Controls",
+		"OBJECTIVE": "Objective",
+		"MISSION": "Mission",
+		"MISSION_INTEL": "Mission intel",
+		"OPERATION": "Operation",
+		"DATE": "Date",
+		"MISSION_END": "End of the mission",
+		"MISSION_COMPLETED": "Mission complete",
+		"MISSION_FAILED": "Mission failed",
+		"STATS": "Stats",
+		"TANK_KILLS_RECORD": "Tank kills record",
+		"TANK_KILLS": "Tank kills",
+		"TOTAL_SCORE": "Total score",
+		"TANKS_UNLOCKED": "Tanks unlocked",
+		"DATA": "Data",
+		"POINTS": "Points",
+		"CONVERTED_TO": "Converted to",
+		"ALREADY_OWNED": "Already Owned",
+		"CHAOS": "Chaos",
+		"HIT": "Hit",
+		"INFIL": "Infil",
+		"EXFIL": "Exfil",
+		"SELECT": "Select{value}",
+		"RELOADING": "Reloading",
+		"OVERHEAT": "Overheat",
+		"THE_END": "The end",
+		"VICTORY": "Victory",
+		"DEAD": "Dead",
+		"MAP": "Map",
+		"SPECIAL_ACTION": "Special action",
+		"MAIN": "Main",
+		"SECONDARY": "Secondary",
+		"TERCIARY": "Terciary",
+		"SPECIAL": "Special"
+	},
+	"ADVICES":{
+		"BLUE_ZONE": "Blue zone on the map",
+		"SKIP_TEXT": "Press {value}to Skip",
+		"BACK_TO_MM": "Press {value}to go back to main menu",
+		"TO_RESPAWN": "Press {value}to respawn",
+		"MOUSE_POINTER": "It shows the point that turret will rotate to aim to",
+		"IF_AVIABLE": "If aviable"
+	}
+	,
+	"VEHICLES":{
+		"VEHICLE": "Vehicle{info}",
+		"TANK": "Tank{info}",
+		"DRONE": "Drone{info}",
+		"TRUCK": "Truck{info}",
+		"FIGHTER": "Fighter{info}",
+		"BOMBER": "Bomber{info}",
+		"HELICOPTER": "Helicopter{info}",
+		"VTOL": "VTOL{info}",
+		"MECH": "Mech{info}",
+		"WALKER": "Walker{info}",
+	}
+	,
+	"VEHICLE_TERMS": {
+		"TANK_DATA": "Tank Data",
+		"ARMOR_POINTS": "Armor points",
+		"MAX_SPEED": "Max speed",
+		"ACCELERATION": "Acceleration",
+		"STEERING_SPEED": "Steering speed",
+		"STEERING_ACCEL": "Steering acceleration",
+		"TRACTION": "Traction",
+		"FIRE_RATE": "Firing rate",
+		"ATTACHMENT": "Attachment",
+		"WEAPON": "Weapon"
+	},
+	"ATTACHMENTS": {
+		"NONE": "None",
+		"AIR_STRIKE": "Air strike",
+		"AUTO_DRONE": "Auto drone",
+		"BOOSTER": "Booster",
+		"MISSILE_BARRAGE": "Missile barrage"
+	}
+	,
+	"EMPLACEMENTS":{
+		"EMPLACEMENT": "Emplacement{info}",
+		"WATCHTOWER": "Watchtower{info}",
+		"AUTO_TURRET": "Automatic turret{info}",
+		"TURRET_POST": "Turret post{info}",
+		"TURRET_DOME": "Turret dome{info}",
+		"AMMO_DEPO": "Ammo depo{info}",
+		"FUEL_DEPO": "Fuel depo{info}",
+		"OUTPOST": "Outpost{info}"
+	},
+	"CHARACTERS":{
+		"COMMANDER": "Commander",
+		"RHINO": "Rhino{info}",
+		"MAIN_SYS": "Main Systems{info}",
+		"PILOT": "Pilot{info}"
+	},
+	"ACTIONS":{
+		"INTERACT": "Interact{value}",
+		"MOVE": "Move{value}",
+		"STEER": "Steer{value}",
+		"SHOOT": "Shoot{value}",
+		"SHOW": "Show{value}",
+		"AIM": "Aim{value}",
+		"DASH": "Dash{value}",
+		"USE": "Use{value}"
+	},
+	"CONTROLS":{
+		"INTERACT": "Interact{value}",
+		"MOVE": "{obj1}moves{obj2}",
+		"STEER": "{obj1}steers{obj2}",
+		"SHOOT": "Shoot{obj1}{obj2}",
+		"SHOW": "Show{value}",
+		"AIM": "Aim{value}",
+		"DASH": "Dash{value}",
+		"USE": "Use{value}"
+	},
+	"DIRECTIONS":{
+		"FORWARD": "Forward",
+		"BACKWARD": "Backward",
+		"UPWARD": "Upward",
+		"DOWNWARD": "Downward",
+		"LEFT": "Left",
+		"RIGHT": "Right",
+		"UP": "Up",
+		"DOWN": "Down",
+		"AVOBE": "Avobe",
+		"BELLOW": "Bellow",
+		"INSIDE": "Inside",
+		"OUTSIDE": "Outside",
+		"IN": "In",
+		"OUT": "Out"
+	},
+	"VEHICLE_MODES":{
+		"SKATING": "Skating",
+		"DEPLOYED": "Deployed"
+	},
+	"PROJECTILE_TYPES":{
+		"HE": "HE",
+		"AP": "AP",
+		"MACHINE_GUN": "Machine Gun{value}",
+		"NUKE": "Nuke",
+		"FLAK": "Flak{value}",
+		"INCINERATOR": "Incinerator",
+		"SLUG": "Slug{value}",
+		"LASER": "Laser{value}",
+		"RAILGUN": "Railgun{value}",
+		"GRENADE": "Grenade{value}",
+		"FLAMETHROWER": "Flamethrower",
+		"MISSILE": "Missile{value}"
+	},
+	"FIRE_MODES":{
+		"SEMI": "Semiautomatic",
+		"AUTO": "Automatic",
+		"BURST": "Burst"
+	},
+	"STATUS_EFFECTS":{
+		"NONE": "None",
+		"BURNING": "Burning",
+		"PEM": "PEM"
+	},
+	"AI_TEAMS":{
+		"ALLY": "Ally",
+		"ENEMY": "Enemy",
+		"NEUTRAL": "Neutral"
+	},
+	"MOVEMENT_TYPES":{
+		"AXIAL": "Axial",
+		"DIRECTIONAL": "Directional",
+		"TO_POINTER": "To pointer",
+		"SKATING": "Skating"
+	},
+	"DESTRUCTION_FX_MODES":{
+		"DISABLED": "Disabled",
+		"ON_BLOCK_ONLY": "On block only",
+		"ON_BUILDING_ONLY": "On buidling only",
+		"ALWAYS" : "Always"
+	},
+	"AIM_ASSIST_TYPES":{
+		"NONE": "None",
+		"TO_CENTER": "To center",
+		"BOX": "Box"
+	},
+	"FLAMABLE_MODES":{
+		"DISABLED": "Disabled",
+		"INVISIBLE": "Invisible",
+		"ON_DIRECT_FIRE": "On direct fire",
+		"ALL":"All"
+	},
+	"DEFORMATION_MODES":{
+		"NONE": "None",
+		"VISUAL_ONLY": "Visual only",
+		"ALL": "All"
+	},
+	"SHADOW_QUALITY":{
+		"HARD": "Lowest",
+		"VERY_LOW": "Very low",
+		"LOW": "Low",
+		"MEDIUM": "Medium",
+		"HIGH": "High",
+		"ULTRA": "Ultra"
+	},
+	"ENV_QUALITY":{
+		"VERY_LOW": "Very low",
+		"LOW": "Low",
+		"MEDIUM": "Medium",
+		"HIGH": "High",
+		"ULTRA": "Ultra"
+	},
+	"SSR_QUALITY":{
+		"DISABLED": "Disabled",
+		"LOW": "Low",
+		"MEDIUM": "Medium",
+		"HIGH": "High"
+	},
+	"TEXTURE_FILTER_MODE":{
+		"NEAREST": "Nearest",
+		"LINEAR": "Linear",
+		"NEAREST_MIPMAPS": "Nearest mipmaps",
+		"LINEAR_MIPMAPS": "Linear mipmaps",
+		"NEAREST_ANISOTROPIC": "Nearest anisotropic",
+		"LINEAR_ANISOTROPIC": "Linear anisotropic"
+	},
+	"MSAA_MODE":{
+		"DISABLED": "Disabled",
+		"MSAA_2X": "MSAA_2X",
+		"MSAA_4X": "MSAA_4X",
+		"MSAA_8X": "MSAA_8X"
+	},
+	"SS_AA_MODE":{
+		"DISABLED": "Disabled",
+		"FXAA": "FXAA",
+		"MSAA": "MSAA"
+	},
+	"NPC_AMBIENT_DIALOG":{
+		"TAKE_DAMAGE":{
+			"ALLY":[],
+			"ENEMY":[]
+		},
+		"HIT_FROM_FRIEND":{
+			"ALLY":["Hit them, not me!"],
+			"ENEMY":[]
+		},
+		"SHOOTING":{
+			"ALLY":[],
+			"ENEMY":["Die, die, die","I hate this job","Opening fire","LA CEBOLLA"]
+		},
+		"GETTING_CRUSHED":{
+			"ALLY":[],
+			"ENEMY":["Nah, nevermind"]
+		},
+		"LOSE_INTEREST":{
+			"ALLY":[],
+			"ENEMY":["Nah, nevermind"]
+		},
+		"ATTENTION_CAUGHT":{
+			"ALLY":[],
+			"ENEMY":["I see you, sucker."]
+		},
+		"DEATH":{
+			"ALLY":[],
+			"ENEMY":["AAAAAAHHHH!","SOMEBODY SAVE MEEEE","x_X",":'v"]
+		},
+		"ENGAGE":{
+			"ALLY":[],
+			"ENEMY":["To all nearby units, I got a hostile contact.\nEngaging."]
+		}
+	},
+	"CREW_AMBIENT_DIALOG":{
+		"TAKE_DAMAGE":{
+			"RHINO2":["The hull is getting crushed","Evade!!!.","We will need a new tank after this mission.","I don't want to die, do something!"],
+			"RHINO3":[]
+		},
+		"SUCESSFUL_HIT":{
+			"RHINO2":["Bullseye~","Take that!"],
+			"RHINO3":["Beautiful.","Good shoot"]
+		},
+		"HIT_FROM_FRIEND":{
+			"RHINO2":[],
+			"RHINO3":[]
+		},
+		"SHOOTING":{
+			"RHINO2":[],
+			"RHINO3":["Fire"]
+		},
+		"RELOAD":{
+			"RHINO2":[],
+			"RHINO3":["Weapons loaded","Ready to shoot"]
+		},
+		"GETTING_CRUSHED":{
+			"RHINO2":["Holy shit...","We will die if we stay here, moveeee!!!"],
+			"RHINO3":["Get away from here!!!","The building is collapsing!"]
+		},
+		"ENGAGE":{
+			"RHINO2":[],
+			"RHINO3":[]
+		}
+	},
+	"GENERIC_OBJECTIVES":{
+		"DESTROY": "Destroy {object}{info}",
+		"SPREAD": "Spread {object}{info}",
+		"KILL": "Kill {object}{info}",
+		"GO_TO": "Go to {object}"
+	}
+	,
+	"TANK_STATE_DIALOG":{
+		"START":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["Activating combat mode"]
+		},
+		"TAKE_DAMAGE":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":[]
+		},
+		"BELLOW_75":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["Hull integrity at {value}%"]
+		},
+		"BELLOW_50":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["Hull integrity at {value}%"]
+		},
+		"BELLOW_25":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["Hull integrity at {value}%\nTake evasive action"]
+		},
+		"BELLOW_15":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["WARNING Hull integrity at {value}%"]
+		},
+		"BELLOW_5":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["WARNING WARNING WARNING\nHull integrity at {value}%\nCRITICAL"]
+		},
+		"DESTROYED":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["WARNING WARNING WARNING\nCritcal system failiure"]
+		},
+		"USE_REPAIR_KIT":{
+			"RHINO2":[],
+			"RHINO3":[],
+			"MAIN_SYS":["{value} Repair kits remaining"]
+		}
+	},
+	"MISSIONS":{
+		"MISSION_ZERO":{
+			"MISSION_NAME": "Mission Zero",
+			"OPERATION_NAME": "Default Shit",
+			"OPERATION_DATE": "Today, duh",
+			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[20/12/2029]\n.\n.We've recieve some intel about a militia's outpost hidden within the coastal ghost town, it's an isolated group, so it's a mission of a sole man, intel says they have tanks tho, so don't be overconfident.\n.\n.We need you to destroy the outpost, the garrison and spread as much chaos as possible, we need to keep the upper hand on psychological warfare.\n.\n.Good luck out there.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Destroy all the tanks on the surrounding area.\n....>> Destroy the outpost's structures.\n....>> Spread as much chaos as you can.",
+			"DEBRIEFING": "Mission completed succesfully\n....\n....\n....",
+			"D000":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Let's start the mission.\nProceed carefully, all of you.",
+				"SPRITE": "commander"
+				},
+			"D001":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Jeez, careful it's not my name, so I can't promise anything.",
+				"SPRITE": "rhino2"
+				},
+			"D002":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "So funny...\nWeapons hot.",
+				"SPRITE": "rhino3"
+				},
+			"D003":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "The ammo depos and its defenses are gone.",
+				"SPRITE": "commander"
+				},
+			"D004":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "We could sell some of that...",
+				"SPRITE": "rhino3"
+				},
+			"D005":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": ".........Boom.......",
+				"SPRITE": "rhino2"
+				},
+			"D006":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "The biggest threat is no more.\nNothing can stop you now.",
+				"SPRITE": "commander"
+				},
+			"D007":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "They have nothing more than ruins now.\nNice job.",
+				"SPRITE": "commander"
+				},
+			"D008":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Well, at least it's a cheap land now.\nI guess...",
+				"SPRITE": "rhino2"
+				},
+			"D009":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Let's go back to base.",
+				"SPRITE": "commander"
+				},
+			"D010":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Your job there is done, go to the exfil zone ASAP so we could take your ass out of that dumpster.",
+				"SPRITE": "commander"
+				},
+			"D011":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "Thank god, I'm starving.\nI saw a delicious fried chicken on the frigde back at the base.",
+				"SPRITE": "rhino3"
+				},
+			"D012":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Don't even think about it, get your own food, jerk.",
+				"SPRITE": "rhino2"
+				}
+		},
+		
+		"MISSION_ONE":{
+			"MISSION_NAME": "Mission ONE",
+			"OPERATION_NAME": "Francis Invictus",
+			"OPERATION_DATE": "IDK",
+			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[21/12/2029]\n.\n.We just got some intel  about Francis being around.\n.\n.Let's make this brief, just go and kill Francis.\n.\n.Lock in.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Just go and kill Francis.\n...\n...",
+			"DEBRIEFING": "Francis has been destroyed succesfully\n....\n....\n....",
+			"D000":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Mission begin, keep your eyes open.",
+				"SPRITE": "commander"
+				},
+			"D001":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "Why didn't you assigned this someone else?...\nWeapons loaded.",
+				"SPRITE": "rhino3"
+				},
+			"D002":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "I hope we get this done quickly.",
+				"SPRITE": "rhino2"
+				},
+			"D003":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Target destroyed, get to the exfil zone, good job.",
+				"SPRITE": "commander"
+				},
+			"D004":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "Yay....\nNext time at least give us some AA equipment...",
+				"SPRITE": "rhino3"
+				},
+			"D005":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Everyone shut up, my head aches.",
+				"SPRITE": "rhino2"
+				},
+			"D006":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Let's go back to base.",
+				"SPRITE": "commander"
+				}
+		},
+		"MISSION_ZERO_DEP":{
+			"MISSION_NAME": "Mission DEP",
+			"OPERATION_NAME": "Tung tung tankhur",
+			"OPERATION_DATE": "Today, duh",
+			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[20/12/2029]\n.\n.We've recieve some intel about a militia's outpost hidden within the coastal ghost town, it's an isolated group, so it's a mission of a sole man, intel says they have tanks tho, so don't be overconfident.\n.\n.We need you to destroy the outpost, the garrison and spread as much chaos as possible, we need to keep the upper hand on psychological warfare.\n.\n.Good luck out there.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Destroy all the tanks on the surrounding area.\n....>> Destroy the outpost's structures.\n....>> Spread as much chaos as you can.",
+			"DEBRIEFING": "Mission completed succesfully\n....\n....\n....",
+			"D000":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Let's start the mission.\nProceed carefully, all of you.",
+				"SPRITE": "commander"
+				},
+			"D001":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Jeez, careful it's not my name, so I can't promise anything.",
+				"SPRITE": "rhino2"
+				},
+			"D002":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "So funny...\nWeapons hot.",
+				"SPRITE": "rhino3"
+				},
+			"D003":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "The ammo depos and its defenses are gone.",
+				"SPRITE": "commander"
+				},
+			"D004":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "We could sell some of that...",
+				"SPRITE": "rhino3"
+				},
+			"D005":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": ".........Boom.......",
+				"SPRITE": "rhino2"
+				},
+			"D006":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "The biggest threat is no more.\nNothing can stop you now.",
+				"SPRITE": "commander"
+				},
+			"D007":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "They have nothing more than ruins now.\nNice job.",
+				"SPRITE": "commander"
+				},
+			"D008":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Well, at least it's a cheap land now.\nI guess...",
+				"SPRITE": "rhino2"
+				},
+			"D009":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Let's go back to base.",
+				"SPRITE": "commander"
+				},
+			"D010":{
+				"CHARACTER": "CHARACTERS.COMMANDER",
+				"DIALOG": "Your job there is done, go to the exfil zone ASAP so we could take your ass out of that dumpster.",
+				"SPRITE": "commander"
+				},
+			"D011":{
+				"CHARACTER": "CHARACTERS.RHINO{ 3}",
+				"DIALOG": "Thank god, I'm starving.\nI saw a delicious fried chicken on the frigde back at the base.",
+				"SPRITE": "rhino3"
+				},
+			"D012":{
+				"CHARACTER": "CHARACTERS.RHINO{ 2}",
+				"DIALOG": "Don't even think about it, get your own food, jerk.",
+				"SPRITE": "rhino2"
+				}
+		}
+	}
+}

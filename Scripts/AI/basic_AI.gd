@@ -199,6 +199,10 @@ func _ready() -> void:
 	
 	add_occlusion()
 	
+	if tank_rigid.vehicle_pilot_name.is_empty():
+		set_pilot_name()
+	else:
+		set_pilot_name(tank_rigid.vehicle_pilot_name)
 	
 	if current_team == Team.ALLY:
 		message_color = (Color.GREEN)
@@ -223,6 +227,26 @@ func _ready() -> void:
 	map_icon = tank_rigid.create_map_icon()
 	map_icon.modulate = message_color
 
+
+func set_pilot_name(name: String = "") -> void:
+	if not name.is_empty():
+		tank_rigid.vehicle_pilot_name = LocalizationManager.get_text(name)
+		return
+	if tank_rigid is Tank_Rigid:
+		tank_rigid.vehicle_pilot_name = LocalizationManager.get_text("VEHICLES.TANK")
+		return
+	elif tank_rigid is Drone_Rigid:
+		tank_rigid.vehicle_pilot_name = LocalizationManager.get_text("VEHICLES.DRONE")
+		return
+	elif tank_rigid is Plane_Rigid:
+		tank_rigid.vehicle_pilot_name = LocalizationManager.get_text("VEHICLES.FIGHTER")
+		return
+	elif tank_rigid is Mech_Rigid:
+		tank_rigid.vehicle_pilot_name = LocalizationManager.get_text("VEHICLES.MECH")
+		return
+	else:
+		tank_rigid.vehicle_pilot_name = LocalizationManager.get_text("VEHICLES.VEHICLE")
+		return
 
 func add_occlusion() -> void:
 	var occlusion_manager: OcclusionManager = OcclusionManager.INSTANCE
@@ -330,7 +354,7 @@ func got_hit(source: Node3D, impact_point: Vector3) -> void:
 			alert_closest_ally()
 	elif source and not source.is_in_group(enemy_group):
 		if randi_range(0,3) == 1:
-			Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Hit them, not me!",message_color))
+			Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.HIT_FROM_FRIEND"),message_color))
 
 func get_report(source: Node3D, impact_point: Vector3) -> void:
 	
@@ -447,7 +471,7 @@ func update_state_machine(delta: float, can_see_player: bool) -> void:
 				if not alerted:
 					alert_closest_ally()
 				if is_boss:
-					Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,"I see you, sucker.",Color.RED))
+					Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.ATTENTION_CAUGHT"),message_color))
 					
 					HUD_boss_info.update_boss_active(true)
 				
@@ -482,7 +506,7 @@ func update_state_machine(delta: float, can_see_player: bool) -> void:
 					if alerted:
 						alerted = false
 					if is_boss:
-						Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Nah, nevermind.",Color.RED))
+						Dialog_Manager.INSTANCE.add_dialog_to_buffer(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.LOSE_INTEREST"),message_color))
 					
 						HUD_boss_info.update_boss_active(false)
 
@@ -615,22 +639,9 @@ func handle_turret_and_shooting(aim_pos: Vector3, can_shoot: bool, can_see_playe
 				if t.projectile_type == 4:
 					break
 				var rng = randi_range(1,20)
-				var rng2 = randi_range(1,4)
+				#var rng2 = randi_range(1,4)
 				if rng == 2:
-					
-					match rng2:
-						1:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Die, die, die.",message_color))
-					
-						2:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"I hate this job.",message_color))
-					
-						3:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"Openning fire.",message_color))
-					
-	
-						4:
-							Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"LA CEBOLLA.",message_color))
+					Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.SHOOTING"),message_color))
 					
 	
 
@@ -715,8 +726,7 @@ func alert_closest_ally() -> void:
 	if closest:
 		print("ALERTING ",closest)
 		closest.get_report(player_ref,closest.tank_rigid.global_position)
-		Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,"To all nearby units, I got a hostile contact.
-Engaging.",message_color))
+		Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.ENGAGE"),message_color))
 
 	report_on_battle_net()
 

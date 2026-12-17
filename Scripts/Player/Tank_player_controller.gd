@@ -73,8 +73,8 @@ var ready_to_shoot: bool = true
 
 var transition_to_game: bool = false
 
-enum Move_Types {Axial,Directional,To_Pointer,Skating}
-var move_type: Move_Types = Move_Types.Axial
+enum Move_Types {AXIAL,DIRECTIONAL,TO_POINTER,SKATING}
+var move_type: Move_Types = Move_Types.AXIAL
 
 var controller_move: bool = false
 var controller_aim: bool = false
@@ -99,7 +99,15 @@ signal secondary_shoot_signal_semi
 
 var pointer_pos: Vector3 = Vector3.ZERO
 
-var aim_assist_type: Settings_Manager.Aim_Assist_Type = Settings_Manager.Aim_Assist_Type.None
+var aim_assist_type: Settings_Manager.Aim_Assist_Type = Settings_Manager.Aim_Assist_Type.NONE
+
+static var MAIN_SYSTEMS_LOC: String = "CHARACTERS.MAIN_SYS"
+static var RHINO_LOC: String = "CHARACTERS.RHINO"
+static var AP: String = "AP"
+static var CONSUMABLES: String = "Cons"
+static var SCORE: String = "Scr"
+static var SKATING: String = "Skt"
+static var DEPLOYED: String = "Dpd"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -149,6 +157,17 @@ func _ready() -> void:
 	tank_rigid.score_changed.connect(update_Score)
 	tank_rigid.velocimeter.connect(update_Velocimeter)
 	tank_rigid.ap_percent.connect(update_AP_Bar)
+	
+	$HUD/Death_Screen/HUD_Score2.text = "[color=red][font_size=38]"+LocalizationManager.get_text("COMMON_TERMS.DEAD").to_upper()+"[/font_size]
+
+"+LocalizationManager.get_text("ADVICES.TO_RESPAWN",{"value":"[LeftClick]\n"})+"[/color]"
+	
+	
+	$HUD/Victory/HUD_Score2.text = "[color=green][font_size=38]"+LocalizationManager.get_text("COMMON_TERMS.VICTORY").to_upper()+"[/font_size]
+
+"+LocalizationManager.get_text("ADVICES.BACK_TO_MM",{"value":"[LeftClick]\n"})+"[/color]"
+	
+	
 	
 	HUD_Death_Screen.visible = false
 	HUD_Victory_Screen.visible = false
@@ -299,7 +318,7 @@ func _ready() -> void:
 	for t in tank_rigid.vehicle_turrets:
 		if not t.turret_barrel.is_empty():
 			match t.turret_barrel[0].fire_mode:
-				Turret_Weapon.Fire_Mode.Auto:
+				Turret_Weapon.Fire_Mode.AUTO:
 					match t.turret_priority:
 						Vehicle_turret.Turret_Priority.Main:
 							main_shoot_signal_auto.connect(t.shoot)
@@ -317,6 +336,13 @@ func _ready() -> void:
 							secondary_shoot_signal_semi.connect(t.shoot)
 	
 	
+	MAIN_SYSTEMS_LOC = LocalizationManager.get_text("CHARACTERS.MAIN_SYS")
+	RHINO_LOC = LocalizationManager.get_text("CHARACTERS.RHINO")
+	AP = LocalizationManager.get_text("COMMON_TERMS.AP")
+	CONSUMABLES = LocalizationManager.get_text("COMMON_TERMS.REPAIR_KITS")
+	SCORE = LocalizationManager.get_text("COMMON_TERMS.SCORE")
+	SKATING = LocalizationManager.get_text("VEHICLE_MODES.SKATING")
+	DEPLOYED = LocalizationManager.get_text("VEHICLE_MODES.DEPLOYED")
 	
 	if not HUD_aim.is_empty():
 		aim_point_original_scale = HUD_aim[0].scale
@@ -339,7 +365,7 @@ func _ready() -> void:
 		consumable.consumed.emit(consumable.remaining_uses)
 	
 	await get_tree().process_frame
-	HUD_dialog.add_to_buffer(Dialog_data.new("Main Systems","Activating combat mode.",color,"main_systems"))
+	HUD_dialog.add_to_buffer(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.START.MAIN_SYS"),color,"main_systems"))
 	
 	for i in 10:
 		await get_tree().physics_frame
@@ -414,8 +440,8 @@ func shoot_ready(charge: float, is_reloading: bool, index: int) -> void:
 		ready_to_shoot = true
 		var crew_speak: int = randi_range(0,4)
 		if crew_speak == 0:
-			var dialogs: Array[String] = ["Weapons loaded.","Ready to shoot"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 3",dialogs[randi_range(0,dialogs.size()-1)],color,"rhino3"))
+			#var dialogs: Array[String] = ["Weapons loaded.","Ready to shoot"]
+			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC+" 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.RELOAD.RHINO3"),color,"rhino3"))
 		
 		
 
@@ -609,13 +635,13 @@ func _process(delta: float) -> void:
 	
 	
 	match move_type:
-		Move_Types.Axial:
+		Move_Types.AXIAL:
 			tank_rigid.move(input_dir, delta)
-		Move_Types.Directional:
+		Move_Types.DIRECTIONAL:
 			controller_movement(input_dir,delta)
-		Move_Types.To_Pointer:
+		Move_Types.TO_POINTER:
 			movement_towards_point(input_dir,delta)
-		Move_Types.Skating:
+		Move_Types.SKATING:
 			movement_skating(input_dir, delta)
 	
 	
@@ -626,7 +652,7 @@ func _process(delta: float) -> void:
 		var corr: float = 0.0
 			
 		match move_type:
-			Move_Types.Axial:
+			Move_Types.AXIAL:
 				corr = (abs(tank_rigid.turning_velocity * 10.0)/tank_rigid.max_turn_velocity)
 			_:
 				corr = (tank_rigid.velocity.length()/(tank_rigid.current_speed + 1.5)) * 0.3
@@ -645,7 +671,7 @@ func _process(delta: float) -> void:
 			var corr: float = 0.0
 			
 			match move_type:
-				Move_Types.Axial:
+				Move_Types.AXIAL:
 					corr = (abs(tank_rigid.turning_velocity * 10.0)/tank_rigid.max_turn_velocity)
 				_:
 					corr = (tank_rigid.velocity.length()/(tank_rigid.current_speed + 1.5)) * 0.3
@@ -696,11 +722,11 @@ func _process(delta: float) -> void:
 	
 
 func change_move_type() -> void:
-	if Settings_Manager.INSTANCE.move_type == Move_Types.To_Pointer:
+	if Settings_Manager.INSTANCE.move_type == Move_Types.TO_POINTER:
 		return
 	
-	if move_type != Move_Types.Skating:
-		move_type = Move_Types.Skating
+	if move_type != Move_Types.SKATING:
+		move_type = Move_Types.SKATING
 		return
 	
 	move_type = Settings_Manager.INSTANCE.move_type
@@ -808,7 +834,7 @@ func update_HUD() -> void:
 	update_Score(tank_rigid.score)
 
 func update_AP(ap: int) -> void:
-	var final_text = (str(ap) +" AP")
+	var final_text = (str(ap) +" ") + AP
 	if HUD_AP.text == final_text:
 		return
 	HUD_AP.text = final_text
@@ -823,7 +849,7 @@ func change_HUD_color(c: Color) -> void:
 	color_HUD()
 
 func update_Score(score: int) -> void:
-	var final_text = "Score: "+str(score)
+	var final_text = SCORE + ": "+str(score)
 	if HUD_Score.text == final_text:
 		return
 	HUD_Score.text = (final_text)
@@ -843,55 +869,53 @@ func update_AP_Bar(percent: float) -> void:
 		return
 	
 	HUD_AP_Bar.value = percent
-	
+	percent = int(percent)
 	if percent <= 75 and bellow_75:
-		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Main Systems","Armor integrity at "+str(int(percent))+"%",color,"main_systems"))
+		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_75.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		bellow_75 = false
 		return
 	
 	if percent <= 50 and bellow_50:
-		HUD_dialog.add_to_buffer(Dialog_data.new("Main Systems","Armor integrity at "+str(int(percent))+"%",color,"main_systems"))
+		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_75.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		bellow_50 = false
 		return
 	
 	if percent <= 25 and bellow_25:
-		HUD_dialog.add_to_buffer(Dialog_data.new("Main Systems","Armor integrity at "+str(int(percent))+"%
-Take evasive action",color,"main_systems"))
+		
+		HUD_dialog.add_to_buffer(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_25.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		bellow_25 = false
 		return
 	
 	if percent <= 15 and bellow_15:
-		HUD_dialog.add_to_buffer(Dialog_data.new("Main Systems","WARNING Armor integrity at "+str(int(percent))+"%",color,"main_systems"))
+		HUD_dialog.add_to_buffer(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_15.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		bellow_15 = false
 		return
 	
 	if percent <= 5 and bellow_5:
-		HUD_dialog.display_dialog(Dialog_data.new("Main Systems","WARNING WARNING WARNING
-Armor integrity at "+str(int(percent))+"% CRITICAL",color,"main_systems"))
+		HUD_dialog.display_dialog(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_5.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		bellow_5 = false
 		return
 		
 	if percent <= 0:
-		HUD_dialog.display_dialog(Dialog_data.new("Main Systems","WARNING WARNING WARNING
-Critcal system failiure",color,"main_systems"))
+		HUD_dialog.display_dialog(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.DESTROYED.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		return
 
 func dialog_fire() -> void:
 	ready_to_shoot = false
 	var crew_speak: int = randi_range(0,2)
 	if crew_speak == 0:
-		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 3","Fire.",color,"rhino3"))
+		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC+" 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SHOOTING.RHINO3"),color,"rhino3"))
 
 	
 
 func dialog_hit(damage: int) -> void:
 	if damage < 10:
 		return
-	var dialogs: Array[String] = ["The hull is getting crushed","Evade!!!.","We will need a new tank after this mission.","I don't want to die, do something!"]
+	#var dialogs: Array[String] = ["The hull is getting crushed","Evade!!!.","We will need a new tank after this mission.","I don't want to die, do something!"]
 	var crew_speak: int = randi_range(0,4)
 	
 	if crew_speak == 0:
-		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 2",dialogs[randi_range(0,dialogs.size()-1)],color,"rhino2"))
+		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 2",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.TAKE_DAMAGE.RHINO2"),color,"rhino2"))
 
 
 func show_HUD(state: bool) -> void:
@@ -970,12 +994,12 @@ func dialog_hit_enemy() -> void:
 	if crew_speak == 0:
 		var who: int = randi_range(0,2)
 		if who == 0:
-			var dialogs: Array[String] = ["Beautiful.","Good shoot"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 3",dialogs[randi_range(0,dialogs.size()-1)],color,"rhino3"))
+			#var dialogs: Array[String] = ["Beautiful.","Good shoot"]
+			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SUCESSFUL_HIT.RHINO3"),color,"rhino3"))
 			
 		else:
-			var dialogs: Array[String] = ["Bullseye~","Take that!"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 2",dialogs[randi_range(0,dialogs.size()-1)],color,"rhino2"))
+			#var dialogs: Array[String] = ["Bullseye~","Take that!"]
+			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 2",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SUCESSFUL_HIT.RHINO2"),color,"rhino2"))
 
 func dialog_building_collapsing() -> void:
 	
@@ -983,12 +1007,12 @@ func dialog_building_collapsing() -> void:
 	if crew_speak == 0:
 		var who: int = randi_range(0,2)
 		if who == 0:
-			var dialogs: Array[String] = ["Get away from here!!!","The building is collapsing!"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 3",dialogs[randi_range(0,dialogs.size()-1)],color,"rhino3"))
+			#var dialogs: Array[String] = ["Get away from here!!!","The building is collapsing!"]
+			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.GETTING_CRUSHED.RHINO3"),color,"rhino3"))
 			
 		else:
-			var dialogs: Array[String] = ["Holy shit...","We will die if we stay here, moveeee!!!"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new("Rhino 2",dialogs[randi_range(0,dialogs.size()-1)],color,"rhino2"))
+			#var dialogs: Array[String] = ["Holy shit...","We will die if we stay here, moveeee!!!"]
+			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 2",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.GETTING_CRUSHED.RHINO2"),color,"rhino2"))
 
 
 func target_enemy(e: Node3D, aim: Node3D) -> void:
@@ -1075,14 +1099,14 @@ func update_tank_mode(mode: Tank_Rigid.TankModes) -> void:
 	var text: String = ""
 	match mode:
 		Tank_Rigid.TankModes.MechBooster:
-			text = "Skating"
+			text = SKATING
 		Tank_Rigid.TankModes.SiegeDeployed:
-			text = "Deployed"
+			text = DEPLOYED
 	#print("MODE ",mode," ",text)
 
 func update_consumables_label(uses: int) -> void:
 	var text: String = ""
-	text = "x"+str(uses)+" Repair kits"
+	text = "x"+str(uses)+" " + CONSUMABLES
 	if HUD_Consumables.text == text:
 		return
 	HUD_Consumables.text = text

@@ -157,7 +157,7 @@ func move(move: Vector2, delta: float, lateral_move: float = 0.0, plane_move: Ve
 	#position += Vector3(current_pos_2d.x,0,current_pos_2d.y) * current_speed
 
 
-func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: StatusEffects = StatusEffects.None) -> void:
+func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: StatusEffects = StatusEffects.NONE) -> void:
 	if is_invulnerable:
 		return
 	
@@ -171,7 +171,7 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 	ap_percent.emit(float(armor_points)/float(max_armor_points) * 100.0)
 	hp_changed.emit(armor_points)
 	
-	if status_effect != StatusEffects.None:
+	if status_effect != StatusEffects.NONE:
 		status_buildup(damage * 10,status_effect)
 	
 	if armor_points <= 0:

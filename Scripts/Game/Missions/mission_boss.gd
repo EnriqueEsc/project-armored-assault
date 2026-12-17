@@ -3,6 +3,12 @@ extends Mission
 var boss_killed: bool = false
 var boss: Drone_Rigid = null
 
+
+static var OBJECTIVE: String = "Obj"
+static var OBJECTIVE1: String = "Obj1"
+static var OBJECTIVE2: String = "Obj2"
+static var OBJECTIVE3: String = "Obj3"
+
 func _set_objectives() -> void:
 	var enemies = get_tree().get_nodes_in_group("Enemy")
 	for e in enemies:
@@ -25,23 +31,28 @@ func _set_objectives() -> void:
 	
 	
 	await get_tree().create_timer(3.0).timeout
-	dialog_manager.add_text_to_buffer("Commander","Mission begin, keep your eyes open.","commander")
-	dialog_manager.add_text_to_buffer("Rhino 3","Why didn't you assigned this someone else?...
-	Weapons loaded.","rhino3")
-	dialog_manager.add_text_to_buffer("Rhino 2","I hope we get this done quickly.","rhino2")
+	display_dialog_by_index(0)
+	display_dialog_by_index(1)
+	display_dialog_by_index(2)
 	get_tree().root.find_child("HUD_Boss_Info", true, false)
 
 
+func _set_objectives_text() -> void:
+	
+	OBJECTIVE = LocalizationManager.get_text("REGULAR_EXPRESIONS.PLURAL_NORMAL",{"value":LocalizationManager.get_text("COMMON_TERMS.OBJECTIVE")})
+	OBJECTIVE1 = LocalizationManager.get_text("GENERIC_OBJECTIVES.KILL",{"object": "["+boss.vehicle_pilot_name+"]"})
+	OBJECTIVE2 = LocalizationManager.get_text("GENERIC_OBJECTIVES.GO_TO",{"object": LocalizationManager.get_text("COMMON_TERMS.EXFIL")})
+	OBJECTIVE3 = LocalizationManager.get_text("ADVICES.BLUE_ZONE")
 
 
 func _update_current_objectives() -> void:
 	
 	if not boss_killed:
 	
-		objectives_text = ^"[font_size=22]Objectives:[/font_size]
-		> Kill [{ctk}]"
+		objectives_text = ^"[font_size=22]{obj}:[/font_size]
+		> {obj1}"
 		
-		objectives_text = objectives_text.format({"ctk": boss.vehicle_pilot_name})
+		objectives_text = objectives_text.format({"obj": OBJECTIVE,"obj1": OBJECTIVE1,"ctk": boss.vehicle_pilot_name})
 	
 	else:
 		
@@ -49,15 +60,14 @@ func _update_current_objectives() -> void:
 			exfil_zone.visible = true
 		
 		
-			dialog_manager.add_text_to_buffer("Commander","Target destroyed, get to the exfil zone, good job.","commander")
-			dialog_manager.add_text_to_buffer("Rhino 3","Yay....
-Next time at least give us some AA equipment...","rhino3")
-			dialog_manager.add_text_to_buffer("Rhino 2","Everyone shut up, my head aches.","rhino2")
+			display_dialog_by_index(3)
+			display_dialog_by_index(4)
+			display_dialog_by_index(5)
 		
-		
-		objectives_text = ^"[font_size=22]Objectives:[/font_size]
-		>>> Go to Exfil (Blue zone on the map)"
 	
+		objectives_text = ^"[font_size=22]{obj}:[/font_size]
+		>>> {obj1} ({obj2})"
+		objectives_text = objectives_text.format({"obj":OBJECTIVE,"obj1":OBJECTIVE2,"obj2":OBJECTIVE3})
 	#_check_success_conditions()
 		
 	
@@ -76,24 +86,26 @@ func boss_dies() -> void:
 func _check_success_conditions() -> void:
 	
 	if boss_killed:
-		dialog_manager.add_text_to_buffer_max_prior("Commander","Let's go back to base.","commander")
+		display_dialog_by_index(6)
 
 		_mission_succeeded()
+
+
 
 func _additional_rewards_to_player() -> void:
 	var reward: Tank_Data = Save_File_Manager.INSTANCE.get_random_tank_reward()
 	var add_text: String = ""
 	
 	if reward == null:
-		add_text = "1000 points"
+		add_text = "1000 " + LocalizationManager.get_text("COMMON_TERMS.POINTS") 
 	if Save_File_Manager.INSTANCE.check_has_tank(reward):
-		add_text = " (Already owned) -> Converted to 1000 points"
+		add_text = " ("+LocalizationManager.get_text("COMMON_TERMS.ALREADY_OWNED") +") -> "+ LocalizationManager.get_text("COMMON_TERMS.CONVERTED_TO")  +" 1000 " + LocalizationManager.get_text("COMMON_TERMS.POINTS") 
 	if reward != null:
 		Save_File_Manager.INSTANCE.unlock_tank(reward)
 	
 	mission_results = {
-		"score" : player.tank_rigid.score,
-		"tanks_unlocked" : reward.tank_Name + add_text
+		"SCORE" : player.tank_rigid.score,
+		"TANKS_UNLOCKED" : reward.tank_Name + add_text
 	}
 
 func _create_results_dictionary() -> void:

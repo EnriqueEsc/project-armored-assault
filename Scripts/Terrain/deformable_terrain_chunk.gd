@@ -16,7 +16,7 @@ var vertex_faces: Dictionary = {}
 var thread_result: Array[PackedVector3Array] = [PackedVector3Array()]
 var thread_id: int = -1
 
-var deformation_mode: Deformable_Terrain.DeformationMode = Deformable_Terrain.DeformationMode.All
+var deformation_mode: Deformable_Terrain.DeformationMode = Deformable_Terrain.DeformationMode.ALL
 
 func generate_collisions() -> void:
 	
@@ -41,14 +41,14 @@ func generate_collisions() -> void:
 	
 
 func apply_collision(shape: ConcavePolygonShape3D) -> void:
-	if deformation_mode != Deformable_Terrain.DeformationMode.All:
+	if deformation_mode != Deformable_Terrain.DeformationMode.ALL:
 		return
 	
 	self.shape = shape
 	thread_id = -1
 
 func call_update_collision(vertices: PackedVector3Array) -> void:
-	if deformation_mode != Deformable_Terrain.DeformationMode.All:
+	if deformation_mode != Deformable_Terrain.DeformationMode.ALL:
 		return
 	
 	last_vertices = vertices.duplicate()
@@ -82,7 +82,7 @@ static func async_update_collision(vertices: PackedVector3Array, modified_indexe
 
 
 func update_collision(vertices: PackedVector3Array) -> void:
-	if deformation_mode != Deformable_Terrain.DeformationMode.All:
+	if deformation_mode != Deformable_Terrain.DeformationMode.ALL:
 		return
 	
 	if modified_indexes.is_empty():
@@ -112,7 +112,7 @@ func modify_vertex(index: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if deformation_mode != Deformable_Terrain.DeformationMode.All:
+	if deformation_mode != Deformable_Terrain.DeformationMode.ALL:
 		return
 	
 	if thread_id == -1:

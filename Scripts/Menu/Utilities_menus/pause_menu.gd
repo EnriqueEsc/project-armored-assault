@@ -12,6 +12,8 @@ class_name Pause_menu
 @onready var im: Sprite2D = $ColorMenu/Sprite2D
 @onready var HUD_color: RichTextLabel = $ColorMenu/HUD_Color
 
+@onready var controls_advice: RichTextLabel = $Controls/HUD_Color
+
 signal color_change(color: Color)
 var color: Color = Color.WHITE
 var rgb: Vector3 = Vector3.ZERO
@@ -82,3 +84,25 @@ func pause_game() -> void:
 	ShaderData.set_game_speed(0.0)
 	visible = true
 	game_state.emit(false)
+
+
+
+func update_localization_texts() -> void:
+	resume_button.text = LocalizationManager.get_text("MENU.RESUME")
+	restart_button.text = LocalizationManager.get_text("MENU.RESTART_MISSION")
+	main_menu_button.text = LocalizationManager.get_text("MENU.BACK_MAIN")
+	quit_game_button.text = LocalizationManager.get_text("MENU.QUIT_GAME")
+	
+	
+	controls_advice.text = "[font_size=38]"+LocalizationManager.get_text("COMMON_TERMS.CONTROLS")+"[/font_size]
+[W] - "+LocalizationManager.get_text("CONTROLS.MOVE",{"obj1": LocalizationManager.get_text("VEHICLES.TANK") +" ","obj2":" "+ LocalizationManager.get_text("DIRECTIONS.FORWARD").to_lower()})+"
+[S] - "+LocalizationManager.get_text("CONTROLS.MOVE",{"obj1": LocalizationManager.get_text("VEHICLES.TANK") +" ","obj2":" "+ LocalizationManager.get_text("DIRECTIONS.BACKWARD").to_lower()})+"
+[A]/[D] - "+LocalizationManager.get_text("CONTROLS.STEER",{"obj1": LocalizationManager.get_text("VEHICLES.TANK") +" "})+"
+[Left Click] - "+LocalizationManager.get_text("CONTROLS.SHOOT",{"obj1": " "+LocalizationManager.get_text("COMMON_TERMS.MAIN").to_lower(),"obj2":" "+ LocalizationManager.get_text("VEHICLE_TERMS.WEAPON").to_lower()})+"
+[Right Click] - "+LocalizationManager.get_text("CONTROLS.SHOOT",{"obj1": " "+LocalizationManager.get_text("COMMON_TERMS.SECONDARY").to_lower(),"obj2":" "+ LocalizationManager.get_text("VEHICLE_TERMS.WEAPON").to_lower()})+"
+[Tab] - "+LocalizationManager.get_text("ACTIONS.SHOW",{"value": " "+LocalizationManager.get_text("COMMON_TERMS.MAP").to_lower()})+"
+[Mouse] - "+LocalizationManager.get_text("ADVICES.MOUSE_POINTER",)+"
+[Shift/Space] - "+LocalizationManager.get_text("ACTIONS.DASH",)+"
+[R] - "+LocalizationManager.get_text("ACTIONS.USE",{"value": " "+LocalizationManager.get_text("VEHICLE_TERMS.ATTACHMENT").to_lower()})+"
+[C] - "+LocalizationManager.get_text("COMMON_TERMS.SPECIAL_ACTION",)+" ("+LocalizationManager.get_text("ADVICES.IF_AVIABLE",)+")
+[X] - "+LocalizationManager.get_text("ACTIONS.USE",{"value": " "+LocalizationManager.get_text("COMMON_TERMS.REPAIR_KITS").to_lower()})+" (+100 "+LocalizationManager.get_text("COMMON_TERMS.AP",)+")"

@@ -174,22 +174,10 @@ shadow_mesh = SubResource("ArrayMesh_83l7j")
 [node name="Enemy_tank" type="CharacterBody3D" unique_id=450725569 node_paths=PackedStringArray("vehicle_turrets", "model")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0)
 script = ExtResource("1_0rbbw")
-traction = null
-vehicle_pilot_name = null
-max_speed = null
-acceleration = null
-turn_speed = null
-boost_speed = null
-boost_cooldown = null
-turning_velocity = null
-turning_acceleration = null
-is_player = null
-friction = null
+vehicle_pilot_name = "VEHICLES.WALKER"
 vehicle_turrets = [NodePath("Turret")]
 max_armor_points = 80
-allign_speed = null
 model = [NodePath("Minor/Body"), NodePath("Minor/Leg"), NodePath("Turret/Turret"), NodePath("Turret/Gun/Barrel")]
-status_effect_recovery = null
 
 [node name="Minor" type="Node3D" parent="." unique_id=1769067622]
 transform = Transform3D(1.578931, 0, 0, 0, 0.5427247, 0, 0, 0, 0.80999994, 3.2426154e-08, 0.068902135, 0.049181208)

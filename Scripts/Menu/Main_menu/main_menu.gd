@@ -29,46 +29,39 @@ extends Menu
 
 
 @onready var settings_window: Control = $Settings_Menu
-@onready var fullscreen_button: CheckButton = $Settings_Menu/Video/Cont/Cont/Fullscreen/FullscreenButton
+@onready var fullscreen_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/Fullscreen
 
-@onready var aim_3d_button: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/Aim3D/Aim3DButton
-@onready var aim_guideline_button: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/AimGuideline/AimGuidelineButton
-@onready var aim_limited_button: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/AimLimited/AimLimitedButton
-@onready var third_person_button: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/ThirdPerson/ThirdPersonButton
-@onready var use_csg_button: CheckButton = $Settings_Menu/Video/Cont/Cont/UseCSG/UseCSGButton
-@onready var see_trough: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/SeeTrough/SeeTroughButton
-@onready var max_effects_text: RichTextLabel = $Settings_Menu/Video/Cont/Cont/MaxParticleEffects/MaxParticleEffectsText
-@onready var max_effects_bar: HScrollBar = $Settings_Menu/Video/Cont/Cont/MaxParticleEffects/MaxParticleSlider
-@onready var mouse_visible_button: CheckButton = $Settings_Menu/Video/Cont/Cont/MouseVisible/MouseVisibleButton
+@onready var aim_3d_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/Aim3D
+@onready var aim_guideline_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/AimGuideline
+@onready var aim_limited_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/AimLimited
+@onready var third_person_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/ThirdPerson
+@onready var use_csg_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/UseCSG
+@onready var see_trough_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/SeeTrough
+@onready var max_effects_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/MaxParticleEffects
+@onready var mouse_visible_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/MouseVisible
 
 
-@onready var destruction_effects_text: RichTextLabel = $Settings_Menu/Video/Cont/Cont/DestructionEffects/DestructionEffectsText
-@onready var destruction_effects_option: OptionButton = $Settings_Menu/Video/Cont/Cont/DestructionEffects/DestructionEffectsSelection
+@onready var destruction_effects_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/DestructionEffects
 
-@onready var aim_assist_text: RichTextLabel = $Settings_Menu/Gameplay/Cont/Cont/AimAssistType/AimAssistTypeText
-@onready var aim_assist_option: OptionButton = $Settings_Menu/Gameplay/Cont/Cont/AimAssistType/AimAssistTypeSelection
+@onready var aim_assist_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/AimAssistType
 
-@onready var enable_emmisions_button: CheckButton = $Settings_Menu/Video/Cont/Cont/EnableEmmision/EnableEmmisionButton
+@onready var enable_emmisions_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/EnableEmmision
 
-@onready var use_controller: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/UseController/UseControllerButton
-@onready var use_controller_vibration: CheckButton = $Settings_Menu/Gameplay/Cont/Cont/ControllerVibration/ControllerVibrationButton
+@onready var use_controller_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/UseController
+@onready var use_controller_vibration_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/ControllerVibration
 
-@onready var move_type_text: RichTextLabel = $Settings_Menu/Gameplay/Cont/Cont/MovementType/MovementTypeText
-@onready var move_type_option: OptionButton = $Settings_Menu/Gameplay/Cont/Cont/MovementType/MovementTypeSelection
+@onready var move_type_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/MovementType
 
-@onready var enable_vsync_button: CheckButton = $Settings_Menu/Video/Cont/Cont/EnableVsync/EnableVsyncButton
+@onready var enable_vsync_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/EnableVsync
 
-@onready var use_decals_button: CheckButton = $Settings_Menu/Video/Cont/Cont/UseDecals/UseDecalsButton
+@onready var use_decals_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/UseDecals
 
-@onready var flamable_mode_selection: OptionButton = $Settings_Menu/Gameplay/Cont/Cont/FlamableMode/FlamableModeSelection
-@onready var max_active_fire_text: RichTextLabel = $Settings_Menu/Gameplay/Cont/Cont/MaxActiveFire/MaxActiveFireText
-@onready var max_active_fire_bar: HScrollBar = $Settings_Menu/Gameplay/Cont/Cont/MaxActiveFire/MaxActiveFireSlider
-@onready var odds_fire_exp_text: RichTextLabel = $Settings_Menu/Gameplay/Cont/Cont/OddsFireOnExplosion/OddsFireOnExplosionText
-@onready var odds_fire_exp_bar: HScrollBar = $Settings_Menu/Gameplay/Cont/Cont/OddsFireOnExplosion/OddsFireOnExplosionSlider
+@onready var flamable_mode_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/FlamableMode
+@onready var max_active_fire_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/MaxActiveFire
+@onready var odds_fire_exp_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/OddsFireOnExplosion
 
-@onready var folliage_density_text: RichTextLabel = $Settings_Menu/Video/Cont/Cont/FolliageDensity/FolliageDensityText
-@onready var folliage_density_bar: HScrollBar = $Settings_Menu/Video/Cont/Cont/FolliageDensity/FolliageDensitySlider
-@onready var animated_shaders_button: CheckButton = $Settings_Menu/Video/Cont/Cont/AnimatedShaders/AnimatedShadersButton
+@onready var folliage_density_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/FolliageDensity
+@onready var animated_shaders_option: SettingsOption = $Settings_Menu/Video/Cont/Cont/AnimatedShaders
 
 @onready var save_settings_button: Button = $Settings_Menu/Buttons/Save
 @onready var settings_back: Button = $Settings_Menu/Buttons/Back
@@ -84,12 +77,32 @@ var tanks_preview_models: Array[Node3D] = []
 
 var attachments: Array[Attachment] = []
 
-@onready var settigns_panels: Array[Control] = [$Settings_Menu/Video,$Settings_Menu/Gameplay]
+@onready var settigns_panels: Array[Control] = [$Settings_Menu/Video,$Settings_Menu/Video_Advanced,$Settings_Menu/Gameplay]
 
-@onready var video_settings_button: Button = $Settings_Menu/Buttons/Video
-@onready var gameplay_settings_button: Button = $Settings_Menu/Buttons/Gameplay
+@onready var video_settings_button: Button = $Settings_Menu/Buttons/VBoxContainer/Video
+@onready var gameplay_settings_button: Button = $Settings_Menu/Buttons/VBoxContainer/Gameplay
+@onready var video_advanced_settings_button: Button = $Settings_Menu/Buttons/VBoxContainer/Video_Advanced
 
 var settings_manager: SettingsManager = null
+
+@onready var main_title_label: RichTextLabel = $Main_menu_buttons/Title
+@onready var mission_list_title_label: RichTextLabel = $Mission_list/Title
+@onready var tank_selection_title_label: RichTextLabel = $Tank_selection_menu/Title
+@onready var briefing_title_label: RichTextLabel = $Mission_Briefing/Briefing_title
+@onready var settings_title_label: RichTextLabel = $Settings_Menu/Title
+@onready var credits_title_label: RichTextLabel = $Credits/Title
+
+@onready var directional_shadow_quality_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Directional_Shadow_Quality
+@onready var positional_shadow_quality_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Positional_Shadow_Quality
+@onready var ssao_quality_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/SSAO_quality
+@onready var ssil_quality_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/SSIL_quality
+@onready var ssr_quality_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/SSR_quality
+@onready var glow_upscale_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Glow_Upscale
+@onready var decals_filter_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Decals_filter
+@onready var light_projection_filter_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Light_projection_filter
+@onready var msaa_3d_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/MSAA_3D
+@onready var msaa_2d_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/MSAA_2D
+@onready var screen_space_aa_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Screen_Space_AA
 
 func _set_buttons() -> void:
 	
@@ -125,18 +138,19 @@ func _set_buttons() -> void:
 	
 	
 	
-	#fullscreen_button.button_down.connect(set_fullscreen)
-	max_effects_bar.value_changed.connect(update_max_effects_text)
+	#fullscreen_option.button_down.connect(set_fullscreen)
+	max_effects_option.option.value_changed.connect(update_max_effects_text)
 	save_settings_button.button_down.connect(save_settings)
 	settings_back.button_down.connect(switch_active.bind(settings_window))
 	
-	max_active_fire_bar.value_changed.connect(update_max_active_fire_text)
-	odds_fire_exp_bar.value_changed.connect(update_odds_fire_exp_text)
-	folliage_density_bar.value_changed.connect(update_folliage_density_text)
+	max_active_fire_option.option.value_changed.connect(update_max_active_fire_text)
+	odds_fire_exp_option.option.value_changed.connect(update_odds_fire_exp_text)
+	folliage_density_option.option.value_changed.connect(update_folliage_density_text)
 	
 	settings_button.button_down.connect(activate_settings_panel.bind(0))
 	video_settings_button.button_down.connect(activate_settings_panel.bind(0))
-	gameplay_settings_button.button_down.connect(activate_settings_panel.bind(1))
+	video_advanced_settings_button.button_down.connect(activate_settings_panel.bind(1))
+	gameplay_settings_button.button_down.connect(activate_settings_panel.bind(2))
 	
 	
 	mission_list_window.visible = false
@@ -154,9 +168,21 @@ func _set_buttons() -> void:
 	create_destruction_effects_options()
 	create_aim_assist_options()
 	
+	
 	create_tank_selection_buttons()
 	create_mission_selection_buttons()
 	create_attachments_options()
+	
+	create_generic_options(directional_shadow_quality_option,settings_manager.ShadowQuality,"SHADOW_QUALITY",settings_manager.directional_shadow_quality)
+	create_generic_options(positional_shadow_quality_option,settings_manager.ShadowQuality,"SHADOW_QUALITY",settings_manager.positional_shadow_quality)
+	create_generic_options(ssao_quality_option,settings_manager.EnvQuality,"ENV_QUALITY",settings_manager.SSAO_quality)
+	create_generic_options(ssil_quality_option,settings_manager.EnvQuality,"ENV_QUALITY",settings_manager.SSIL_quality)
+	create_generic_options(ssr_quality_option,settings_manager.SSRQuality,"SSR_QUALITY",settings_manager.SSR_quality)
+	create_generic_options(decals_filter_option,settings_manager.TextureFilterMode,"TEXTURE_FILTER_MODE",settings_manager.decals_filter)
+	create_generic_options(light_projection_filter_option,settings_manager.TextureFilterMode,"TEXTURE_FILTER_MODE",settings_manager.light_projectors_filter)
+	create_generic_options(msaa_3d_option,settings_manager.MSAAMode,"MSAA_MODE",settings_manager.MSAA_3D)
+	create_generic_options(msaa_2d_option,settings_manager.MSAAMode,"MSAA_MODE",settings_manager.MSAA_2D)
+	create_generic_options(screen_space_aa_option,settings_manager.ScreenSpaceAAMode,"SS_AA_MODE",settings_manager.Screen_Space_AA)
 	
 	create_flamable_modes_options()
 
@@ -176,7 +202,7 @@ func load_scene() -> void:
 		settings_manager.current_tank_used_in_game = selected_tank
 		Save_File_Manager.INSTANCE.current_mission = selected_mission
 		Save_File_Manager.INSTANCE.current_attachment = selected_attachment
-		get_tree().change_scene_to_file("res://Scenes/Missions/"+selected_mission.mission_file_path_name+".tscn")
+		get_tree().change_scene_to_file("res://Scenes/Missions/"+selected_mission.mission_file_path_name.to_lower()+".tscn")
 
 func select_mission(mission: Mission_Data) -> void:
 	selected_mission = mission
@@ -185,62 +211,75 @@ func switch_active(window: Control) -> void:
 	window.visible = not window.visible
 
 func create_move_options() -> void:
-	var skating: String = Tank_player_controller.Move_Types.keys()[Tank_player_controller.Move_Types.Skating]
+	var skating: String = Tank_player_controller.Move_Types.keys()[Tank_player_controller.Move_Types.SKATING]
 	
 	for m in Tank_player_controller.Move_Types:
 		if m == skating:
 			continue
-		move_type_option.add_item(m)
+		move_type_option.option.add_item(LocalizationManager.get_text("MOVEMENT_TYPES."+m))
 		
 func create_destruction_effects_options() -> void:
 	for m in settings_manager.Destruction_Effects_Mode:
-		destruction_effects_option.add_item(m)
+		destruction_effects_option.option.add_item(LocalizationManager.get_text("DESTRUCTION_FX_MODES."+m))
 
 func create_aim_assist_options() -> void:
 	for a in settings_manager.Aim_Assist_Type:
-		aim_assist_option.add_item(a)
+		aim_assist_option.option.add_item(LocalizationManager.get_text("AIM_ASSIST_TYPES."+a))
 
 
 func update_settings_window() -> void:
-	fullscreen_button.button_pressed = settings_manager.fullscreen
-	aim_3d_button.button_pressed = settings_manager.aim_3d
-	aim_guideline_button.button_pressed = settings_manager.aim_guideline
-	aim_limited_button.button_pressed = settings_manager.aim_limited
-	third_person_button.button_pressed = settings_manager.third_person
-	use_csg_button.button_pressed = settings_manager.use_csg
-	see_trough.button_pressed = settings_manager.see_trough_buildings
-	max_effects_bar.value = settings_manager.max_effects
-	update_max_effects_text(max_effects_bar.value)
+	fullscreen_option.set_option_button_pressed(settings_manager.fullscreen)
+	aim_3d_option.set_option_button_pressed(settings_manager.aim_3d)
+	aim_guideline_option.set_option_button_pressed(settings_manager.aim_guideline)
+	aim_limited_option.set_option_button_pressed(settings_manager.aim_limited)
+	third_person_option.set_option_button_pressed(settings_manager.third_person)
+	use_csg_option.set_option_button_pressed(settings_manager.use_csg)
+	see_trough_option.set_option_button_pressed(settings_manager.see_trough_buildings)
+	max_effects_option.set_option_slider_value(settings_manager.max_effects)
+	update_max_effects_text(max_effects_option.get_option_slider_value())
 	
 	#enable_mouse_assist_button.button_pressed = settings_manager.enable_mouse_assist
-	aim_assist_option.selected = settings_manager.aim_assist_type
+	aim_assist_option.set_option_selection(settings_manager.aim_assist_type)
 	
-	enable_emmisions_button.button_pressed = settings_manager.enable_emmisions
+	enable_emmisions_option.set_option_button_pressed(settings_manager.enable_emmisions)
 	
-	destruction_effects_option.selected = settings_manager.destruction_effects_mode
+	destruction_effects_option.set_option_selection(settings_manager.destruction_effects_mode)
 	
-	mouse_visible_button.button_pressed = settings_manager.mouse_visible
+	mouse_visible_option.set_option_button_pressed(settings_manager.mouse_visible)
 	
-	use_controller.button_pressed = settings_manager.controller_aim
-	move_type_option.selected = settings_manager.move_type
-	use_controller_vibration.button_pressed = settings_manager.use_vibration 
+	use_controller_option.set_option_button_pressed(settings_manager.controller_aim)
+	move_type_option.set_option_selection(settings_manager.move_type)
+	use_controller_vibration_option.set_option_button_pressed(settings_manager.use_vibration)
 	
-	enable_vsync_button.button_pressed = settings_manager.vsync_enabled
+	enable_vsync_option.set_option_button_pressed(settings_manager.vsync_enabled)
 	
-	use_decals_button.button_pressed = settings_manager.use_decals
+	use_decals_option.set_option_button_pressed(settings_manager.use_decals)
 	
-	flamable_mode_selection.selected = settings_manager.flamable_mode
+	flamable_mode_option.set_option_selection(settings_manager.flamable_mode)
 	
-	max_active_fire_bar.value = settings_manager.max_active_fire
-	update_max_active_fire_text(max_active_fire_bar.value)
+	max_active_fire_option.set_option_slider_value(settings_manager.max_active_fire)
+	update_max_active_fire_text(max_active_fire_option.get_option_slider_value())
 	
-	odds_fire_exp_bar.value = settings_manager.odds_start_fire_on_explosion
-	update_odds_fire_exp_text(odds_fire_exp_bar.value)
+	odds_fire_exp_option.set_option_slider_value(settings_manager.odds_start_fire_on_explosion)
+	update_odds_fire_exp_text(odds_fire_exp_option.get_option_slider_value())
 	
-	folliage_density_bar.value = settings_manager.folliage_density
-	update_folliage_density_text(folliage_density_bar.value)
+	folliage_density_option.set_option_slider_value(settings_manager.folliage_density)
+	update_folliage_density_text(folliage_density_option.get_option_slider_value())
 	
-	animated_shaders_button.button_pressed = settings_manager.use_animated_shaders
+	animated_shaders_option.set_option_button_pressed(settings_manager.use_animated_shaders)
+	
+	
+	directional_shadow_quality_option.set_option_selection(settings_manager.directional_shadow_quality)
+	positional_shadow_quality_option.set_option_selection(settings_manager.positional_shadow_quality)
+	ssao_quality_option.set_option_selection(settings_manager.SSAO_quality)
+	ssil_quality_option.set_option_selection(settings_manager.SSIL_quality)
+	ssr_quality_option.set_option_selection(settings_manager.SSR_quality)
+	glow_upscale_option.set_option_button_pressed(settings_manager.glow_upscale)
+	decals_filter_option.set_option_selection(settings_manager.decals_filter)
+	light_projection_filter_option.set_option_selection(settings_manager.light_projectors_filter)
+	msaa_3d_option.set_option_selection(settings_manager.MSAA_3D)
+	msaa_2d_option.set_option_selection(settings_manager.MSAA_2D)
+	screen_space_aa_option.set_option_selection(settings_manager.Screen_Space_AA)
 
 func check_mission_can_start() -> void:
 	start_mission_button.visible = selected_mission != null and selected_tank
@@ -277,9 +316,9 @@ func load_attachments() -> void:
 
 func create_attachments_options() -> void:
 	load_attachments()
-	attachment_selection.add_item("None")
+	attachment_selection.add_item(LocalizationManager.get_text("ATTACHMENTS.NONE"))
 	for a in attachments:
-		attachment_selection.add_item(a.attachment_name)
+		attachment_selection.add_item(LocalizationManager.get_text("ATTACHMENTS."+a.attachment_name.to_upper()))
 	attachment_selection.item_selected.connect(select_attachment)
 
 func select_attachment(i: int) -> void:
@@ -302,11 +341,11 @@ func create_mission_selection_buttons() -> void:
 	for t in missions:
 		
 		var mission_button = Button.new()
-		mission_button.text = t.mission_name
+		mission_button.text = LocalizationManager.get_text("MISSIONS."+t.mission_file_path_name+"."+t.mission_name)
 		mission_button.custom_minimum_size = Vector2(200,50)
 		mission_buttons_grid.add_child(mission_button)
 		mission_button.button_down.connect(select_mission.bind(t))
-		mission_button.button_down.connect(show_briefing.bind(t.briefing))
+		mission_button.button_down.connect(show_briefing.bind(LocalizationManager.get_text("MISSIONS."+t.mission_file_path_name+"."+t.briefing)))
 
 func get_missions(path: String) -> Array:
 	var missions: Array = []
@@ -389,71 +428,176 @@ func show_tank(tank: Tank_Rigid) -> void:
 		tank.visible = true
 
 func show_tank_info() -> void:
-	var info: String = "[font_size=20]Tank_Data[/font_size]\n\n"
+	var info: String = "[font_size=20]" + LocalizationManager.get_text("VEHICLE_TERMS.TANK_DATA") + "[/font_size]\n\n"
 	
-	info += "> Armor points: " + str(selected_tank.max_armor_points) + "\n\n"
-	info += "> Max speed: " + str(selected_tank.max_speed) + "\n\n"
-	info += "> Acceleration: " + str(selected_tank.acceleration) + "\n\n"
-	info += "> Steering speed: " + str(selected_tank.turn_speed) + "\n\n"
-	info += "> Steering acceleration: " + str(selected_tank.turning_acceleration) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.ARMOR_POINTS") + ": " + str(selected_tank.max_armor_points) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.MAX_SPEED") + ": " + str(selected_tank.max_speed) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.ACCELERATION") + ": " + str(selected_tank.acceleration) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.STEERING_SPEED") + ": " + str(selected_tank.turn_speed) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.STEERING_ACCEL") + ": " + str(selected_tank.turning_acceleration) + "\n\n"
 	#info += "> Friction: " + str(selected_tank.friction) + "\n\n"
-	info += "> Traction: " + str(selected_tank.traction) + "\n\n"
-	info += "> Firing rate: " + str(selected_tank.fire_rate_prim) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.TRACTION") + ": " + str(selected_tank.traction) + "\n\n"
+	info += "> " + LocalizationManager.get_text("VEHICLE_TERMS.FIRE_RATE") + ": " + str(selected_tank.fire_rate_prim) + "\n\n"
 	
 	tank_info_text.text = info
 	
 	tank_preview_rect.visible = true
 
 func update_max_effects_text(i: int) -> void:
-	max_effects_text.text = "Max particle effects ("+str(i)+")"
+	#max_effects_text.text = "Max particle effects ({0})".format([i])
+#	max_effects_text.text = LocalizationManager.current_localization["SETTINGS"]["VIDEO"]["MAX_PARTICLES"].format({"value": i})
+	max_effects_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.MAX_PARTICLES", {"value": i}))
+
 	
 func update_max_active_fire_text(i: int) -> void:
-	max_active_fire_text.text = "Max concurrent fire ("+str(i)+")"
+	#max_active_fire_text.text = "Max concurrent fire ("+str(i)+")"
+	max_active_fire_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MAX_CON_FIRE", {"value": i}))
 	
 func update_odds_fire_exp_text(i: int) -> void:
-	odds_fire_exp_text.text = "Odds of start fire on explosion ("+str(i)+")%"
+	#odds_fire_exp_text.text = "Odds of start fire on explosion ("+str(i)+")%"
+	odds_fire_exp_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.ODDS_START_FIRE", {"value": i}))
 	
 func update_folliage_density_text(i: int) -> void:
-	folliage_density_text.text = "Folliage density ("+str(i)+")%"
+	#folliage_density_text.text = "Folliage density ("+str(i)+")%"
+	folliage_density_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.FOLLIAGE_DEN", {"value": i}))
+	
 
 func create_flamable_modes_options() -> void:
 	for a in settings_manager.FlamableModes:
-		flamable_mode_selection.add_item(a)
+		flamable_mode_option.option.add_item(LocalizationManager.get_text("FLAMABLE_MODES."+a))
 
+func create_generic_options(settings_option: SettingsOption, options: Dictionary, loc_prefix: String, value: int = 0) -> void:
+	var aux: String = ""
+	var option_button: OptionButton = settings_option.option
+	#print("AHHHHH ",options)
+	for key in options.keys():
+		aux = LocalizationManager.get_text(loc_prefix + "."+key)
+		option_button.add_item(aux, options[key])
+	settings_option.set_option_selection(value)
 
 func save_settings() -> void:
-	settings_manager.fullscreen = fullscreen_button.button_pressed
-	settings_manager.aim_3d = aim_3d_button.button_pressed
-	settings_manager.aim_guideline = aim_guideline_button.button_pressed
-	settings_manager.aim_limited = aim_limited_button.button_pressed
-	settings_manager.third_person = third_person_button.button_pressed
-	settings_manager.use_csg = use_csg_button.button_pressed
-	settings_manager.see_trough_buildings = see_trough.button_pressed
-	settings_manager.max_effects = max_effects_bar.value
+	settings_manager.fullscreen = fullscreen_option.get_option_button_pressed()
+	settings_manager.aim_3d = aim_3d_option.get_option_button_pressed()
+	settings_manager.aim_guideline = aim_guideline_option.get_option_button_pressed()
+	settings_manager.aim_limited = aim_limited_option.get_option_button_pressed()
+	settings_manager.third_person = third_person_option.get_option_button_pressed()
+	settings_manager.use_csg = use_csg_option.get_option_button_pressed()
+	settings_manager.see_trough_buildings = see_trough_option.get_option_button_pressed()
+	settings_manager.max_effects = max_effects_option.get_option_slider_value()
 	
-	settings_manager.destruction_effects_mode = destruction_effects_option.selected
+	settings_manager.destruction_effects_mode = destruction_effects_option.get_option_selection()
 	
 	#settings_manager.enable_mouse_assist = enable_mouse_assist_button.button_pressed
 	
-	settings_manager.aim_assist_type = aim_assist_option.selected
+	settings_manager.aim_assist_type = aim_assist_option.get_option_selection()
 	
-	settings_manager.enable_emmisions = enable_emmisions_button.button_pressed
+	settings_manager.enable_emmisions = enable_emmisions_option.get_option_button_pressed()
 	
-	settings_manager.mouse_visible = mouse_visible_button.button_pressed
+	settings_manager.mouse_visible = mouse_visible_option.get_option_button_pressed()
 	
-	settings_manager.controller_aim = use_controller.button_pressed
-	settings_manager.move_type = move_type_option.selected
-	settings_manager.use_vibration = use_controller_vibration.button_pressed
+	settings_manager.controller_aim = use_controller_option.get_option_button_pressed()
+	settings_manager.move_type = move_type_option.get_option_selection()
+	settings_manager.use_vibration = use_controller_vibration_option.get_option_button_pressed()
 	
-	settings_manager.vsync_enabled = enable_vsync_button.button_pressed
-	settings_manager.use_decals = use_decals_button.button_pressed
+	settings_manager.vsync_enabled = enable_vsync_option.get_option_button_pressed()
+	settings_manager.use_decals = use_decals_option.get_option_button_pressed()
 	
-	settings_manager.flamable_mode = flamable_mode_selection.selected
+	settings_manager.flamable_mode = flamable_mode_option.get_option_selection()
 	
-	settings_manager.max_active_fire = max_active_fire_bar.value
-	settings_manager.odds_start_fire_on_explosion = odds_fire_exp_bar.value
-	settings_manager.folliage_density = folliage_density_bar.value
+	settings_manager.max_active_fire = max_active_fire_option.get_option_slider_value()
+	settings_manager.odds_start_fire_on_explosion = odds_fire_exp_option.get_option_slider_value()
+	settings_manager.folliage_density = folliage_density_option.get_option_slider_value()
 	
-	settings_manager.use_animated_shaders = animated_shaders_button.button_pressed
+	settings_manager.use_animated_shaders = animated_shaders_option.get_option_button_pressed()
 	
 	settings_manager.save_settings()
+	
+	settings_manager.directional_shadow_quality = directional_shadow_quality_option.get_option_selection()
+	settings_manager.positional_shadow_quality = positional_shadow_quality_option.get_option_selection()
+	
+	
+	
+	
+	
+	settings_manager.directional_shadow_quality = directional_shadow_quality_option.get_option_selection()
+	settings_manager.positional_shadow_quality = positional_shadow_quality_option.get_option_selection()
+	settings_manager.SSAO_quality = ssao_quality_option.get_option_selection()
+	settings_manager.SSIL_quality = ssil_quality_option.get_option_selection()
+	settings_manager.SSR_quality = ssr_quality_option.get_option_selection()
+	settings_manager.glow_upscale = glow_upscale_option.get_option_button_pressed()
+	settings_manager.decals_filter = decals_filter_option.get_option_selection()
+	settings_manager.light_projectors_filter = light_projection_filter_option.get_option_selection()
+	settings_manager.MSAA_3D = msaa_3d_option.get_option_selection()
+	settings_manager.MSAA_2D = msaa_2d_option.get_option_selection()
+	settings_manager.Screen_Space_AA = screen_space_aa_option.get_option_selection()
+
+
+func update_localization_texts() -> void:
+	#print("SEXOOOOOOOOOOOO")
+	
+	fullscreen_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.FULLSCREEN"))
+	aim_3d_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.AIM_3D"))
+	aim_guideline_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.AIM_GUIDELINE"))
+	aim_limited_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.AIM_LIMITED"))
+	third_person_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.THIRD_PERSON"))
+	use_csg_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.USE_CSG"))
+	see_trough_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.SEE_TROUGH"))
+	mouse_visible_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.MOUSE_VISIBLE"))
+	destruction_effects_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.DESTRUCTION_FX"))
+	aim_assist_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.AIM_ASSIST_TYPE"))
+	enable_emmisions_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.USE_EMISSIONS"))
+	use_controller_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.USE_CONTROLLER"))
+	use_controller_vibration_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.ENABLE_VIBRATION"))
+	enable_vsync_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.ENABLE_VSYNC"))
+	use_decals_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.USE_DECALS"))
+	flamable_mode_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.FLAMABLE_MODE"))
+	animated_shaders_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.ANIMATED_SHADERS"))
+	move_type_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MOVEMENT_TYPE"))
+	
+	max_effects_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.MAX_PARTICLES", {"value": max_effects_option.get_option_slider_value()}))
+	max_active_fire_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MAX_CON_FIRE", {"value": max_active_fire_option.get_option_slider_value()}))
+	odds_fire_exp_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.ODDS_START_FIRE", {"value": odds_fire_exp_option.get_option_slider_value()}))
+	folliage_density_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.FOLLIAGE_DEN", {"value": folliage_density_option.get_option_slider_value()}))
+	
+	attachment_selection_text.text = LocalizationManager.get_text("MENU.SELECT_ATCH")
+	start_mission_button.text = LocalizationManager.get_text("MENU.START_MISSION")
+	
+	mission_list_button.text = LocalizationManager.get_text("MENU.MISSION_LIST")
+	settings_button.text = LocalizationManager.get_text("MENU.SETTINGS")
+	credits_button.text = LocalizationManager.get_text("MENU.CREDITS")
+	quit_game_button.text = LocalizationManager.get_text("MENU.QUIT_GAME")
+	
+	back_to_main_menu.text = LocalizationManager.get_text("MENU.BACK")
+	back_to_mission_list.text = LocalizationManager.get_text("MENU.BACK")
+	tank_selection_back.text = LocalizationManager.get_text("MENU.BACK")
+	settings_back.text = LocalizationManager.get_text("MENU.BACK")
+	credits_back_button.text = LocalizationManager.get_text("MENU.BACK")
+	
+	to_tank_selection.text = LocalizationManager.get_text("MENU.SELECT_TANK")
+	video_settings_button.text = LocalizationManager.get_text("SETTINGS.VIDEO.TITLE")
+	video_advanced_settings_button.text = LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.TITLE")
+	gameplay_settings_button.text = LocalizationManager.get_text("SETTINGS.GAMEPLAY.TITLE")
+	save_settings_button.text = LocalizationManager.get_text("SETTINGS.SAVE_CHANGES")
+	
+	
+	#"[font_size=28]"+ +"[/font_size]"
+	main_title_label.text = "[font_size=28]"+ LocalizationManager.get_text("MENU.MAIN_TITLE")+"[/font_size]"
+	mission_list_title_label.text = "[font_size=28]"+ LocalizationManager.get_text("MENU.MISSION_LIST")+"[/font_size]"
+	tank_selection_title_label.text = "[font_size=28]"+ LocalizationManager.get_text("MENU.SELECT_TANK")+"[/font_size]"
+	briefing_title_label.text = "[color=green][font_size=38]"+ LocalizationManager.get_text("COMMON_TERMS.BRIEFING").to_upper()+"[/font_size][/color]"
+	settings_title_label.text = "[font_size=28]"+ LocalizationManager.get_text("MENU.SETTINGS")+"[/font_size]"
+	credits_title_label.text = "[font_size=28]"+ LocalizationManager.get_text("MENU.CREDITS")+"[/font_size]"
+	
+	
+	
+	directional_shadow_quality_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.DIR_SHDW_QUAL"))
+	positional_shadow_quality_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.POS_SHDW_QUAL"))
+	ssao_quality_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.SSAO_QUAL"))
+	ssil_quality_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.SSIL_QUAL"))
+	ssr_quality_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.SSR_QUAL"))
+	glow_upscale_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.GLOW_UPSCALE"))
+	decals_filter_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.DECALS_FILTER"))
+	light_projection_filter_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.LIGHT_PROJ_FILTER"))
+	msaa_3d_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.MSAA_3D"))
+	msaa_2d_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.MSAA_2D"))
+	screen_space_aa_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.SS_AA"))

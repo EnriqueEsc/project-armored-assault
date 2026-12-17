@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name  Vehicle_Rigid
 
 var current_team: Basic_AI.Team = Basic_AI.Team.ENEMY
-@export var vehicle_pilot_name: String = "Default_Name (Change it)"
+@export var vehicle_pilot_name: String = "VEHICLES.VEHICLE"
 
 signal gets_enabled
 signal gets_disabled
@@ -84,8 +84,8 @@ var icon_pref = preload("res://Sprites/Test/1771646306126.png")
 
 var ingame_data:NodeInGameData = null
 
-enum StatusEffects {None, Burning, PEM}
-var current_status_effect: StatusEffects = StatusEffects.None
+enum StatusEffects {NONE, BURNING, PEM}
+var current_status_effect: StatusEffects = StatusEffects.NONE
 var status_effect_buildup: float = 0.0
 var status_effect_res: float = 100.0
 var status_effect_ticks: float = 0.0
@@ -521,7 +521,7 @@ func get_aim_point_3d_normal(turret_index: int) -> Vector3:
 	return vehicle_turrets[turret_index].aim_point_normal
 
 
-func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: StatusEffects = StatusEffects.None) -> void:
+func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: StatusEffects = StatusEffects.NONE) -> void:
 	if armor_points < 1:
 		return
 	armor_points -= damage
@@ -532,7 +532,7 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 	ap_percent.emit(float(armor_points)/float(max_armor_points) * 100.0)
 	hp_changed.emit(armor_points)
 	
-	if status_effect != StatusEffects.None:
+	if status_effect != StatusEffects.NONE:
 		status_buildup(damage * 10,status_effect)
 	
 	if armor_points <= 0:
@@ -682,11 +682,11 @@ func _process(delta: float) -> void:
 			status_effect_buildup = 0.0
 		#print("BUILDUP ",status_effect_buildup)
 	
-	if current_status_effect != StatusEffects.None and status_effect_ticks < 1:
+	if current_status_effect != StatusEffects.NONE and status_effect_ticks < 1:
 		status_effect_ticks += delta
 		
 		if status_effect_max_tick < 1:
-			current_status_effect = StatusEffects.None
+			current_status_effect = StatusEffects.NONE
 		
 		if status_effect_ticks > 1:
 			status_effect_ticks = 0.0
@@ -747,11 +747,11 @@ func status_buildup(value: float, status: StatusEffects) -> void:
 		exec_status_effect()
 
 func exec_status_effect() -> void:
-	if current_status_effect == StatusEffects.None:
+	if current_status_effect == StatusEffects.NONE:
 		return
 	
 	match current_status_effect:
-		StatusEffects.Burning:
+		StatusEffects.BURNING:
 			take_damage(max_armor_points * 0.10,self,global_position)
 			if effects_manager:
 				effects_manager.fire_from_pool(global_position,collision_shape.size)

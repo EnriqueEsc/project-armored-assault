@@ -36,7 +36,7 @@ func take_explosion(damage: int, source: Vehicle_Rigid, impact_point: Vector3, r
 		return
 	take_damage(damage,source,impact_point)
 
-func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None) -> void:
+func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE) -> void:
 	if destroyed:
 		return
 	

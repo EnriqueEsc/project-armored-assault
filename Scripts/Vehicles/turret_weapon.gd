@@ -18,12 +18,12 @@ signal recoil(dir: Vector3, force: float)
 var ignore = []
 
 
-enum Projectile_Type {HE, AP, MachineGun, Nuke, Flak, Incinerator, Slug, Laser, Railgun, Grenade, Flamethrower}
-enum Fire_Mode {Semi, Auto, Burst}
+enum Projectile_Type {HE, AP, MACHINE_GUN, NUKE, FLAK, INCINERATOR, SLUG, LASER, RAILGUN, GRENADE, FLAMETHROWER}
+enum Fire_Mode {SEMI, AUTO, BURST}
 
 
 @export var projectile_type: Projectile_Type = Projectile_Type.AP
-var fire_mode: Fire_Mode = Fire_Mode.Semi
+var fire_mode: Fire_Mode = Fire_Mode.SEMI
 var projectile_prefab = preload("res://Prefabs/Test/projectile.tscn")
 var case_prefab = preload("res://Prefabs/Test/case.tscn")
 var projectile: Projectile
@@ -132,29 +132,29 @@ func _ready() -> void:
 		Projectile_Type.AP:
 			projectile_prefab = load("res://Prefabs/Test/projectile.tscn")
 			case_prefab = load("res://Prefabs/Test/case.tscn")
-		Projectile_Type.MachineGun:
+		Projectile_Type.MACHINE_GUN:
 			projectile_prefab = load("res://Prefabs/Test/machine_gun_bullet.tscn")
 			case_prefab = load("res://Prefabs/Test/machine_gun_case.tscn")
-		Projectile_Type.Nuke:
+		Projectile_Type.NUKE:
 			projectile_prefab = load("res://Prefabs/Test/nuke.tscn")
-		Projectile_Type.Flak:
+		Projectile_Type.FLAK:
 			projectile_prefab = load("res://Prefabs/Test/flak_bullet.tscn")
 			case_prefab = load("res://Prefabs/Test/case.tscn")
 			#case_prefab = load("res://Prefabs/Test/machine_gun_case.tscn")
-		Projectile_Type.Incinerator:
+		Projectile_Type.INCINERATOR:
 			projectile_prefab = load("res://Prefabs/Test/incinerator.tscn")
-		Projectile_Type.Slug:
+		Projectile_Type.SLUG:
 			projectile_prefab = load("res://Prefabs/Test/slug.tscn")
 			case_prefab = load("res://Prefabs/Test/case.tscn")
-		Projectile_Type.Laser:
+		Projectile_Type.LASER:
 			projectile_prefab = load("res://Prefabs/Test/laser.tscn")
 			case_prefab = null
-		Projectile_Type.Railgun:
+		Projectile_Type.RAILGUN:
 			projectile_prefab = load("res://Prefabs/Test/railgun.tscn")
 			case_prefab = null
-		Projectile_Type.Grenade:
+		Projectile_Type.GRENADE:
 			projectile_prefab = load("res://Prefabs/Test/grenade.tscn")
-		Projectile_Type.Flamethrower:
+		Projectile_Type.FLAMETHROWER:
 			projectile_prefab = load("res://Prefabs/Test/flamethrower.tscn")
 			case_prefab = null
 		_:
@@ -238,7 +238,7 @@ func modify_parameters(rate: float = 1.0, heat: float = 1.0, cooling: float = 1.
 		b.modify_parameters(spd,dmg,rang)
 	
 	match fire_mode:
-		Fire_Mode.Auto:
+		Fire_Mode.AUTO:
 			current_heat = max_heat * (percent/100.0)
 			print("HEAT ",current_heat," ",max_heat," ",percent)
 		_:
@@ -332,7 +332,7 @@ func create_projectiles(team: Basic_AI.Team) -> void:
 		Basic_AI.Team.ALLY:
 			stencil_color = Color.GREEN
 	
-	if projectile_type == Projectile_Type.Incinerator:
+	if projectile_type == Projectile_Type.INCINERATOR:
 		return
 	
 	if case_prefab == null:
@@ -377,7 +377,7 @@ func shoot(shake_mult: float = 1.0) -> void:
 	#rotation.y = lerp_angle(rotation.y,rotation.y+randf_range(deg_to_rad(-10),deg_to_rad(10)),1)
 	
 	last_shoot_prim = time_controller.running_time if is_instance_valid(time_controller) else 0.0
-	if effects_manager and projectile_type != Projectile_Type.Incinerator and projectile_type != Projectile_Type.Railgun:
+	if effects_manager and projectile_type != Projectile_Type.INCINERATOR and projectile_type != Projectile_Type.RAILGUN:
 		#effects_manager.shoot_from_pool(to_global(muzzle_pos), global_rotation, projectile.muzzle_flash_scale)
 		effects_manager.shoot_3d_from_pool(to_global(muzzle_pos), global_rotation,projectile.muzzle_flash_scale)
 	
@@ -386,7 +386,7 @@ func shoot(shake_mult: float = 1.0) -> void:
 	
 	shakes_on_shoot.emit(0.2,projectile.recoil_force * shake_mult/2.0)
 	
-	if fire_mode == Fire_Mode.Auto:
+	if fire_mode == Fire_Mode.AUTO:
 		current_heat += heat
 		if current_heat >= max_heat:
 			overheat = true
@@ -451,7 +451,7 @@ func set_fire_mode(mode: Fire_Mode) -> void:
 	fire_mode = mode
 	
 	return
-	if fire_mode == Fire_Mode.Auto:
+	if fire_mode == Fire_Mode.AUTO:
 		set_process(true)
 	else:
 		set_process(false)
@@ -468,14 +468,14 @@ func calculate_charge(delta: float) -> void:
 	#print("ASGAGASGASGASGASGASGASGA")
 	var is_reloading: bool = false
 	match fire_mode:
-		Fire_Mode.Semi:
+		Fire_Mode.SEMI:
 			time_passed += delta
 			percent = time_passed / fire_rate_prim
 			percent = clampf(percent,0,1)
 			percent *= 100
 			if percent < 99.0:
 				is_reloading = true
-		Fire_Mode.Auto:
+		Fire_Mode.AUTO:
 			percent = (current_heat / max_heat) * 100
 			is_reloading = overheat
 			for m in meshes:

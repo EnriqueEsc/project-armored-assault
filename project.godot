@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 ShaderData="*uid://ctaw3a7nlgxoo"
 SettingsManager="*uid://7q21kjn367de"
 SaveFileManager="*uid://bihdm3shkdit8"
+LocalizationManager="*uid://wut6mgmekas3"
 DialogManager="*uid://dpor7llkxqwaf"
 
 [display]
@@ -449,8 +450,8 @@ Use_Consumable={
 rendering_device/vulkan/max_descriptors_per_pool=128
 textures/streaming/enabled=true
 occlusion_culling/use_occlusion_culling=true
-anti_aliasing/default_filters/anisotropic_filtering_level=3
 anti_aliasing/canvas_textures/default_texture_filter=1
+anti_aliasing/default_filters/anisotropic_filtering_level=3
 
 [shader_globals]
 

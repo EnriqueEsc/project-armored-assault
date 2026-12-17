@@ -71,7 +71,7 @@ var ready_to_shoot: bool = true
 
 var transition_to_game: bool = false
 
-var move_type: Tank_player_controller.Move_Types = Tank_player_controller.Move_Types.Axial
+var move_type: Tank_player_controller.Move_Types = Tank_player_controller.Move_Types.AXIAL
 
 var controller_move: bool = false
 var controller_aim: bool = false
@@ -271,7 +271,7 @@ func _ready() -> void:
 	for t in tank_rigid.vehicle_turrets:
 		if not t.turret_barrel.is_empty():
 			match t.turret_barrel[0].fire_mode:
-				Turret_Weapon.Fire_Mode.Auto:
+				Turret_Weapon.Fire_Mode.AUTO:
 					match t.turret_priority:
 						Vehicle_turret.Turret_Priority.Main:
 							main_shoot_signal_auto.connect(t.shoot)
@@ -553,15 +553,15 @@ func _process(delta: float) -> void:
 	
 	
 	match move_type:
-		Tank_player_controller.Move_Types.Axial:
+		Tank_player_controller.Move_Types.AXIAL:
 			move_point.y += 1.0 * delta
 			print(move_point," ",tank_rigid.global_position," ")
 			tank_rigid.move(input_dir, delta,0.0,move_point)
-		Tank_player_controller.Move_Types.Directional:
+		Tank_player_controller.Move_Types.DIRECTIONAL:
 			controller_movement(input_dir,delta)
-		Tank_player_controller.Move_Types.To_Pointer:
+		Tank_player_controller.Move_Types.TO_POINTER:
 			movement_towards_point(input_dir,delta)
-		Tank_player_controller.Move_Types.Skating:
+		Tank_player_controller.Move_Types.SKATING:
 			movement_skating(input_dir, delta)
 	
 	
@@ -614,11 +614,11 @@ func _process(delta: float) -> void:
 			HUD_Hitmarker.visible = false
 
 func change_move_type() -> void:
-	if Settings_Manager.INSTANCE.move_type == Tank_player_controller.Move_Types.To_Pointer:
+	if Settings_Manager.INSTANCE.move_type == Tank_player_controller.Move_Types.TO_POINTER:
 		return
 	
-	if move_type != Tank_player_controller.Move_Types.Skating:
-		move_type = Tank_player_controller.Move_Types.Skating
+	if move_type != Tank_player_controller.Move_Types.SKATING:
+		move_type = Tank_player_controller.Move_Types.SKATING
 		return
 	
 	move_type = Settings_Manager.INSTANCE.move_type

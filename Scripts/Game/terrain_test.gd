@@ -27,8 +27,8 @@ var update_visual_next_tick: bool = false
 var recalculate_visual_timer: float = 0.0
 
 
-enum DeformationMode{None,VisualOnly,All}
-@export var deformation_mode: DeformationMode = DeformationMode.All
+enum DeformationMode{NONE,VISUAL_ONLY,ALL}
+@export var deformation_mode: DeformationMode = DeformationMode.ALL
 @export var max_deformation_in_runtime: float = 1.0
 
 @export var deformation_treshold: float = 5
@@ -269,7 +269,7 @@ func generate_visuals() -> void:
 	mesh_instance.mesh = new_mesh
 	var material
 	
-	use_shader = deformation_mode != DeformationMode.None
+	use_shader = deformation_mode != DeformationMode.NONE
 	
 	if use_shader:
 		material = ShaderMaterial.new()
@@ -298,7 +298,7 @@ func update_visuals() -> void:
 	if use_shader:
 		_update_texture_vram()
 		
-		if deformation_mode != DeformationMode.All:
+		if deformation_mode != DeformationMode.ALL:
 			return
 		
 		update_collision_next_tick = true
@@ -313,7 +313,7 @@ func update_visuals() -> void:
 	mesh.clear_surfaces()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, aux)
 	
-	if deformation_mode != DeformationMode.All:
+	if deformation_mode != DeformationMode.ALL:
 		return
 	
 	update_collision_next_tick = true
@@ -400,9 +400,9 @@ func generate_collisions() -> void:
 
 
 
-func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None) -> void:
+func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE) -> void:
 	
-	if deformation_mode == DeformationMode.None:
+	if deformation_mode == DeformationMode.NONE:
 		return
 	
 	if damage <= deformation_treshold:
@@ -414,7 +414,7 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 
 func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radius: float) -> void:
 	
-	if deformation_mode == DeformationMode.None:
+	if deformation_mode == DeformationMode.NONE:
 		return
 	
 	if damage <= deformation_treshold:
@@ -441,7 +441,7 @@ func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radi
 
 
 func deform_terrain_by_index(index: int, damage: float = 1) -> void:
-	if deformation_mode == DeformationMode.None:
+	if deformation_mode == DeformationMode.NONE:
 		return
 	if index < 0 or index >= vertices.size():
 		return

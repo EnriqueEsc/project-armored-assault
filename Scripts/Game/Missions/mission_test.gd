@@ -18,10 +18,26 @@ var drone_pref = preload("res://Prefabs/Enemy/enemy_plane.tscn")
 
 var strike_hazard_counter: float = 0.0
 
+static var OBJECTIVE: String = "Obj"
+static var OBJECTIVE1: String = "Obj1"
+static var OBJECTIVE2: String = "Obj2"
+static var OBJECTIVE3: String = "Obj3"
+static var OBJECTIVE4: String = "Obj4"
+static var OBJECTIVE5: String = "Obj5"
+
+func _set_objectives_text() -> void:
+	
+	OBJECTIVE = LocalizationManager.get_text("REGULAR_EXPRESIONS.PLURAL_NORMAL",{"value":LocalizationManager.get_text("COMMON_TERMS.OBJECTIVE")})
+	OBJECTIVE1 = LocalizationManager.get_text("GENERIC_OBJECTIVES.DESTROY",{"object": LocalizationManager.get_text("REGULAR_EXPRESIONS.PLURAL_NORMAL",{"value": LocalizationManager.get_text("VEHICLES.VEHICLE")}).to_lower()})
+	OBJECTIVE2 = LocalizationManager.get_text("GENERIC_OBJECTIVES.DESTROY",{"object": LocalizationManager.get_text("REGULAR_EXPRESIONS.PLURAL_NORMAL",{"value": LocalizationManager.get_text("EMPLACEMENTS.EMPLACEMENT")}).to_lower()})
+	OBJECTIVE3 = LocalizationManager.get_text("GENERIC_OBJECTIVES.SPREAD",{"object": LocalizationManager.get_text("COMMON_TERMS.CHAOS").to_lower()})
+	OBJECTIVE4 = LocalizationManager.get_text("GENERIC_OBJECTIVES.GO_TO",{"object": LocalizationManager.get_text("COMMON_TERMS.EXFIL")})
+	OBJECTIVE5 = LocalizationManager.get_text("ADVICES.BLUE_ZONE")
+	
 func _set_objectives() -> void:
 	
 	#create_strike_hazard()
-	
+		
 	var enemies = get_tree().get_nodes_in_group("Enemy")
 	var emplacements: Array[Emplacement] = []
 	var tanks: Array[Tank_Rigid] = []
@@ -34,7 +50,7 @@ func _set_objectives() -> void:
 			#print("SEXOOOO ",e)
 			e.gets_disabled.connect(tanks_kill_count)
 			tanks.append(e)
-			e.vehicle_pilot_name = "Tank #"+str(counter)
+			e.vehicle_pilot_name = LocalizationManager.get_text(e.vehicle_pilot_name,{"info": " #"+str(counter)})
 			counter += 1
 	
 	min_tank_kills = tanks.size() - 1
@@ -63,38 +79,50 @@ func _set_objectives() -> void:
 	
 	
 	await get_tree().create_timer(3.0).timeout
-	dialog_manager.add_text_to_buffer("Commander","Let's start the mission.
-Proceed carefully, all of you.","commander")
-	dialog_manager.add_text_to_buffer("Rhino 2","Jeez, careful it's not my name, so I can't promise anything.","rhino2")
-	dialog_manager.add_text_to_buffer("Rhino 3","So funny...
-Weapons hot.","rhino3")
+	
+	#display_dialog("MISSIONS."+mission_file_name+".D001")
+	#display_dialog("MISSIONS."+mission_file_name+".D002")
+	#display_dialog("MISSIONS."+mission_file_name+".D003")
+	display_dialog_by_index(0)
+	display_dialog_by_index(1)
+	display_dialog_by_index(2)
 
 
 func _update_current_objectives() -> void:
 	
 	if not (current_tank_kills >= min_tank_kills and current_emplacement_kills >= min_emplacement_kills and current_desmadre >= min_desmadre):
 	
-		objectives_text = ^"[font_size=22]Objectives:[/font_size]
-		> Destroy vehicles [{ctk}/{mtk}]
-		> Destroy emplacements [{cek}/{mek}]
-		> Spread chaos [{cd}/{md}]"
+		objectives_text = ^"[font_size=22]{obj}:[/font_size]
+		> {obj1} [{ctk}/{mtk}]
+		> {obj2} [{cek}/{mek}]
+		> {obj3} [{cd}/{md}]"
 		
-		objectives_text = objectives_text.format({"ctk": current_tank_kills, "mtk": min_tank_kills, "cek": current_emplacement_kills, "mek": min_emplacement_kills, "cd": current_desmadre, "md": min_desmadre})
+		objectives_text = objectives_text.format({
+		"obj":OBJECTIVE,
+		"obj1":OBJECTIVE1,
+		"ctk": current_tank_kills, "mtk": min_tank_kills, 
+		"obj2":OBJECTIVE2,
+		"cek": current_emplacement_kills, "mek": min_emplacement_kills, 
+		"obj3":OBJECTIVE3,
+		"cd": current_desmadre, "md": min_desmadre})
 	
 	elif is_instance_valid(exfil_zone):
 		
 		if not exfil_zone.visible:
 			exfil_zone.visible = true
 		
+			
+			#display_dialog("MISSIONS."+mission_file_name+".D011")
+			#display_dialog("MISSIONS."+mission_file_name+".D012")
+			#display_dialog("MISSIONS."+mission_file_name+".D013")
+			display_dialog_by_index(10)
+			display_dialog_by_index(11)
+			display_dialog_by_index(12)
 		
-			dialog_manager.add_text_to_buffer("Commander","Your job there is done, go to the exfil zone ASAP so we could take your ass out of that dumpster.","commander")
-			dialog_manager.add_text_to_buffer("Rhino 3","Thank god, I'm starving.
-I saw a delicious fried chicken on the frigde back at the base.","rhino3")
-			dialog_manager.add_text_to_buffer("Rhino 2","Don't even think about it, get your own food, jerk.","rhino2")
 		
-		
-		objectives_text = ^"[font_size=22]Objectives:[/font_size]
-		>>> Go to Exfil (Blue zone on the map)"
+		objectives_text = ^"[font_size=22]{obj}:[/font_size]
+		>>> {obj1} ({obj2})"
+		objectives_text = objectives_text.format({"obj":OBJECTIVE,"obj1":OBJECTIVE4,"obj2":OBJECTIVE5})
 	
 	_check_success_conditions()
 	
@@ -107,8 +135,10 @@ func emplacements_kill_count() -> void:
 	current_emplacement_kills += 1
 	
 	if current_emplacement_kills == min_emplacement_kills:
-		dialog_manager.add_text_to_buffer("Commander","The ammo depos and its defenses are gone.","commander")
-		dialog_manager.add_text_to_buffer("Rhino 3","We could sell some of that...","rhino3")
+		#display_dialog("MISSIONS."+mission_file_name+".D004")
+		#display_dialog("MISSIONS."+mission_file_name+".D005")
+		display_dialog_by_index(3)
+		display_dialog_by_index(4)
 	
 	#print("Kills: ",current_tank_kills)
 	
@@ -121,9 +151,10 @@ func tanks_kill_count() -> void:
 	current_tank_kills += 1
 	
 	if current_tank_kills == min_tank_kills:
-		dialog_manager.add_text_to_buffer("Rhino 2",".........Boom.......","rhino2")
-		dialog_manager.add_text_to_buffer("Commander","The biggest threat is no more.
-Nothing can stop you now","commander")
+		#display_dialog("MISSIONS."+mission_file_name+".D006")
+		#display_dialog("MISSIONS."+mission_file_name+".D007")
+		display_dialog_by_index(5)
+		display_dialog_by_index(6)
 	
 	#print("Kills: ",current_tank_kills)
 	
@@ -134,9 +165,10 @@ func desmadre_count(block: Building_Block_V2, type: Building_Block_V2.Block_Type
 		return
 	current_desmadre += 1
 	if current_desmadre == min_desmadre:
-		dialog_manager.add_text_to_buffer("Commander","They have nothing more than ruins now.
-Nice job.","commander")
-		dialog_manager.add_text_to_buffer("Rhino 2","Well, at least it's a cheap land now, I guess.","rhino2")
+		#display_dialog("MISSIONS."+mission_file_name+".D008")
+		#display_dialog("MISSIONS."+mission_file_name+".D009")
+		display_dialog_by_index(7)
+		display_dialog_by_index(8)
 	_update_current_objectives()
 
 
@@ -148,7 +180,8 @@ func _object_enters_exfil_zone(object: Node3D) -> void:
 func _check_success_conditions() -> void:
 	
 	if current_tank_kills >= min_tank_kills and current_emplacement_kills >= min_emplacement_kills and current_desmadre >= min_desmadre and player_is_in_exfil_zone:
-		dialog_manager.add_text_to_buffer_max_prior("Commander","Let's go back to base.","commander")
+		#display_dialog("MISSIONS."+mission_file_name+".D010")
+		display_dialog_by_index(9)
 
 		_mission_succeeded()
 
@@ -157,16 +190,16 @@ func _additional_rewards_to_player() -> void:
 	var add_text: String = ""
 	
 	if reward == null:
-		add_text = "1000 points"
+		add_text = "1000 " + LocalizationManager.get_text("COMMON_TERMS.POINTS") 
 	if Save_File_Manager.INSTANCE.check_has_tank(reward):
-		add_text = " (Already owned) -> Converted to 1000 points"
+		add_text = " ("+LocalizationManager.get_text("COMMON_TERMS.ALREADY_OWNED") +") -> "+ LocalizationManager.get_text("COMMON_TERMS.CONVERTED_TO")  +" 1000 " + LocalizationManager.get_text("COMMON_TERMS.POINTS") 
 	if reward != null:
 		Save_File_Manager.INSTANCE.unlock_tank(reward)
 	
 	mission_results = {
-		"tank_kills": current_tank_kills,
-		"score" : player.tank_rigid.score,
-		"tanks_unlocked" : reward.tank_Name + add_text
+		"TANK_KILLS": current_tank_kills,
+		"SCORE" : player.tank_rigid.score,
+		"TANKS_UNLOCKED" : reward.tank_Name + add_text
 	}
 
 func _create_results_dictionary() -> void:

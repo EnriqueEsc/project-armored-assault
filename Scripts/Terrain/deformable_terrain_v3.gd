@@ -31,7 +31,7 @@ var softness_values: PackedFloat32Array = PackedFloat32Array()
 var mask_uv_min: Vector2 = Vector2.ZERO
 var mask_uv_size: Vector2 = Vector2.ONE
 
-var flamable_mode: SettingsManager.FlamableModes = SettingsManager.FlamableModes.OnDirectFire
+var flamable_mode: SettingsManager.FlamableModes = SettingsManager.FlamableModes.ON_DIRECT_FIRE
 
 var fire_tick: float = 1.0
 var fire_counter: float = 0.0
@@ -297,7 +297,7 @@ func generate_visuals_new(chunk_data: Dictionary) -> Dictionary:
 		var material = ShaderMaterial.new()
 		if texture_mode == TextureMode.TextureSplatting:
 			material.shader = load("res://Shaders/deformation_v3.gdshader")
-			material.set_shader_parameter("use_deformation",deformation_mode != DeformationMode.None)
+			material.set_shader_parameter("use_deformation",deformation_mode != DeformationMode.NONE)
 			set_splat_material(material)
 		else:
 			material.shader = load("res://Shaders/deformation_v2.gdshader")
@@ -367,7 +367,7 @@ func generate_visuals_new(chunk_data: Dictionary) -> Dictionary:
 	var material
 	
 	
-	use_shader = deformation_mode != DeformationMode.None or texture_mode == TextureMode.TextureSplatting
+	use_shader = deformation_mode != DeformationMode.NONE or texture_mode == TextureMode.TextureSplatting
 	
 	if use_shader:
 		material = ShaderMaterial.new()
@@ -389,7 +389,7 @@ func generate_visuals_new(chunk_data: Dictionary) -> Dictionary:
 		material.set_shader_parameter("buffer_width",buffer_width)
 		
 		if texture_mode == TextureMode.TextureSplatting:
-			material.set_shader_parameter("use_deformation",deformation_mode != DeformationMode.None)
+			material.set_shader_parameter("use_deformation",deformation_mode != DeformationMode.NONE)
 			set_splat_material(material)
 	else:
 		material = StandardMaterial3D.new()
@@ -411,7 +411,7 @@ func update_visuals() -> void:
 	if use_shader:
 		_update_texture_vram()
 		
-		if deformation_mode != DeformationMode.All:
+		if deformation_mode != DeformationMode.ALL:
 			return
 		
 		update_collision_next_tick = true
@@ -426,7 +426,7 @@ func update_visuals() -> void:
 	mesh.clear_surfaces()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, aux)
 	
-	if deformation_mode != DeformationMode.All:
+	if deformation_mode != DeformationMode.ALL:
 		return
 	
 	update_collision_next_tick = true
@@ -746,9 +746,9 @@ func generate_folliage(chunk_data: Dictionary) -> void:
 		chunk.max_process_distance = chunk.max_render_distance
 		call_deferred("add_child",chunk)
 
-func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None) -> void:
+func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE) -> void:
 	
-	if deformation_mode == DeformationMode.None:
+	if deformation_mode == DeformationMode.NONE:
 		return
 	
 	if damage <= deformation_treshold:
@@ -761,12 +761,12 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radius: float, apply_fire: bool = true) -> void:
 	
 	
-	if flamable_mode == Settings_Manager.FlamableModes.All and apply_fire:
+	if flamable_mode == Settings_Manager.FlamableModes.ALL and apply_fire:
 		var odds: int = randi_range(0,100)
 		if odds < odds_start_fire_on_explosion:
 			take_fire(damage,impact_point,radius)
 	
-	if deformation_mode == DeformationMode.None:
+	if deformation_mode == DeformationMode.NONE:
 		return
 	
 	if damage <= deformation_treshold:
@@ -793,7 +793,7 @@ func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radi
 
 
 func deform_terrain_by_index(index: int, damage: float = 1) -> void:
-	if deformation_mode == DeformationMode.None:
+	if deformation_mode == DeformationMode.NONE:
 		return
 	if index < 0 or index >= vertices.size():
 		return
@@ -983,7 +983,7 @@ func take_fire(damage: int, impact_point: Vector3, radius: float = 1.0) -> void:
 		return
 	if folliage_chunks.is_empty():
 		return
-	if flamable_mode == Settings_Manager.FlamableModes.Disabled:
+	if flamable_mode == Settings_Manager.FlamableModes.DISABLED:
 		return
 	
 	#print("SEXOOO FUEGO")
@@ -992,7 +992,7 @@ func take_fire(damage: int, impact_point: Vector3, radius: float = 1.0) -> void:
 	fire_counter = 0.0
 	
 	var radius_squared: float = radius * radius
-	var fire: bool = flamable_mode != Settings_Manager.FlamableModes.Invisible
+	var fire: bool = flamable_mode != Settings_Manager.FlamableModes.INVISIBLE
 	
 	for c in folliage_chunks:
 		if not is_instance_valid(c):

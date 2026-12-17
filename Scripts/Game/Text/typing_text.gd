@@ -28,14 +28,17 @@ func _ready() -> void:
 	set_process(false)
 	
 	if skip_text:
+		skip_text.text = "[color=green] << "+ LocalizationManager.get_text("ADVICES.SKIP_TEXT",{"value": "[Left Mouse Click] "}) +" >>"
 		return
 	
 	
 	for c in get_children():
 		if skip_text:
+			#skip_text.text = "[color=green] << "+ LocalizationManager.get_text("ADVICES.SKIP_TEXT",{"value": "[Left Mouse Click] "}) +" >>"
 			continue
 		if c is RichTextLabel:
 			skip_text = c
+			skip_text.text = "[color=green] << "+ LocalizationManager.get_text("ADVICES.SKIP_TEXT",{"value": "[Left Mouse Click] "}) +" >>"
 			finished_typing.connect(show_skip_text.bind(false))
 			show_skip_text(true)
 

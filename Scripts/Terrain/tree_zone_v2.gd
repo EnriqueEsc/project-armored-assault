@@ -32,7 +32,7 @@ var burn_state: PackedByteArray = PackedByteArray()
 
 var geometrical_position: Vector3 = Vector3.ZERO
 
-var flamable_mode: SettingsManager.FlamableModes = SettingsManager.FlamableModes.OnDirectFire
+var flamable_mode: SettingsManager.FlamableModes = SettingsManager.FlamableModes.ON_DIRECT_FIRE
 
 var occlusion_node: TerrainChunkOccluder = TerrainChunkOccluder.new(self)
 
@@ -197,7 +197,7 @@ func take_explosion(pos: Vector3, blast_rad: float, blast_damage: float) -> void
 		if closest_tree.is_destroyed:
 			return
 		blast_damage = 10
-		var fire: bool = flamable_mode == Settings_Manager.FlamableModes.All
+		var fire: bool = flamable_mode == Settings_Manager.FlamableModes.ALL
 		closest_tree.take_damage(int(blast_damage),fire)
 
 func destroy_tree(id: int) -> void:
@@ -213,7 +213,7 @@ func destroy_tree(id: int) -> void:
 		queue_free()
 
 func burn_tree(damage: int, pos: Vector2i) -> void:
-	if flamable_mode == Settings_Manager.FlamableModes.Disabled:
+	if flamable_mode == Settings_Manager.FlamableModes.DISABLED:
 		return
 	
 	if damage <= 0:

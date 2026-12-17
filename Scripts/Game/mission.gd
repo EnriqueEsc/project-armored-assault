@@ -39,6 +39,12 @@ var entities_are_active: bool = false
 
 static var INSTANCE: Mission = null
 
+var dial: Dictionary = {}
+
+var mission_file_name: String = ""
+
+var dialogs: Array[Dictionary] = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -71,6 +77,10 @@ func singleton() -> void:
 	_link_player()
 	
 	_set_objectives()
+	_set_objectives_text()
+	load_all_dialogs()
+	
+	SettingsManager.apply_SSR()
 	
 	Save_File_Manager.INSTANCE.LAST_MISSION_RESULTS = mission_results
 
@@ -81,7 +91,7 @@ func _mission_succeeded() -> void:
 	black_screen.visible = true
 	time_since_fade = 0.0
 	fading_factor = - fading_factor
-	mission_info_text.set_text_to_type("....The End....")
+	mission_info_text.set_text_to_type("...."+LocalizationManager.get_text("COMMON_TERMS.THE_END").to_pascal_case()+"....")
 	set_process(true)
 	mission_finished.emit(true)
 	_add_score_to_player()
@@ -95,6 +105,9 @@ func _send_objectives_update() -> void:
 	update_objectives.emit(objectives_text)
 
 func _set_objectives() -> void:
+	pass
+
+func _set_objectives_text() -> void:
 	pass
 
 func _process(delta: float) -> void:
@@ -148,6 +161,8 @@ func _link_player() -> void:
 	
 	mission_data = Save_File_Manager.INSTANCE.current_mission
 	
+	mission_file_name = mission_data.mission_file_path_name
+	
 	#set_process(true)
 	if mission_data and mission_info_text:
 		_show_mission_info()
@@ -162,10 +177,10 @@ func _link_player() -> void:
 	
 
 func _show_mission_info() -> void:
-	mission_info_text.set_text_to_type("Mission intel:
+	mission_info_text.set_text_to_type(LocalizationManager.get_text("COMMON_TERMS.MISSION_INTEL")+":
 
-Operation: "+mission_data.operation_name+"
-Date: "+mission_data.operation_date+"
+"+ LocalizationManager.get_text("COMMON_TERMS.OPERATION") +": "+ LocalizationManager.get_text("MISSIONS."+mission_file_name+"."+ mission_data.operation_name)+"
+"+ LocalizationManager.get_text("COMMON_TERMS.DATE") +": "+ LocalizationManager.get_text("MISSIONS."+mission_file_name+"."+ mission_data.operation_date)+"
 			  ")
 
 func _check_success_conditions() -> void:
@@ -242,3 +257,29 @@ func activate_active_entities(active: bool) -> void:
 	for i in active_entities:
 		if is_instance_valid(i):
 			i.set_process(entities_are_active)
+
+
+func display_dialog(path: String) -> void:
+	dial = LocalizationManager.get_dict(path)
+	#print("SEXO",dial)
+	if not dial.has_all(["CHARACTER","DIALOG","SPRITE"]):
+		return
+	dialog_manager.add_text_to_buffer(dial["CHARACTER"],dial["DIALOG"],dial["SPRITE"])
+
+
+func display_dialog_by_index(index: int) -> void:
+	if index < 0 or index >= dialogs.size():
+		return
+	dial = dialogs[index]
+	if not dial.has_all(["CHARACTER","DIALOG","SPRITE"]):
+		return
+	dialog_manager.add_text_to_buffer(dial["CHARACTER"],dial["DIALOG"],dial["SPRITE"])
+
+func load_all_dialogs() -> void:
+	var path: String = "MISSIONS."+mission_file_name
+	dialogs = []
+	#print("SEXOOOO ",path)
+	var keys: PackedStringArray = LocalizationManager.get_dialog_keys(path)
+	for key in keys:
+		dialogs.append(LocalizationManager.get_dict(path +"." + key))
+	#print("SEXOOOO ",path," ",keys," ",dialogs," ",LocalizationManager.get_dialog_keys(path))

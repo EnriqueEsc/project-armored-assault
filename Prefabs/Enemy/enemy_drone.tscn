@@ -135,6 +135,7 @@ shadow_mesh = SubResource("ArrayMesh_1vufy")
 transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 0, 0, 0)
 script = ExtResource("1_171r4")
 is_kamikaze = true
+vehicle_pilot_name = "VEHICLES.DRONE"
 vehicle_turrets = [NodePath("Turret")]
 model = [NodePath("Healer/Body"), NodePath("Healer/Truster"), NodePath("Turret/Gun/MachineGun")]
 

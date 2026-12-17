@@ -20,7 +20,7 @@ var intens: float = 1.0
 
 var use_controller_vibration: bool = false
 #var mouse_assist: bool = true
-var aim_assist_type: Settings_Manager.Aim_Assist_Type = Settings_Manager.Aim_Assist_Type.None
+var aim_assist_type: Settings_Manager.Aim_Assist_Type = Settings_Manager.Aim_Assist_Type.NONE
 
 static var INSTANCE: Tank_camera = null
 
@@ -156,7 +156,7 @@ func get_mouse_3d_pos() -> Vector3:
 	
 	#print(last_enemy_inside_box)
 	
-	if hud_aim_box and aim_assist_type == Settings_Manager.Aim_Assist_Type.Box:
+	if hud_aim_box and aim_assist_type == Settings_Manager.Aim_Assist_Type.BOX:
 		check_enemies_inside_box()
 		hud_aim_box.show_marker(last_enemy_inside_box)
 		if last_enemy_inside_box:
@@ -182,7 +182,7 @@ func get_mouse_3d_pos() -> Vector3:
 	
 	
 	if point:
-		if aim_assist_type != Settings_Manager.Aim_Assist_Type.None and point.collider.is_in_group("Enemy"):
+		if aim_assist_type != Settings_Manager.Aim_Assist_Type.NONE and point.collider.is_in_group("Enemy"):
 			res = point.collider.global_position
 		else:
 			res = point.position

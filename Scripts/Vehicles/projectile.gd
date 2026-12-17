@@ -13,7 +13,7 @@ var origin: Vehicle_Rigid
 @export var blast_damage: float = 10
 @export var recoil_force: float = 1
 @export var heat: float = 5.0
-@export var status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None
+@export var status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE
 @export var range: float = 25.0
 var ignore = []
 
@@ -24,7 +24,7 @@ var original_blast_rad: float = 2
 var original_blast_damage: float = 10
 var original_recoil_force: float = 1
 var original_heat: float = 5.0
-var original_status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.None
+var original_status_effect: Vehicle_Rigid.StatusEffects = Vehicle_Rigid.StatusEffects.NONE
 var original_range: float = 25.0
 var original_color: Color = Color.YELLOW
 
