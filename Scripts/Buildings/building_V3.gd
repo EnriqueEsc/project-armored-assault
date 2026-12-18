@@ -92,6 +92,11 @@ var use_stencil: bool = false
 var stencil_material: StandardMaterial3D = null
 #var stencil_material: ShaderMaterial = null
 
+@export var auto_scale_meshes: bool = true
+@export var original_model_size: Vector3 = Vector3(2.0,2.0,2.0)
+@export var base_grid_offset: Vector3 = Vector3(1.0,3.0,1.0)
+
+
 func _ready() -> void:
 	
 	#if occlusion_node:
@@ -268,7 +273,8 @@ func _ready() -> void:
 		grid_map = GridMap.new()
 		add_child(grid_map)
 		#grid_map.position -= Vector3(0,1.0,0)
-		grid_map.position -= Vector3(0.5,1.75,0.5)
+		#grid_map.position -= Vector3(0.5,1.75,0.5)
+		#grid_map.position -= base_grid_offset
 	
 	
 	infantry = Infantry_AI.INSTANCE
@@ -345,6 +351,11 @@ func init_grid() -> void:
 	grid_map.collision_layer = 0
 	grid_map.collision_mask = 0
 	
+	if not levels[0].blocks.is_empty():
+		var block_shape = levels[0].blocks[0].shape as BoxShape3D
+		if block_shape:
+			apply_mesh_scale(block_shape.size)
+	
 	if not csg_active:
 		#print("ola")
 		if see_trough:
@@ -399,39 +410,60 @@ func init_grid() -> void:
 					b.id = street_counter
 					b.got_destroyed.connect(destroy_block.bind(street_counter))
 					street_counter += 1
-					grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 				if b.block_type == b.Block_Types.INNER:
 					b.id = counter
 					b.got_destroyed.connect(destroy_block.bind(counter))
 					counter += 1
-					grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 				if b.block_type == b.Block_Types.SIDE:
 					b.id = side_counter
 					b.got_destroyed.connect(destroy_block.bind(side_counter))
 					side_counter += 1
-					grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 				if b.block_type == b.Block_Types.CORNER:
 					b.id = corner_counter
 					b.got_destroyed.connect(destroy_block.bind(corner_counter))
 					corner_counter += 1
-					grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 				if b.block_type == b.Block_Types.ROOF:
-						b.id = roof_counter
-						b.got_destroyed.connect(destroy_block.bind(roof_counter))
-						roof_counter += 1
-						grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					b.id = roof_counter
+					b.got_destroyed.connect(destroy_block.bind(roof_counter))
+					roof_counter += 1
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 						
 				if b.block_type == b.Block_Types.ROOF_CORNER:
-						b.id = roof_corner_counter
-						b.got_destroyed.connect(destroy_block.bind(roof_corner_counter))
-						roof_corner_counter += 1
-						grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					b.id = roof_corner_counter
+					b.got_destroyed.connect(destroy_block.bind(roof_corner_counter))
+					roof_corner_counter += 1
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 			
 				if b.block_type == b.Block_Types.ROOF_SIDE:
-						b.id = roof_side_counter
-						b.got_destroyed.connect(destroy_block.bind(roof_side_counter))
-						roof_side_counter += 1
-						grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					b.id = roof_side_counter
+					b.got_destroyed.connect(destroy_block.bind(roof_side_counter))
+					roof_side_counter += 1
+					var local_pos_in_grid = grid_map.to_local(b.global_position)
+					var cell_pos: Vector3i = grid_map.local_to_map(local_pos_in_grid)
+					grid_map.set_cell_item(cell_pos,b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
+					#grid_map.set_cell_item(Vector3i(b.position.x,b.global_position.y,b.position.z),b.block_type,grid_map.get_orthogonal_index_from_basis(transform.basis))
 			#b.queue_free()
 			#var tree: Tree_data = Tree_data.new(1,counter, multimesh_instance.to_global(transform.origin) ,Vector2i(x,z))
 			#tree.got_destroyed.connect(destroy_tree)
@@ -691,10 +723,14 @@ func deactivate() -> void:
 	
 
 func destroy_block(bld:Building_Block_V2, type: Building_Block_V2.Block_Types, id: int) -> void:
+	var cell_pos: Vector3i = Vector3i.ZERO
 	if using_preexisting_grid:
-		grid_map.set_cell_item(Vector3i(bld.position.x,bld.position.y,bld.position.z)/ grid_offset, grid_map.INVALID_CELL_ITEM)
+		cell_pos = grid_map.local_to_map(grid_map.to_local(bld.global_position))
+		#grid_map.set_cell_item(Vector3i(bld.position.x,bld.position.y,bld.position.z)/ grid_offset, grid_map.INVALID_CELL_ITEM)
 	else:
-		grid_map.set_cell_item(Vector3i(bld.position.x,bld.global_position.y,bld.position.z), grid_map.INVALID_CELL_ITEM)
+		cell_pos = grid_map.local_to_map(grid_map.to_local(bld.global_position))
+		#grid_map.set_cell_item(Vector3i(bld.position.x,bld.global_position.y,bld.position.z), grid_map.INVALID_CELL_ITEM)
+	grid_map.set_cell_item(cell_pos, grid_map.INVALID_CELL_ITEM)
 	#print(Vector3i(bld.position.x,bld.position.y,bld.position.z))
 	var counter: int = 0
 	for l in levels:
@@ -717,3 +753,16 @@ func check_infantry(damage: int, point: Vector3, radius: float = building_radius
 	if is_instance_valid(infantry):
 		#print("PENE ",radius," ",building_radius," ",building_radius_squared)
 		infantry.take_damage(damage, point, radius)
+
+
+func apply_mesh_scale(target_size: Vector3) -> void:
+	if not auto_scale_meshes:
+		return
+	var safe_fallback: Vector3 = Vector3(max(original_model_size.x,0.001),max(original_model_size.y,0.001),max(original_model_size.z,0.001))
+	var scale_factor: Vector3 = target_size / safe_fallback
+	var mesh_transform: Transform3D = Transform3D.IDENTITY.scaled(scale_factor)
+	grid_map.cell_size = target_size
+	for item_id in mesh_library.get_item_list():
+		mesh_library.set_item_mesh_transform(item_id,mesh_transform)
+	if not using_preexisting_grid:
+		grid_map.position = -(base_grid_offset * scale_factor)

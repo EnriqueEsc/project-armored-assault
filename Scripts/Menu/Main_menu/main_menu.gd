@@ -104,6 +104,11 @@ var settings_manager: SettingsManager = null
 @onready var msaa_2d_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/MSAA_2D
 @onready var screen_space_aa_option: SettingsOption = $Settings_Menu/Video_Advanced/Cont/Cont/Screen_Space_AA
 
+@onready var language_option: SettingsOption = $Settings_Menu/Gameplay/Cont/Cont/Language
+
+var mission_names: PackedStringArray = PackedStringArray()
+var mission_buttons: Array[Button] = []
+
 func _set_buttons() -> void:
 	
 	settings_manager = Settings_Manager.INSTANCE
@@ -163,6 +168,14 @@ func _set_buttons() -> void:
 	
 	for i in 10:
 		await get_tree().process_frame
+		
+	create_mission_selection_buttons()
+	
+	create_all_options()
+
+
+func create_all_options() -> void:
+	localize_mission_buttons()
 	
 	create_move_options()
 	create_destruction_effects_options()
@@ -170,7 +183,6 @@ func _set_buttons() -> void:
 	
 	
 	create_tank_selection_buttons()
-	create_mission_selection_buttons()
 	create_attachments_options()
 	
 	create_generic_options(directional_shadow_quality_option,settings_manager.ShadowQuality,"SHADOW_QUALITY",settings_manager.directional_shadow_quality)
@@ -183,6 +195,8 @@ func _set_buttons() -> void:
 	create_generic_options(msaa_3d_option,settings_manager.MSAAMode,"MSAA_MODE",settings_manager.MSAA_3D)
 	create_generic_options(msaa_2d_option,settings_manager.MSAAMode,"MSAA_MODE",settings_manager.MSAA_2D)
 	create_generic_options(screen_space_aa_option,settings_manager.ScreenSpaceAAMode,"SS_AA_MODE",settings_manager.Screen_Space_AA)
+	
+	create_language_options()
 	
 	create_flamable_modes_options()
 
@@ -204,6 +218,18 @@ func load_scene() -> void:
 		Save_File_Manager.INSTANCE.current_attachment = selected_attachment
 		get_tree().change_scene_to_file("res://Scenes/Missions/"+selected_mission.mission_file_path_name.to_lower()+".tscn")
 
+
+
+func create_language_options() -> void:
+	language_option.option.clear()
+	var options: PackedStringArray = PackedStringArray()
+	options = LocalizationManager.get_aviable_localizations()
+	
+	for o in options:
+		language_option.option.add_item(o)
+	language_option.set_option_selection_by_string(settings_manager.active_language)
+
+
 func select_mission(mission: Mission_Data) -> void:
 	selected_mission = mission
 
@@ -211,6 +237,7 @@ func switch_active(window: Control) -> void:
 	window.visible = not window.visible
 
 func create_move_options() -> void:
+	move_type_option.option.clear()
 	var skating: String = Tank_player_controller.Move_Types.keys()[Tank_player_controller.Move_Types.SKATING]
 	
 	for m in Tank_player_controller.Move_Types:
@@ -219,10 +246,12 @@ func create_move_options() -> void:
 		move_type_option.option.add_item(LocalizationManager.get_text("MOVEMENT_TYPES."+m))
 		
 func create_destruction_effects_options() -> void:
+	destruction_effects_option.option.clear()
 	for m in settings_manager.Destruction_Effects_Mode:
 		destruction_effects_option.option.add_item(LocalizationManager.get_text("DESTRUCTION_FX_MODES."+m))
 
 func create_aim_assist_options() -> void:
+	aim_assist_option.option.clear()
 	for a in settings_manager.Aim_Assist_Type:
 		aim_assist_option.option.add_item(LocalizationManager.get_text("AIM_ASSIST_TYPES."+a))
 
@@ -280,13 +309,15 @@ func update_settings_window() -> void:
 	msaa_3d_option.set_option_selection(settings_manager.MSAA_3D)
 	msaa_2d_option.set_option_selection(settings_manager.MSAA_2D)
 	screen_space_aa_option.set_option_selection(settings_manager.Screen_Space_AA)
+	
+	language_option.set_option_selection_by_string(settings_manager.active_language)
 
 func check_mission_can_start() -> void:
 	start_mission_button.visible = selected_mission != null and selected_tank
 
 func show_briefing(text: String) -> void:
 	briefing_window.visible = true
-	briefing_text.set_text_to_type(text)
+	briefing_text.set_text_to_type(LocalizationManager.get_text(text))
 	briefing_text.show_skip_text(true)
 
 
@@ -315,11 +346,13 @@ func load_attachments() -> void:
 		#load_unlocked_missions()
 
 func create_attachments_options() -> void:
+	attachment_selection.clear()
 	load_attachments()
 	attachment_selection.add_item(LocalizationManager.get_text("ATTACHMENTS.NONE"))
 	for a in attachments:
 		attachment_selection.add_item(LocalizationManager.get_text("ATTACHMENTS."+a.attachment_name.to_upper()))
-	attachment_selection.item_selected.connect(select_attachment)
+	if not attachment_selection.item_selected.is_connected(select_attachment):
+		attachment_selection.item_selected.connect(select_attachment)
 
 func select_attachment(i: int) -> void:
 	if i > attachments.size():
@@ -333,6 +366,8 @@ func select_attachment(i: int) -> void:
 	print(attachments[i])
 
 func create_mission_selection_buttons() -> void:
+	mission_names = PackedStringArray()
+	mission_buttons = []
 	#var missions: Array = get_missions("res://Scenes/Missions/")
 	var missions: Array[Mission_Data] = Save_File_Manager.INSTANCE.all_missions
 	
@@ -341,11 +376,17 @@ func create_mission_selection_buttons() -> void:
 	for t in missions:
 		
 		var mission_button = Button.new()
-		mission_button.text = LocalizationManager.get_text("MISSIONS."+t.mission_file_path_name+"."+t.mission_name)
+		#mission_button.text = LocalizationManager.get_text()
 		mission_button.custom_minimum_size = Vector2(200,50)
 		mission_buttons_grid.add_child(mission_button)
 		mission_button.button_down.connect(select_mission.bind(t))
-		mission_button.button_down.connect(show_briefing.bind(LocalizationManager.get_text("MISSIONS."+t.mission_file_path_name+"."+t.briefing)))
+		mission_button.button_down.connect(show_briefing.bind(("MISSIONS."+t.mission_file_path_name+"."+t.briefing)))
+		mission_names.append("MISSIONS."+t.mission_file_path_name+"."+t.mission_name)
+		mission_buttons.append(mission_button)
+
+func localize_mission_buttons() -> void:
+	for i in range(mission_buttons.size()):
+		mission_buttons[i].text = LocalizationManager.get_text(mission_names[i])
 
 func get_missions(path: String) -> Array:
 	var missions: Array = []
@@ -463,10 +504,12 @@ func update_folliage_density_text(i: int) -> void:
 	
 
 func create_flamable_modes_options() -> void:
+	flamable_mode_option.option.clear()
 	for a in settings_manager.FlamableModes:
 		flamable_mode_option.option.add_item(LocalizationManager.get_text("FLAMABLE_MODES."+a))
 
 func create_generic_options(settings_option: SettingsOption, options: Dictionary, loc_prefix: String, value: int = 0) -> void:
+	settings_option.option.clear()
 	var aux: String = ""
 	var option_button: OptionButton = settings_option.option
 	#print("AHHHHH ",options)
@@ -510,7 +553,6 @@ func save_settings() -> void:
 	
 	settings_manager.use_animated_shaders = animated_shaders_option.get_option_button_pressed()
 	
-	settings_manager.save_settings()
 	
 	settings_manager.directional_shadow_quality = directional_shadow_quality_option.get_option_selection()
 	settings_manager.positional_shadow_quality = positional_shadow_quality_option.get_option_selection()
@@ -530,6 +572,10 @@ func save_settings() -> void:
 	settings_manager.MSAA_3D = msaa_3d_option.get_option_selection()
 	settings_manager.MSAA_2D = msaa_2d_option.get_option_selection()
 	settings_manager.Screen_Space_AA = screen_space_aa_option.get_option_selection()
+	
+	settings_manager.active_language = language_option.get_option_selection_string()
+	
+	settings_manager.save_settings()
 
 
 func update_localization_texts() -> void:
@@ -553,6 +599,7 @@ func update_localization_texts() -> void:
 	flamable_mode_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.FLAMABLE_MODE"))
 	animated_shaders_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.ANIMATED_SHADERS"))
 	move_type_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MOVEMENT_TYPE"))
+	language_option.set_label_text(LocalizationManager.get_text("COMMON_TERMS.LANGUAGE"))
 	
 	max_effects_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.MAX_PARTICLES", {"value": max_effects_option.get_option_slider_value()}))
 	max_active_fire_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MAX_CON_FIRE", {"value": max_active_fire_option.get_option_slider_value()}))
@@ -601,3 +648,5 @@ func update_localization_texts() -> void:
 	msaa_3d_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.MSAA_3D"))
 	msaa_2d_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.MSAA_2D"))
 	screen_space_aa_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO_ADVANCED.SS_AA"))
+	
+	create_all_options()

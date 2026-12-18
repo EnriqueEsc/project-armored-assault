@@ -117,6 +117,8 @@ var MSAA_3D: MSAAMode = 0
 var MSAA_2D: MSAAMode = 0
 var Screen_Space_AA: ScreenSpaceAAMode = 0
 
+var active_language: String = "EN_US"
+
 
 # CALLed when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -219,6 +221,24 @@ func save_settings() -> void:
 	settings_file.set_value("Game","max_active_fire",max_active_fire)
 	settings_file.set_value("Game","odds_start_fire_on_explosion",odds_start_fire_on_explosion)
 	
+	
+	settings_file.set_value("Game","active_language",active_language)
+	
+	
+	settings_file.set_value("Video_Advanced","fps_limit",fps_limit)
+	settings_file.set_value("Video_Advanced","directional_shadow_quality",directional_shadow_quality)
+	settings_file.set_value("Video_Advanced","positional_shadow_quality",positional_shadow_quality)
+	settings_file.set_value("Video_Advanced","shadow_atlas_size",shadow_atlas_size)
+	settings_file.set_value("Video_Advanced","SSAO_quality",SSAO_quality)
+	settings_file.set_value("Video_Advanced","SSIL_quality",SSIL_quality)
+	settings_file.set_value("Video_Advanced","SSR_quality",SSR_quality)
+	settings_file.set_value("Video_Advanced","glow_upscale",glow_upscale)
+	settings_file.set_value("Video_Advanced","decals_filter",decals_filter)
+	settings_file.set_value("Video_Advanced","light_projectors_filter",light_projectors_filter)
+	settings_file.set_value("Video_Advanced","MSAA_3D",MSAA_3D)
+	settings_file.set_value("Video_Advanced","MSAA_2D",MSAA_2D)
+	settings_file.set_value("Video_Advanced","Screen_Space_AA",Screen_Space_AA)
+	
 	settings_file.save(SETTINGS_PATH)
 	print("SETTINGS GUARDADOS")
 	print(settings_file,settings_file.get_value("Video","fullscreen",fullscreen))
@@ -262,6 +282,32 @@ func load_settings() -> void:
 		max_active_fire = settings_file.get_value("Game","max_active_fire",max_active_fire)
 		
 		odds_start_fire_on_explosion = settings_file.get_value("Game","odds_start_fire_on_explosion",odds_start_fire_on_explosion)
+		
+		
+		
+		
+		
+		
+		active_language = settings_file.get_value("Game","active_language",active_language)
+		
+		
+		fps_limit = settings_file.get_value("Video_Advanced","fps_limit",fps_limit)
+		directional_shadow_quality = settings_file.get_value("Video_Advanced","directional_shadow_quality",directional_shadow_quality)
+		positional_shadow_quality = settings_file.get_value("Video_Advanced","positional_shadow_quality",positional_shadow_quality)
+		shadow_atlas_size = settings_file.get_value("Video_Advanced","shadow_atlas_size",shadow_atlas_size)
+		SSAO_quality = settings_file.get_value("Video_Advanced","SSAO_quality",SSAO_quality)
+		SSIL_quality = settings_file.get_value("Video_Advanced","SSIL_quality",SSIL_quality)
+		SSR_quality = settings_file.get_value("Video_Advanced","SSR_quality",SSR_quality)
+		glow_upscale = settings_file.get_value("Video_Advanced","glow_upscale",glow_upscale)
+		decals_filter = settings_file.get_value("Video_Advanced","decals_filter",decals_filter)
+		light_projectors_filter = settings_file.get_value("Video_Advanced","light_projectors_filter",light_projectors_filter)
+		MSAA_3D = settings_file.get_value("Video_Advanced","MSAA_3D",MSAA_3D)
+		MSAA_2D = settings_file.get_value("Video_Advanced","MSAA_2D",MSAA_2D)
+		Screen_Space_AA = settings_file.get_value("Video_Advanced","Screen_Space_AA",Screen_Space_AA)
+		
+		
+		
+		
 		apply_settings()
 	else:
 		print("no existe")
@@ -290,6 +336,8 @@ func apply_settings() -> void:
 	RenderingServer.environment_glow_set_use_bicubic_upscale(glow_upscale)
 	RenderingServer.decals_set_filter(int(decals_filter))
 	RenderingServer.light_projectors_set_filter(int(light_projectors_filter))
+	
+	LocalizationManager.load_localization(active_language)
 	
 	apply_SSR()
 	

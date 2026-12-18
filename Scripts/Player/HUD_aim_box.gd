@@ -58,6 +58,9 @@ func _ready() -> void:
 	lower_container.call_deferred("add_child",tank_mode_label)
 	tank_mode_label.text = ""
 	tank_mode_label.visible = true
+	tank_mode_label.resize_font_to_fit = true
+	tank_mode_label.maximum_font_size = 10
+	tank_mode_label.minimum_font_size = 15
 	
 	
 	hitmarker = RichTextLabel.new()
@@ -74,6 +77,9 @@ func _ready() -> void:
 	hitmarker.add_theme_color_override("outline_color", Color.BLACK)
 	hitmarker.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	lower_container.call_deferred("add_child",hitmarker)
+	hitmarker.resize_font_to_fit = true
+	hitmarker.maximum_font_size = 10
+	hitmarker.minimum_font_size = 20
 	
 	#hitmarker.visible = false
 	last_time_hit_shown = hit_marker_time
@@ -131,6 +137,9 @@ func _ready() -> void:
 	upper_container.call_deferred("add_child",enemy_name)
 	enemy_name.text = ""
 	enemy_name.visible = false
+	enemy_name.resize_font_to_fit = true
+	enemy_name.maximum_font_size = 5
+	enemy_name.minimum_font_size = 16
 	
 	
 	enemy_health_bar = ProgressBar.new()
@@ -365,6 +374,9 @@ func create_indicator(priority: Vehicle_turret.Turret_Priority, fire_type: Turre
 	label.call_deferred("set_position",points[2] + (pivot*2.0))
 	label.custom_maximum_size = label.size
 	label.text = label_text
+	label.resize_font_to_fit = true
+	label.maximum_font_size = 5
+	label.minimum_font_size = 16
 	
 	
 	match priority:

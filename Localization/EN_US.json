@@ -114,7 +114,8 @@
 		"MAIN": "Main",
 		"SECONDARY": "Secondary",
 		"TERCIARY": "Terciary",
-		"SPECIAL": "Special"
+		"SPECIAL": "Special",
+		"LANGUAGE": "Language"
 	},
 	"ADVICES":{
 		"BLUE_ZONE": "Blue zone on the map",

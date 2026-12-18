@@ -25,6 +25,7 @@ func singleton() -> void:
 		queue_free()
 		return
 	LocalizationManager.INSTANCE = self
+	
 	sync_internal_localizations()
 	localization_list = get_aviable_localizations()
 	#print("SEXOOOO ",localization_list)
@@ -59,7 +60,7 @@ func load_localization(localization: String = CURRENT_LANG, force_overwite: bool
 			#var loaded_data = json.get_data()
 			#current_localization.merge(loaded_data,true)
 			current_localization = json.get_data()
-			print("EXISTE LOCALIZATION EN LOCAL",current_localization)
+			print("EXISTE LOCALIZATION EN LOCAL")
 			localization_changed.emit()
 			return true
 	'''

@@ -159,6 +159,8 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/normal_font_size = 40
 text = "30 AP"
 scroll_active = false
+resize_font_to_fit = true
+maximum_font_size = 40
 
 [node name="HUD_AP_Bar" type="ProgressBar" parent="HUD/HUD_Player" unique_id=1383129582]
 layout_mode = 1
@@ -185,6 +187,8 @@ theme_override_font_sizes/normal_font_size = 20
 text = "Score: 2000000"
 scroll_active = false
 horizontal_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 20
 
 [node name="HUD_Velocimeter" type="RichTextLabel" parent="HUD/HUD_Player" unique_id=1921696932]
 layout_mode = 0
@@ -199,6 +203,8 @@ text = "Score: 2000000"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 20
 
 [node name="HUD_Consumables" type="RichTextLabel" parent="HUD/HUD_Player" unique_id=1656179823]
 layout_mode = 0
@@ -209,10 +215,13 @@ offset_bottom = 515.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/normal_font_size = 20
-text = "x1 Repairs"
+bbcode_enabled = true
+text = "x1 Kits de reparación"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 20
 
 [node name="Map" type="TextureRect" parent="HUD/HUD_Player" unique_id=661682572]
 visible = false
@@ -254,6 +263,8 @@ text = "[font_size=15]Objectives:[/font_size]
 		> Destroy emplacements [{cek}/{mek}]
 		> Spread chaos [{cd}/{md}]"
 scroll_active = false
+resize_font_to_fit = true
+maximum_font_size = 18
 
 [node name="HUD_Score" type="RichTextLabel" parent="HUD/HUD_Player/HUD_Objectives" unique_id=1365303483]
 layout_mode = 0
@@ -351,6 +362,8 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "Character:"
 scroll_active = false
+resize_font_to_fit = true
+maximum_font_size = 20
 
 [node name="Dialog_Text" type="RichTextLabel" parent="HUD/HUD_Player/HUD_Dialog/DialogBox" unique_id=507849041]
 layout_mode = 1
@@ -370,6 +383,7 @@ theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
 text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaas"
 scroll_active = false
+maximum_font_size = 17
 script = ExtResource("8_dem1y")
 
 [node name="SpriteBox" type="Control" parent="HUD/HUD_Player/HUD_Dialog" unique_id=752198342]
@@ -427,6 +441,8 @@ to respawn[/color]"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 20
 
 [node name="Victory" type="Control" parent="HUD" unique_id=1011252196]
 layout_mode = 3
@@ -457,6 +473,8 @@ to go back to main menu[/color]"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 20
 
 [node name="Pause_menu" type="Control" parent="." unique_id=243743113]
 process_mode = 3
@@ -481,51 +499,37 @@ offset_top = 100.0
 offset_right = 400.0
 offset_bottom = 400.0
 
-[node name="Resume" type="Button" parent="Pause_menu/Buttons" unique_id=794089177]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-grow_horizontal = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause_menu/Buttons" unique_id=81980655]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 300)
+layout_mode = 0
+offset_left = 100.0
+offset_right = 300.0
+offset_bottom = 300.0
+theme_override_constants/separation = 10
+
+[node name="Resume" type="Button" parent="Pause_menu/Buttons/VBoxContainer" unique_id=794089177]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
 text = "Resume"
 
-[node name="Restart" type="Button" parent="Pause_menu/Buttons" unique_id=449320024]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -100.0
-offset_top = 75.0
-offset_right = 100.0
-offset_bottom = 125.0
-grow_horizontal = 2
+[node name="Restart" type="Button" parent="Pause_menu/Buttons/VBoxContainer" unique_id=449320024]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
 text = "Restart_mission"
 
-[node name="Main_menu" type="Button" parent="Pause_menu/Buttons" unique_id=1320576536]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -100.0
-offset_top = 150.0
-offset_right = 100.0
-offset_bottom = 200.0
-grow_horizontal = 2
+[node name="Main_menu" type="Button" parent="Pause_menu/Buttons/VBoxContainer" unique_id=1320576536]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
 text = "Back to main menu"
 
-[node name="Quit_game" type="Button" parent="Pause_menu/Buttons" unique_id=1773462796]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -100.0
-offset_top = 225.0
-offset_right = 100.0
-offset_bottom = 275.0
-grow_horizontal = 2
+[node name="Quit_game" type="Button" parent="Pause_menu/Buttons/VBoxContainer" unique_id=1773462796]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
 text = "Quit game"
 
 [node name="ColorMenu" type="Control" parent="Pause_menu" unique_id=1030071217]

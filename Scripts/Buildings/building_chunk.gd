@@ -105,10 +105,16 @@ func _ready() -> void:
 			
 			if new_block.global_position.y < lowest_height:
 				lowest_height = new_block.global_position.y
-			if abs(new_block.position.x + (new_block.shape.size.x / 0.5)) > building_bounds.x:
-				building_bounds.x = abs(new_block.position.x + (new_block.shape.size.x / 0.5))
-			if abs(new_block.position.z + (new_block.shape.size.z / 0.5)) > building_bounds.y:
-				building_bounds.y = abs(new_block.position.z + (new_block.shape.size.z / 0.5))
+			
+			var half_x = new_block.shape.size.x / 2.0
+			var half_z = new_block.shape.size.z / 2.0
+			
+			if abs(new_block.position.x) + half_x > building_bounds.x:
+				building_bounds.x = abs(new_block.position.x) + half_x
+				#building_bounds.x = abs(new_block.position.x + (new_block.shape.size.x / 0.5))
+			if abs(new_block.position.z) + half_z > building_bounds.y:
+				building_bounds.y = abs(new_block.position.z) + half_z
+				#building_bounds.y = abs(new_block.position.z + (new_block.shape.size.z / 0.5))
 				
 			check_offset = Vector2(new_block.shape.size.x,new_block.shape.size.y) 
 	var counter: int = 0
@@ -132,7 +138,26 @@ func _ready() -> void:
 			b.block_visual_rotation = 0
 			
 		#print((Vector2(b.position.x,b.position.z)), " ",aux," ", abs(Vector2(b.position.x,b.position.z)) == aux)
-				
+		
+		var edge_x = building_bounds.x - (b.shape.size.x / 2.0)
+		var edge_z = building_bounds.y - (b.shape.size.z / 2.0)
+		
+		var on_x_edge = is_equal_approx(abs(b.position.x),edge_x)
+		var on_z_edge = is_equal_approx(abs(b.position.z),edge_z)
+		
+		if on_x_edge and on_z_edge:
+			b.block_type = b.Block_Types.ROOF_CORNER if b.block_type == b.Block_Types.ROOF else b.Block_Types.CORNER
+			if b.position.x <= 0 and b.position.z >= 0:
+				b.block_visual_rotation = 270
+		elif on_x_edge:
+			b.block_type = b.Block_Types.ROOF_SIDE if b.block_type == b.Block_Types.ROOF else b.Block_Types.SIDE
+			b.block_visual_rotation = 0 if b.position.x > 0 else 180
+		elif on_z_edge:
+			b.block_type = b.Block_Types.ROOF_SIDE if b.block_type == b.Block_Types.ROOF else b.Block_Types.SIDE
+			b.block_visual_rotation = 90 if b.position.z < 0 else 270
+			
+		'''
+		
 		if abs(b.position.x) == aux.x or abs(b.position.z) == aux.y:
 			b.block_type = b.Block_Types.SIDE
 				
@@ -180,6 +205,7 @@ func _ready() -> void:
 		
 		#if b.block_type == b.Block_Types.SIDE:
 			#print((Vector2(b.position.x,b.position.z)), " ",b.block_visual_rotation)
+		'''
 		
 		if b.global_position.y == lowest_height:
 			key_blocks.append(b)

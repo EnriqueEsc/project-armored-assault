@@ -1,10 +1,10 @@
 extends Menu
 class_name Pause_menu
 
-@onready var resume_button: Button = $Buttons/Resume
-@onready var restart_button: Button = $Buttons/Restart
-@onready var main_menu_button: Button = $Buttons/Main_menu
-@onready var quit_game_button: Button = $Buttons/Quit_game
+@onready var resume_button: Button = $Buttons/VBoxContainer/Resume
+@onready var restart_button: Button = $Buttons/VBoxContainer/Restart
+@onready var main_menu_button: Button = $Buttons/VBoxContainer/Main_menu
+@onready var quit_game_button: Button = $Buttons/VBoxContainer/Quit_game
 
 @onready var R: VScrollBar = $ColorMenu/R
 @onready var G: VScrollBar = $ColorMenu/G
@@ -100,9 +100,9 @@ func update_localization_texts() -> void:
 [A]/[D] - "+LocalizationManager.get_text("CONTROLS.STEER",{"obj1": LocalizationManager.get_text("VEHICLES.TANK") +" "})+"
 [Left Click] - "+LocalizationManager.get_text("CONTROLS.SHOOT",{"obj1": " "+LocalizationManager.get_text("COMMON_TERMS.MAIN").to_lower(),"obj2":" "+ LocalizationManager.get_text("VEHICLE_TERMS.WEAPON").to_lower()})+"
 [Right Click] - "+LocalizationManager.get_text("CONTROLS.SHOOT",{"obj1": " "+LocalizationManager.get_text("COMMON_TERMS.SECONDARY").to_lower(),"obj2":" "+ LocalizationManager.get_text("VEHICLE_TERMS.WEAPON").to_lower()})+"
-[Tab] - "+LocalizationManager.get_text("ACTIONS.SHOW",{"value": " "+LocalizationManager.get_text("COMMON_TERMS.MAP").to_lower()})+"
+[Tab] - "+LocalizationManager.get_text("CONTROLS.SHOW",{"value": " "+LocalizationManager.get_text("COMMON_TERMS.MAP").to_lower()})+"
 [Mouse] - "+LocalizationManager.get_text("ADVICES.MOUSE_POINTER",)+"
 [Shift/Space] - "+LocalizationManager.get_text("ACTIONS.DASH",)+"
-[R] - "+LocalizationManager.get_text("ACTIONS.USE",{"value": " "+LocalizationManager.get_text("VEHICLE_TERMS.ATTACHMENT").to_lower()})+"
+[R] - "+LocalizationManager.get_text("CONTROLS.USE",{"value": " "+LocalizationManager.get_text("VEHICLE_TERMS.ATTACHMENT").to_lower()})+"
 [C] - "+LocalizationManager.get_text("COMMON_TERMS.SPECIAL_ACTION",)+" ("+LocalizationManager.get_text("ADVICES.IF_AVIABLE",)+")
-[X] - "+LocalizationManager.get_text("ACTIONS.USE",{"value": " "+LocalizationManager.get_text("COMMON_TERMS.REPAIR_KITS").to_lower()})+" (+100 "+LocalizationManager.get_text("COMMON_TERMS.AP",)+")"
+[X] - "+LocalizationManager.get_text("CONTROLS.USE",{"value": " "+LocalizationManager.get_text("COMMON_TERMS.REPAIR_KITS").to_lower()})+" (+100 "+LocalizationManager.get_text("COMMON_TERMS.AP",)+")"
