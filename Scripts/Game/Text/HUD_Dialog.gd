@@ -108,6 +108,19 @@ func add_to_buffer_max_prior(dialog: Dialog_data) -> void:
 		
 
 
+
+func add_to_buffer_ambient(dialog: Dialog_data) -> void:
+	#if low_prior_buffer.size() > 0:
+	#	return
+	if is_active or is_typing:
+		return
+	if using_low_prior and low_prior_buffer.is_empty():
+		add_to_buffer_low_prior(dialog)
+		return
+	if dialog_buffer.is_empty():
+		add_to_buffer(dialog)
+
+
 func start_mission() -> void:
 	mission_started = true
 	if not dialog_buffer.is_empty():

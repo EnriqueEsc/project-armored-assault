@@ -14,7 +14,7 @@ func _init_rigid() -> void:
 func destroyed_dialog() -> void:
 	#var dialog: Array[String] = ["AAAAAAHHHH!","SOMEBODY SAVE MEEEE","x_X",":'v"]
 	#var sel: String = dialog[randi_range(0,dialog.size()-1)]
-	Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.DEATH"),message_color))
+	Dialog_Manager.INSTANCE.add_dialog_to_buffer_ambient(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.DEATH"),message_color))
 
 
 func update_state_machine(delta: float, can_see_player: bool) -> void:
@@ -169,10 +169,18 @@ func handle_turret_and_shooting(aim_pos: Vector3, can_shoot: bool, can_see_playe
 				t.shoot()
 				if t.projectile_type == 4:
 					break
-				var rng = randi_range(1,20)
+				var value: int = 20
+				var multiplier: int = 1
+				if t.fire_mode == Turret_Weapon.Fire_Mode.SEMI:
+					value = 20
+					multiplier = 1
+				else:
+					value = 100
+					multiplier = 3
+				var rng = randi_range(1,value * multiplier)
 				#var rng2 = randi_range(1,4)
-				if rng == 2:
-					Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.SHOOTING"),message_color))
+				if rng < 2:
+					Dialog_Manager.INSTANCE.add_dialog_to_buffer_ambient(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.SHOOTING"),message_color))
 	
 
 func is_on_sight_range() -> bool:

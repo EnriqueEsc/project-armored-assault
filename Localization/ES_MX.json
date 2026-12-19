@@ -432,8 +432,8 @@
 	},
 	"MISSIONS":{
 		"MISSION_ZERO":{
-			"MISSION_NAME": "Misión Zero",
-			"OPERATION_NAME": "Panita punch",
+			"MISSION_NAME": "Prueba #1",
+			"OPERATION_NAME": "Prueba jejejejej",
 			"OPERATION_DATE": "Hoy, duh",
 			"BRIEFING": "....\n....\n.>>> Mensaje recibido...\n.\n.[20/12/2029]\n.\n.Hemos recibido información acerca de algunos puestos de avanzada de la milicia ocultos en ese feo pueblo fantasma en la costa, es un grupo aislado, así que es una operación perfecta para un solo tanque, aunque, inteligencia dice que los milicianos cuentan con algunos vehículos, así que no se confíen.\n.\n.Necesitamos que destruyan el puesto de avanzada, la guarnición y que extiendan tanto caos como les sea posible, necesitamos mantener la ventaja en la guerra psicológica..\n.\n.Buena suerte allá afuera.\n.\n.Estas son tus ordenes del día, piloto.\n....\n....\n....>> Destruye todos los vehículos en el área.\n....>> Destruye los emplazamientos del puesto de avanzada.\n....>> Genera tanto caos como puedas.",
 			"DEBRIEFING": "Misión completada\n....\n....\n....",
@@ -505,11 +505,11 @@
 		},
 		
 		"MISSION_ONE":{
-			"MISSION_NAME": "Misión uno",
-			"OPERATION_NAME": "Francis Invictus",
+			"MISSION_NAME": "Prueba boss",
+			"OPERATION_NAME": "Sol invictus",
 			"OPERATION_DATE": "nose",
-			"BRIEFING": "....\n....\n.>>> Mensaje recibido...\n.\n.[21/12/2029]\n.\n.Nos llegó el pitazo de que Francis anda por ahí.\n.\n.Hagámoslo breve, solo vayan y maten a ese cabrón.\n.\n.Agarren el pedo.\n.\n.Estas son sus ordenes hoy.\n....\n....\n....>> Maten a francis.\n...\n...",
-			"DEBRIEFING": "Francis c murio wei\n....\n....\n....",
+			"BRIEFING": "....\n....\n.>>> Mensaje recibido...\n.\n.[21/12/2029]\n.\n.Nos llegó el pitazo de que un VTOL anda por ahí.\n.\n.Hagámoslo breve, solo vayan y maten a ese cabrón.\n.\n.Agarren el pedo.\n.\n.Estas son sus ordenes hoy.\n....\n....\n....>> Maten a francis.\n...\n...",
+			"DEBRIEFING": "El VTOL c murio wei\n....\n....\n....",
 			"D000":{
 				"CHARACTER": "CHARACTERS.COMMANDER",
 				"DIALOG": "Comienza la misión, ojos abiertos.",
@@ -547,8 +547,8 @@
 				}
 		},
 		"MISSION_ZERO_DEP":{
-			"MISSION_NAME": "Mission DEP",
-			"OPERATION_NAME": "Tung tung tankhur",
+			"MISSION_NAME": "Prueba #2",
+			"OPERATION_NAME": "Deformando el terreno sisisis",
 			"OPERATION_DATE": "Hoy, duh",
 			"BRIEFING": "....\n....\n.>>> Mensaje recibido...\n.\n.[20/12/2029]\n.\n.Hemos recibido información acerca de algunos puestos de avanzada de la milicia ocultos en ese feo pueblo fantasma en la costa, es un grupo aislado, así que es una operación perfecta para un solo tanque, aunque, inteligencia dice que los milicianos cuentan con algunos vehículos, así que no se confíen.\n.\n.Necesitamos que destruyan el puesto de avanzada, la guarnición y que extiendan tanto caos como les sea posible, necesitamos mantener la ventaja en la guerra psicológica..\n.\n.Buena suerte allá afuera.\n.\n.Estas son tus ordenes del día, piloto.\n....\n....\n....>> Destruye todos los vehículos en el área.\n....>> Destruye los emplazamientos del puesto de avanzada.\n....>> Genera tanto caos como puedas.",
 			"DEBRIEFING": "Misión completada\n....\n....\n....",

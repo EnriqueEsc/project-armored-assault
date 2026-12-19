@@ -252,6 +252,7 @@ func _physics_process(delta: float) -> void:
 		if path_array.is_empty():
 			#plan_attack_route(Vector3.ZERO)
 			deactivate()
+			tank_rigid.global_position = Vector3(5000,5000,5000)
 			return
 		next_path = path_array.pop_front()
 		print(next_path)

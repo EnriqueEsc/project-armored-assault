@@ -171,6 +171,8 @@ func _set_buttons() -> void:
 		
 	create_mission_selection_buttons()
 	
+	create_tank_selection_buttons()
+	
 	create_all_options()
 
 
@@ -178,11 +180,8 @@ func create_all_options() -> void:
 	localize_mission_buttons()
 	
 	create_move_options()
-	create_destruction_effects_options()
-	create_aim_assist_options()
 	
 	
-	create_tank_selection_buttons()
 	create_attachments_options()
 	
 	create_generic_options(directional_shadow_quality_option,settings_manager.ShadowQuality,"SHADOW_QUALITY",settings_manager.directional_shadow_quality)
@@ -196,9 +195,14 @@ func create_all_options() -> void:
 	create_generic_options(msaa_2d_option,settings_manager.MSAAMode,"MSAA_MODE",settings_manager.MSAA_2D)
 	create_generic_options(screen_space_aa_option,settings_manager.ScreenSpaceAAMode,"SS_AA_MODE",settings_manager.Screen_Space_AA)
 	
+	create_generic_options(flamable_mode_option,settings_manager.FlamableModes,"FLAMABLE_MODES",settings_manager.flamable_mode)
+	
+	create_generic_options(destruction_effects_option,settings_manager.Destruction_Effects_Mode,"DESTRUCTION_FX_MODES",settings_manager.destruction_effects_mode)
+	
+	create_generic_options(aim_assist_option,settings_manager.Aim_Assist_Type,"AIM_ASSIST_TYPES",settings_manager.aim_assist_type)
+	
 	create_language_options()
 	
-	create_flamable_modes_options()
 
 
 func activate_settings_panel(i: int) -> void:
@@ -244,16 +248,8 @@ func create_move_options() -> void:
 		if m == skating:
 			continue
 		move_type_option.option.add_item(LocalizationManager.get_text("MOVEMENT_TYPES."+m))
-		
-func create_destruction_effects_options() -> void:
-	destruction_effects_option.option.clear()
-	for m in settings_manager.Destruction_Effects_Mode:
-		destruction_effects_option.option.add_item(LocalizationManager.get_text("DESTRUCTION_FX_MODES."+m))
-
-func create_aim_assist_options() -> void:
-	aim_assist_option.option.clear()
-	for a in settings_manager.Aim_Assist_Type:
-		aim_assist_option.option.add_item(LocalizationManager.get_text("AIM_ASSIST_TYPES."+a))
+	
+	move_type_option.set_option_selection(settings_manager.move_type)
 
 
 func update_settings_window() -> void:
@@ -503,10 +499,6 @@ func update_folliage_density_text(i: int) -> void:
 	folliage_density_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.FOLLIAGE_DEN", {"value": i}))
 	
 
-func create_flamable_modes_options() -> void:
-	flamable_mode_option.option.clear()
-	for a in settings_manager.FlamableModes:
-		flamable_mode_option.option.add_item(LocalizationManager.get_text("FLAMABLE_MODES."+a))
 
 func create_generic_options(settings_option: SettingsOption, options: Dictionary, loc_prefix: String, value: int = 0) -> void:
 	settings_option.option.clear()
@@ -601,10 +593,10 @@ func update_localization_texts() -> void:
 	move_type_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MOVEMENT_TYPE"))
 	language_option.set_label_text(LocalizationManager.get_text("COMMON_TERMS.LANGUAGE"))
 	
-	max_effects_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.MAX_PARTICLES", {"value": max_effects_option.get_option_slider_value()}))
-	max_active_fire_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MAX_CON_FIRE", {"value": max_active_fire_option.get_option_slider_value()}))
-	odds_fire_exp_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.ODDS_START_FIRE", {"value": odds_fire_exp_option.get_option_slider_value()}))
-	folliage_density_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.FOLLIAGE_DEN", {"value": folliage_density_option.get_option_slider_value()}))
+	max_effects_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.MAX_PARTICLES", {"value": max_effects_option.get_option_slider_value()},true))
+	max_active_fire_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.MAX_CON_FIRE", {"value": max_active_fire_option.get_option_slider_value()},true))
+	odds_fire_exp_option.set_label_text(LocalizationManager.get_text("SETTINGS.GAMEPLAY.ODDS_START_FIRE", {"value": odds_fire_exp_option.get_option_slider_value()},true))
+	folliage_density_option.set_label_text(LocalizationManager.get_text("SETTINGS.VIDEO.FOLLIAGE_DEN", {"value": folliage_density_option.get_option_slider_value()},true))
 	
 	attachment_selection_text.text = LocalizationManager.get_text("MENU.SELECT_ATCH")
 	start_mission_button.text = LocalizationManager.get_text("MENU.START_MISSION")

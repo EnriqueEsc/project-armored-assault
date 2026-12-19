@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://xufo22ioujie"]
+
+[ext_resource type="Script" uid="uid://coflapngtlfyb" path="res://Scripts/Emplacements/emplacement.gd" id="1_gm7aw"]
+[ext_resource type="ArrayMesh" uid="uid://dn7qbsoem0aph" path="res://Meshes/Outpost/AmmoDepot.tres" id="2_lo6g7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwasm"]
+size = Vector3(2.1, 2.2, 2.1)
+
+[node name="AmmoDepot" type="StaticBody3D" unique_id=1406778542]
+script = ExtResource("1_gm7aw")
+max_armor_points = 120
+armor_points = 120
+emplacement_name = "EMPLACEMENTS.AMMO_DEPO"
+is_explosive = true
+blast_rad = 2.0
+blast_damage = 15
+
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=601458302]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.10135198, 0)
+mesh = ExtResource("2_lo6g7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1563612530]
+shape = SubResource("BoxShape3D_iwasm")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1081115089]
+radius = 1.3

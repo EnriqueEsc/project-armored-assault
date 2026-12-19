@@ -109,6 +109,8 @@ static var SCORE: String = "Scr"
 static var SKATING: String = "Skt"
 static var DEPLOYED: String = "Dpd"
 
+signal mission_end_signal(value: bool)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var tank_load
@@ -441,7 +443,7 @@ func shoot_ready(charge: float, is_reloading: bool, index: int) -> void:
 		var crew_speak: int = randi_range(0,4)
 		if crew_speak == 0:
 			#var dialogs: Array[String] = ["Weapons loaded.","Ready to shoot"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC+" 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.RELOAD.RHINO3"),color,"rhino3"))
+			HUD_dialog.add_to_buffer_ambient(Dialog_data.new(RHINO_LOC+" 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.RELOAD.RHINO3"),color,"rhino3"))
 		
 		
 
@@ -554,6 +556,13 @@ func add_text_to_buffer_low_prior(name: String, dialog: String, char_image: Stri
 	var new_dialog = Dialog_data.new(name,dialog,color,char_image)
 	HUD_dialog.add_to_buffer_low_prior(new_dialog)
 
+
+
+func add_text_to_buffer_ambient(name: String, dialog: String, char_image: String = "default"):
+	var new_dialog = Dialog_data.new(name,dialog,color,char_image)
+	HUD_dialog.add_to_buffer_ambient(new_dialog)
+
+
 func display_text(name: String, dialog: String, char_image: String = "default"):
 	var new_dialog = Dialog_data.new(name,dialog,color,char_image)
 	HUD_dialog.display_dialog(new_dialog)
@@ -567,6 +576,9 @@ func add_dialog_to_buffer_max_prior(dialog: Dialog_data):
 	
 func add_dialog_to_buffer_low_prior(dialog: Dialog_data):
 	HUD_dialog.add_to_buffer_low_prior(dialog)
+	
+func add_dialog_to_buffer_ambient(dialog: Dialog_data):
+	HUD_dialog.add_to_buffer_ambient(dialog)
 
 func display_dialog(dialog: Dialog_data):
 	HUD_dialog.display_dialog(dialog)
@@ -585,7 +597,8 @@ func _process(delta: float) -> void:
 	if mission_finished:
 		if Input.is_action_just_pressed("Main_Shoot"):
 			#get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
-			get_tree().change_scene_to_file("res://Scenes/after_mission.tscn")
+			#get_tree().change_scene_to_file("res://Scenes/after_mission.tscn")
+			mission_end_signal.emit(true)
 		return
 	
 	if Input.is_action_just_pressed("Reload"):
@@ -871,7 +884,7 @@ func update_AP_Bar(percent: float) -> void:
 	HUD_AP_Bar.value = percent
 	percent = int(percent)
 	if percent <= 75 and bellow_75:
-		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_75.MAIN_SYS",{"value":percent},true),color,"main_systems"))
+		HUD_dialog.add_to_buffer_ambient(Dialog_data.new(MAIN_SYSTEMS_LOC,LocalizationManager.get_text("TANK_STATE_DIALOG.BELLOW_75.MAIN_SYS",{"value":percent},true),color,"main_systems"))
 		bellow_75 = false
 		return
 	
@@ -904,7 +917,7 @@ func dialog_fire() -> void:
 	ready_to_shoot = false
 	var crew_speak: int = randi_range(0,2)
 	if crew_speak == 0:
-		HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC+" 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SHOOTING.RHINO3"),color,"rhino3"))
+		HUD_dialog.add_to_buffer_ambient(Dialog_data.new(RHINO_LOC+" 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SHOOTING.RHINO3"),color,"rhino3"))
 
 	
 
@@ -995,11 +1008,11 @@ func dialog_hit_enemy() -> void:
 		var who: int = randi_range(0,2)
 		if who == 0:
 			#var dialogs: Array[String] = ["Beautiful.","Good shoot"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SUCESSFUL_HIT.RHINO3"),color,"rhino3"))
+			HUD_dialog.add_to_buffer_ambient(Dialog_data.new(RHINO_LOC + " 3",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SUCESSFUL_HIT.RHINO3"),color,"rhino3"))
 			
 		else:
 			#var dialogs: Array[String] = ["Bullseye~","Take that!"]
-			HUD_dialog.add_to_buffer_low_prior(Dialog_data.new(RHINO_LOC + " 2",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SUCESSFUL_HIT.RHINO2"),color,"rhino2"))
+			HUD_dialog.add_to_buffer_ambient(Dialog_data.new(RHINO_LOC + " 2",LocalizationManager.get_text("CREW_AMBIENT_DIALOG.SUCESSFUL_HIT.RHINO2"),color,"rhino2"))
 
 func dialog_building_collapsing() -> void:
 	

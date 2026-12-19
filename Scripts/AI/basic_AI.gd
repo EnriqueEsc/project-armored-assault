@@ -641,7 +641,7 @@ func handle_turret_and_shooting(aim_pos: Vector3, can_shoot: bool, can_see_playe
 				var rng = randi_range(1,20)
 				#var rng2 = randi_range(1,4)
 				if rng == 2:
-					Dialog_Manager.INSTANCE.add_dialog_to_buffer_low_prior(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.SHOOTING"),message_color))
+					Dialog_Manager.INSTANCE.add_dialog_to_buffer_ambient(Dialog_data.new(tank_rigid.vehicle_pilot_name,LocalizationManager.get_text("NPC_AMBIENT_DIALOG.SHOOTING"),message_color))
 					
 	
 

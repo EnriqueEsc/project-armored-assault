@@ -132,6 +132,8 @@ func _link_player() -> void:
 	
 	player.tank_rigid.call_deferred("add_to_group","Player")
 	
+	player.mission_end_signal.connect(mission_transcition)
+	
 	if player_spawn:
 		player.call_deferred("set_global_position", player_spawn.global_position)
 		player.call_deferred("set_global_rotation", player_spawn.global_rotation)
@@ -161,7 +163,8 @@ func _link_player() -> void:
 	
 	mission_data = Save_File_Manager.INSTANCE.current_mission
 	
-	mission_file_name = mission_data.mission_file_path_name
+	if mission_data:
+		mission_file_name = mission_data.mission_file_path_name
 	
 	#set_process(true)
 	if mission_data and mission_info_text:
@@ -283,3 +286,36 @@ func load_all_dialogs() -> void:
 	for key in keys:
 		dialogs.append(LocalizationManager.get_dict(path +"." + key))
 	#print("SEXOOOO ",path," ",keys," ",dialogs," ",LocalizationManager.get_dialog_keys(path))
+
+func mission_transcition(value: bool = false) -> void:
+	if not value:
+		return
+	if not mission_data:
+		get_tree().change_scene_to_file("res://Scenes/after_mission.tscn")
+		return
+	
+	var index: int = mission_data.current_section
+	match mission_data.after_sections[index]:
+		mission_data.AfterSection.NONE:
+			index += 1
+			mission_data.current_section = index
+			Save_File_Manager.INSTANCE.current_mission = mission_data
+			return
+		mission_data.AfterSection.MAIN_MENU:
+			index += 1
+			mission_data.current_section = index
+			Save_File_Manager.INSTANCE.current_mission = mission_data
+			get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+			return
+		mission_data.AfterSection.DEBRIEFING:
+			index += 1
+			mission_data.current_section = index
+			Save_File_Manager.INSTANCE.current_mission = mission_data
+			get_tree().change_scene_to_file("res://Scenes/after_mission.tscn")
+			return
+		mission_data.AfterSection.CUTSCENE:
+			index += 1
+			mission_data.current_section = index
+			Save_File_Manager.INSTANCE.current_mission = mission_data
+			#get_tree().change_scene_to_file("res://Scenes/after_mission.tscn")
+			return

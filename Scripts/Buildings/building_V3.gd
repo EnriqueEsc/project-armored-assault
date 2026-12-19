@@ -77,7 +77,7 @@ var ghost_colission: Area3D = null
 
 var color = Color(randf_range(170,240)/255.0, randf_range(170,240)/255.0, randf_range(170,240)/255.0)
 
-var building_base: Building_Base = null
+@export var building_base: Building_Base = null
 
 
 var building_radius: float = 0.0
@@ -479,15 +479,46 @@ func init_grid() -> void:
 		pass
 
 func create_building_base() -> void:
+	if building_base:
+		building_base.got_destroyed.connect(destroy_basement)
+		return
+	
+	if levels.is_empty() or levels[0].blocks.is_empty():
+		return
+	var min_pos: Vector3 = Vector3(INF,INF,INF)
+	var max_pos: Vector3 = Vector3(-INF,-INF,-INF)
+	
+	for b in levels[0].blocks:
+		if not is_instance_valid(b):
+			continue
+		var box = b.shape as BoxShape3D
+		if not box:
+			continue
+		
+		var center: Vector3 = to_local(b.global_position)
+		var half_size: Vector3 = box.size / 2.0
+		
+		min_pos.x = minf(min_pos.x,center.x - half_size.x)
+		min_pos.y = minf(min_pos.y,center.y - half_size.y)
+		min_pos.z = minf(min_pos.z,center.z - half_size.z)
+		
+		max_pos.x = maxf(max_pos.x, center.x + half_size.x)
+		max_pos.z = maxf(max_pos.z, center.z + half_size.z)
+	
+	var base_height: float = 5.0
+	var size: Vector3 = Vector3(max_pos.x - min_pos.x,base_height,max_pos.z - min_pos.z)
+	var base_pos: Vector3 = Vector3((min_pos.x + max_pos.x)/2.0,min_pos.y-(base_height/2.0),(min_pos.z + max_pos.z)/2.0)
+	
 	var shape = BoxShape3D.new()
-	var size = Vector3(col_size_x,5,col_size_z)
+	#var size = Vector3(col_size_x,5,col_size_z)
 	shape.size = size
 	var collider = Building_Base.new()
 	var col = Building_Block_V2.new()
 	#collider.blocks.clear()
 	col.shape = shape
 	call_deferred("add_child",collider)
-	collider.call_deferred("set_global_position",Vector3(global_position.x,-2.75,global_position.z))
+	#collider.call_deferred("set_global_position",Vector3(global_position.x,-2.75,global_position.z))
+	collider.call_deferred("set_position",base_pos)
 	collider.call_deferred("add_child",col)
 	collider.collision = col
 	

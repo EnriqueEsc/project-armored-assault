@@ -46,12 +46,15 @@ var collision_size: Vector3 = Vector3.ZERO
 var effects_manager: Effects_Manager = null
 var infantry: Infantry_AI = null
 
+@export var explodes_on_exp_contact: bool = true
 @export var is_explosive: bool = false
 var detonated: bool = false
 @export var blast_rad: float = 1.0
 @export var blast_damage: int = 1
 
 signal hit_check(damage: int, point: Vector3, radius: float)
+
+@export var meshes_ignore_xray: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	
@@ -157,6 +160,12 @@ func activate() -> void:
 	
 
 func take_fatal_damage() -> void:
+	take_damage(max_armor_points,null,global_position)
+	
+func take_fatal_explosion() -> void:
+	if not is_explosive or not explodes_on_exp_contact or detonated:
+		return
+	#detonated = true
 	take_damage(max_armor_points,null,global_position)
 
 func deactivate() -> void:
@@ -332,7 +341,7 @@ func initialize_stencil() -> void:
 					if albedo_texture:
 						override.albedo_texture = albedo_texture
 					m.material_override = override
-				if overlay:
+				if overlay and not meshes_ignore_xray.has(m):
 					overlay.stencil_color = message_color
 					material = overlay.duplicate()
 					m.material_overlay = material
@@ -487,8 +496,10 @@ func detonate() -> void:
 		#print("SEXOOO ",t)
 		#print("olaaaa ",t," | ",hits_enemy.is_connected(origin.send_hit_signal))
 		if t.has_method("take_explosion"):
-			t.call_deferred("take_explosion", blast_damage, null, global_position, blast_rad)
-			
+			if t is Deformable_Terrain_V3:
+				t.call_deferred("take_explosion", blast_damage, null, global_position, blast_rad,true,true)
+			else:
+				t.call_deferred("take_explosion", blast_damage, null, global_position, blast_rad)
 			#print(t)
 			#continue
 	
@@ -501,7 +512,7 @@ func detonate() -> void:
 			t.call_deferred("recoil",global_position.direction_to(t.global_position),blast_rad * blast_damage)
 		
 		if t is Emplacement:
-			t.call_deferred("take_fatal_damage")
+			t.call_deferred("take_fatal_explosion")
 			continue
 		if t.has_method("detonate"):
 			t.call_deferred("detonate")

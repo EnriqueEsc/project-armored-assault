@@ -443,7 +443,7 @@ func create_multimesh_instance(type: int) -> void:
 		
 		tree_mesh = model
 		
-		texture = load("res://Models/Test/Folliage_Palm.png")
+		texture = load("res://Models/Test/Folliage/Folliage_Palm.png")
 		texture = texture as Texture2D
 	
 	mm.transform_format = MultiMesh.TRANSFORM_3D

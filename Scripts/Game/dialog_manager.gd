@@ -40,3 +40,13 @@ func add_dialog_to_buffer_max_prior(dialog: Dialog_data):
 
 func display_dialog(dialog: Dialog_data):
 	player.display_dialog(dialog)
+
+
+
+
+func add_text_to_buffer_ambient(name: String, dialog: String, char_image: String = "default"):
+	player.add_text_to_buffer_ambient(name,dialog,char_image)
+
+func add_dialog_to_buffer_ambient(dialog: Dialog_data):
+	player.add_dialog_to_buffer_ambient(dialog)
+	

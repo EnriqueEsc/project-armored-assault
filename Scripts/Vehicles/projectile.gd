@@ -529,8 +529,12 @@ func detonate() -> void:
 			t.call_deferred("recoil",global_position.direction_to(t.global_position),blast_rad * blast_damage)
 		
 			
+		
 		if t.has_method("detonate"):
-			t.call_deferred("detonate")
+			if (t is Emplacement):
+				t.call_deferred("take_fatal_explosion")
+			else:
+				t.call_deferred("detonate")
 			continue
 	deactivate()
 

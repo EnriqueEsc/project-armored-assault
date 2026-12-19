@@ -296,7 +296,8 @@ func generate_visuals_new(chunk_data: Dictionary) -> Dictionary:
 		create_vertex_buffer()
 		var material = ShaderMaterial.new()
 		if texture_mode == TextureMode.TextureSplatting:
-			material.shader = load("res://Shaders/deformation_v3.gdshader")
+			#material.shader = load("res://Shaders/deformation_v3.gdshader")
+			material.shader = load("res://Shaders/deformation_v4.gdshader")
 			material.set_shader_parameter("use_deformation",deformation_mode != DeformationMode.NONE)
 			set_splat_material(material)
 		else:
@@ -375,7 +376,8 @@ func generate_visuals_new(chunk_data: Dictionary) -> Dictionary:
 		
 		if texture_mode == TextureMode.TextureSplatting:
 			calculate_mask_uv_bounds()
-			shader = load("res://Shaders/deformation_v3.gdshader")
+			#shader = load("res://Shaders/deformation_v3.gdshader")
+			shader = load("res://Shaders/deformation_v4.gdshader")
 		else:
 			shader = load("res://Shaders/deformation_v2.gdshader")
 		material.shader = shader
@@ -632,10 +634,8 @@ func get_folliage_values(uv: Vector2) -> Vector2:
 	
 	var mask_uv: Vector2 = (uv - mask_uv_min) / mask_uv_size
 	
-	var x: int = clampi(roundi(mask_uv.x * (folliage_image.get_width() - 1)),0,folliage_image.get_width() - 1)
-	var y: int = clampi(roundi(mask_uv.y * (folliage_image.get_height() - 1)),0,folliage_image.get_height() - 1)
-	
-	var aux: Vector2 = Vector2.ZERO
+	var x: int = clampi(roundi(mask_uv.x * (folliage_image.get_width()-1)),0,folliage_image.get_width() - 1)
+	var y: int = clampi(roundi(mask_uv.y * (folliage_image.get_height()-1)),0,folliage_image.get_height() - 1)
 	
 	var pixel: Color = folliage_image.get_pixel(x,y)
 	var channels: Array[float] = [pixel.r,pixel.g,pixel.b]
@@ -644,16 +644,9 @@ func get_folliage_values(uv: Vector2) -> Vector2:
 	for i in range(channels.size()):
 		if channels[i] > channels[channel]:
 			channel = i
-	
-	#var res = 1.0 - folliage_image.get_pixel(x,y).get_luminance()
+			
 	var res: float = channels[channel]
-	
-	if res < 0.5:
-		res = 0.0
-	elif res >= 0.5:
-		res = 1.0
-	aux = Vector2(res,channel)
-	return aux
+	return Vector2(res, channel)
 
 func generate_folliage(chunk_data: Dictionary) -> void:
 	if Settings_Manager.INSTANCE.folliage_density <= 0:
@@ -687,10 +680,10 @@ func generate_folliage(chunk_data: Dictionary) -> void:
 		
 		for i in range(points.size()):
 			var aux_vec: Vector2 = get_folliage_values(chunk_uvs[i])
-			var value: float = aux_vec.x
+			var density_prob: float = aux_vec.x
 			var type: int = int(aux_vec.y)
 			
-			if value >= 0.5:
+			if density_prob > 0.05 and randf() <= density_prob:
 				aux_points.append(points[i])
 				aux_indexes.append(indexes[i])
 				aux_types.append(type)
@@ -758,9 +751,10 @@ func take_damage(damage: int, source: Vehicle_Rigid, impact_point: Vector3, stat
 	deform_terrain_by_index(closest_index)
 
 
-func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radius: float, apply_fire: bool = true) -> void:
+func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radius: float, apply_fire: bool = true, ignore_prot: bool = false) -> void:
 	
 	
+	#print("PENEEEEEEEEEE ",ignore_prot)
 	if flamable_mode == Settings_Manager.FlamableModes.ALL and apply_fire:
 		var odds: int = randi_range(0,100)
 		if odds < odds_start_fire_on_explosion:
@@ -769,7 +763,7 @@ func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radi
 	if deformation_mode == DeformationMode.NONE:
 		return
 	
-	if damage <= deformation_treshold:
+	if damage <= deformation_treshold and not ignore_prot:
 		return
 	
 	var local_point = to_local(impact_point)
@@ -789,16 +783,16 @@ func take_explosion(damage: int,source: Vehicle_Rigid,impact_point: Vector3,radi
 				var cell_indexes: PackedInt32Array = spatial_grid[cell]
 				for index in cell_indexes:
 					if vertices[index].distance_squared_to(local_point) <= radius_squared:
-						deform_terrain_by_index(index,damage)
+						deform_terrain_by_index(index,damage,ignore_prot)
 
 
-func deform_terrain_by_index(index: int, damage: float = 1) -> void:
+func deform_terrain_by_index(index: int, damage: float = 1, ignore_prot: bool = false) -> void:
 	if deformation_mode == DeformationMode.NONE:
 		return
 	if index < 0 or index >= vertices.size():
 		return
 	
-	if softness_values[index] < 0.25:
+	if softness_values[index] < 0.25 and not ignore_prot:
 		return
 	
 	var target = vertices[index]
@@ -807,8 +801,11 @@ func deform_terrain_by_index(index: int, damage: float = 1) -> void:
 	
 	
 	var factor = - 1.0
+	var softness: float = softness_values[index]
 	#print("SOFT ",softness_values[index])
-	factor *= (float(damage) * randf_range(0.6,1.4)) * softness_values[index]
+	if ignore_prot:
+		softness = lerp(0.15, 0.5, softness)
+	factor *= (float(damage) * randf_range(0.6,1.4)) * softness
 	
 	new_height += factor
 	

@@ -432,8 +432,8 @@
 	},
 	"MISSIONS":{
 		"MISSION_ZERO":{
-			"MISSION_NAME": "Mission Zero",
-			"OPERATION_NAME": "Default Shit",
+			"MISSION_NAME": "Test #1",
+			"OPERATION_NAME": "Test #1",
 			"OPERATION_DATE": "Today, duh",
 			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[20/12/2029]\n.\n.We've recieve some intel about a militia's outpost hidden within the coastal ghost town, it's an isolated group, so it's a mission of a sole man, intel says they have tanks tho, so don't be overconfident.\n.\n.We need you to destroy the outpost, the garrison and spread as much chaos as possible, we need to keep the upper hand on psychological warfare.\n.\n.Good luck out there.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Destroy all the tanks on the surrounding area.\n....>> Destroy the outpost's structures.\n....>> Spread as much chaos as you can.",
 			"DEBRIEFING": "Mission completed succesfully\n....\n....\n....",
@@ -505,11 +505,11 @@
 		},
 		
 		"MISSION_ONE":{
-			"MISSION_NAME": "Mission ONE",
-			"OPERATION_NAME": "Francis Invictus",
+			"MISSION_NAME": "Test boss",
+			"OPERATION_NAME": "Sol invictus",
 			"OPERATION_DATE": "IDK",
-			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[21/12/2029]\n.\n.We just got some intel  about Francis being around.\n.\n.Let's make this brief, just go and kill Francis.\n.\n.Lock in.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Just go and kill Francis.\n...\n...",
-			"DEBRIEFING": "Francis has been destroyed succesfully\n....\n....\n....",
+			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[21/12/2029]\n.\n.We just got some intel  about a VTOL being around.\n.\n.Let's make this brief, just go and kill Francis.\n.\n.Lock in.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Just go and kill Francis.\n...\n...",
+			"DEBRIEFING": "VTOL has been destroyed succesfully\n....\n....\n....",
 			"D000":{
 				"CHARACTER": "CHARACTERS.COMMANDER",
 				"DIALOG": "Mission begin, keep your eyes open.",
@@ -547,8 +547,8 @@
 				}
 		},
 		"MISSION_ZERO_DEP":{
-			"MISSION_NAME": "Mission DEP",
-			"OPERATION_NAME": "Tung tung tankhur",
+			"MISSION_NAME": "Test #2",
+			"OPERATION_NAME": "Destruction test",
 			"OPERATION_DATE": "Today, duh",
 			"BRIEFING": "....\n....\n.>>> Message recieved...\n.\n.[20/12/2029]\n.\n.We've recieve some intel about a militia's outpost hidden within the coastal ghost town, it's an isolated group, so it's a mission of a sole man, intel says they have tanks tho, so don't be overconfident.\n.\n.We need you to destroy the outpost, the garrison and spread as much chaos as possible, we need to keep the upper hand on psychological warfare.\n.\n.Good luck out there.\n.\n.This are your orders today, pilot.\n....\n....\n....>> Destroy all the tanks on the surrounding area.\n....>> Destroy the outpost's structures.\n....>> Spread as much chaos as you can.",
 			"DEBRIEFING": "Mission completed succesfully\n....\n....\n....",
