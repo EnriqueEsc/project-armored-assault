@@ -105,6 +105,8 @@ var effects_manager: Effects_Manager = null
 var infantry: Infantry_AI = null
 signal hit_check(damage: int, point: Vector3, radius: float)
 
+@export var animation_players: Array[AnimationPlayer] = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	

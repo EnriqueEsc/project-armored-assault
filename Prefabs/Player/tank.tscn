@@ -54,6 +54,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_vilrk")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6blnc"]
+size = Vector3(1.2, 1.2, 1.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qbrtt"]
 resource_name = "BasicTankTurret"
@@ -252,6 +253,7 @@ status_effect_recovery = null
 transform = Transform3D(1.002, 0, 0, 0, 1.3, 0, 0, 0, 1.002, 0, -0.28692198, 0)
 
 [node name="Body" type="MeshInstance3D" parent="tanque_V3" unique_id=481992732]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 mesh = SubResource("ArrayMesh_jdaes")
 
 [node name="tanque_V2" parent="." unique_id=2003364869 instance=ExtResource("6_c3mcr")]
@@ -267,7 +269,7 @@ shape = SubResource("BoxShape3D_6blnc")
 debug_color = Color(0.9995242, 0, 0.12464743, 0.41960785)
 
 [node name="Turret" type="Node3D" parent="." unique_id=1627339079 node_paths=PackedStringArray("turret_barrel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04852271, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13734949, 0)
 script = ExtResource("8_m1iq8")
 turret_barrel = [NodePath("Gun")]
 side_angle_limit = 360.0
@@ -276,7 +278,7 @@ side_angle_limit = 360.0
 transform = Transform3D(1.6391772e-07, 0, 1.25, 0, 1.25, 0, -1.25, 0, 1.6391772e-07, 0, -0.29506743, 0)
 
 [node name="Turret_001" type="MeshInstance3D" parent="Turret/turret_V3" unique_id=1616850608]
-transform = Transform3D(1.7, 0, -2.842171e-14, 0, 1.7, 0, 2.842171e-14, 0, 1.7, 0, 0, 0)
+transform = Transform3D(1.5, 0, -1.6397138e-14, 0, 1.5, 0, 1.6397138e-14, 0, 1.5, 0, 0.037572294, 0)
 mesh = SubResource("ArrayMesh_125cp")
 
 [node name="torreta_V2" parent="Turret" unique_id=29810314 instance=ExtResource("11_kqa3r")]
@@ -284,7 +286,7 @@ transform = Transform3D(0.12, 0, -2.0981473e-08, 0, 0.12, 0, 2.0981473e-08, 0, 0
 visible = false
 
 [node name="Gun" type="Node3D" parent="Turret" unique_id=51241174]
-transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0, 0)
+transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 9.910011e-10, -0.03982447, 0.022671461)
 script = ExtResource("8_6k30k")
 projectile_type = 0
 muzzle_pos = Vector3(0, 0, 0.8)
@@ -296,7 +298,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8.0209446e-08, 0, 0.36699557)
 mesh = SubResource("ArrayMesh_tyehk")
 
 [node name="Turret2" type="Node3D" parent="." unique_id=1024827569 node_paths=PackedStringArray("turret_barrel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15598701, -0.11291528, 0.22866291)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15382837, -0.044068754, 0.31699157)
 script = ExtResource("8_m1iq8")
 turret_barrel = [NodePath("Gun")]
 side_angle_limit = 45.0

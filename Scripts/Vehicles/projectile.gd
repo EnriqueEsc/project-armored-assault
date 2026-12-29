@@ -455,7 +455,8 @@ func detonate() -> void:
 	query.collision_mask = 1
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
-	query.exclude = ignore
+	if is_instance_valid(ignore):
+		query.exclude = ignore
 	
 	#query.exclude = [self.get_rid()] 
 	

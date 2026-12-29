@@ -72,6 +72,8 @@ var whisker_counter: float = 0.0
 
 var thread_queue: Array[int] = []
 
+@export var auto_occlude: bool = true
+
 func clear_thread_queue() -> void:
 	for i in range(thread_queue.size() -1, -1,-1):
 		var id = thread_queue[i]
@@ -249,6 +251,8 @@ func set_pilot_name(name: String = "") -> void:
 		return
 
 func add_occlusion() -> void:
+	if not auto_occlude:
+		return
 	var occlusion_manager: OcclusionManager = OcclusionManager.INSTANCE
 	if not occlusion_manager:
 		return
@@ -614,7 +618,8 @@ func navigate_to_position(target_pos: Vector3, delta: float) -> void:
 func handle_turret_and_shooting(aim_pos: Vector3, can_shoot: bool, can_see_player: bool) -> void:
 	#tank_rigid.rotate_turret_to_point_3d(aim_pos)
 	var data: NodeInGameData = null
-	if player_ref and "ingame_data" in player_ref:
+	
+	if player_ref and "ingame_data" in player_ref and is_instance_valid(player_ref.ingame_data):
 		data = player_ref.ingame_data
 		
 	if is_enemy_in_front():

@@ -42,8 +42,27 @@ func move(move_input: Vector2, delta: float, lateral_move: float = 0.0, plane_mo
 
 func update_steps(move_input: Vector2, delta: float) -> float:
 	var movement_intensity = clampf(move_input.length(), 0.0, 1.0)
+	#var movement_intensity = clampf(velocity.length(), 0.0, 1.0)
 	if movement_intensity < 0.01:
+		#if animation_players.size() > 0 and animation_players[0]:
+		#	animation_players[0].play("IDLE")
+		animation_players[0].play("IDLE")
 		return 1.0
+	'''
+	if animation_players.size() > 0 and animation_players[0]:
+		if movement_intensity > 0.1:
+		#if velocity.length() > 0.1:
+			animation_players[0].play("Walking")
+		else:
+			animation_players[0].play("IDLE")
+	'''
+	
+	
+	if movement_intensity > 0.1:
+		#if velocity.length() > 0.1:
+		animation_players[0].play("Walking")
+	else:
+		animation_players[0].play("IDLE")
 	
 	step_phase += TAU * steps_per_second * movement_intensity * delta
 	

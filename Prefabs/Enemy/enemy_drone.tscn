@@ -170,7 +170,7 @@ visible = false
 transform = Transform3D(1, 0, -1.7484558e-07, 0, 1, 0, 1.7484558e-07, 0, 1, 0, 0, 0)
 script = ExtResource("4_fy2v0")
 projectile_type = 2
-muzzle_pos = Vector3(0, 0, 0.8)
+muzzle_pos = Vector3(0, 0, 0.3)
 fire_rate_prim = 0.2
 
 [node name="MachineGun" type="MeshInstance3D" parent="Turret/Gun" unique_id=1573354955]
